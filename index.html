@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cricket Mega Auction - Live Multiplayer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+  <!-- HEADER -->
+  <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="text-2xl">🏏</span>
+        <h1 class="font-bold text-lg tracking-tight text-amber-400">CRICKET AUCTION LIVE</h1>
+      </div>
+      <div id="headerInfo" class="hidden flex items-center gap-2 text-xs sm:text-sm">
+        <span class="px-2.5 py-1 rounded bg-slate-800 border border-slate-700 font-mono">
+          Room: <strong id="hdrRoomCode" class="text-amber-400"></strong>
+        </span>
+        <button id="copyLinkBtn" class="px-3 py-1 rounded bg-indigo-600 hover:bg-indigo-500 font-medium transition">
+          Copy Invite
+        </button>
+        <button id="leaveRoomBtn" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-rose-600/80 text-slate-300 transition">
+          Leave
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-4">
+
+    <!-- 1. HOME / CREATE OR JOIN SCREEN -->
+    <section id="screenHome" class="max-w-xl mx-auto mt-6 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Join or Host an Auction</h2>
+        <p class="text-slate-400 text-sm mt-1">Real-time bidding with friends on separate devices.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs uppercase text-slate-400 mb-1">Your Name</label>
+          <input id="inputOwner" type="text" maxlength="18" placeholder="e.g. Kamalesh"
+            class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase text-slate-400 mb-1">Team / Franchise</label>
+          <input id="inputTeam" type="text" maxlength="16" placeholder="e.g. CSK, MI, RCB"
+            class="w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 focus:outline-none focus:border-amber-400" />
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-800">
+        <!-- CREATE ROOM -->
+        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/70 space-y-3">
+          <h3 class="font-semibold text-amber-400">Host New Room</h3>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div>
+              <label class="text-slate-400">Purse (Cr)</label>
+              <input id="setPurse" type="number" value="100" min="20" max="200"
+                class="w-full mt-1 px-2 py-1.5 rounded bg-slate-900 border border-slate-700" />
+            </div>
+            <div>
+              <label class="text-slate-400">Max Squad</label>
+              <input id="setSquad" type="number" value="12" min="5" max="25"
+                class="w-full mt-1 px-2 py-1.5 rounded bg-slate-900 border border-slate-700" />
+            </div>
+            <div>
+              <label class="text-slate-400">Max Overseas</label>
+              <input id="setOverseas" type="number" value="4" min="1" max="10"
+                class="w-full mt-1 px-2 py-1.5 rounded bg-slate-900 border border-slate-700" />
+            </div>
+            <div>
+              <label class="text-slate-400">Timer (sec)</label>
+              <input id="setTimer" type="number" value="12" min="5" max="30"
+                class="w-full mt-1 px-2 py-1.5 rounded bg-slate-900 border border-slate-700" />
+            </div>
+          </div>
+          <button id="createRoomBtn"
+            class="w-full py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold transition">
+            Create Room
+          </button>
+        </div>
+
+        <!-- JOIN ROOM -->
+        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/70 flex flex-col justify-between space-y-3">
+          <div>
+            <h3 class="font-semibold text-indigo-400">Join Existing Room</h3>
+            <p class="text-xs text-slate-400 mt-1">Enter the 6-character code from your host.</p>
+            <input id="inputJoinCode" type="text" maxlength="6" placeholder="ABC123"
+              class="w-full mt-3 px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 uppercase font-mono text-center tracking-widest text-lg focus:outline-none focus:border-indigo-400" />
+          </div>
+          <button id="joinRoomBtn"
+            class="w-full py-2.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition">
+            Join Room
+          </button>
+        </div>
+      </div>
+
+      <p id="homeError" class="text-rose-400 text-sm text-center hidden"></p>
+    </section>
+
+    <!-- 2. WAITING LOBBY -->
+    <section id="screenLobby" class="hidden max-w-2xl mx-auto mt-6 bg-slate-900 border border-slate-800 rounded-2xl p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+        <div>
+          <h2 class="text-xl font-bold">Auction Lobby</h2>
+          <p id="lobbyRulesText" class="text-xs text-slate-400 mt-1"></p>
+        </div>
+        <div class="text-right">
+          <div class="text-xs text-slate-400">ROOM CODE</div>
+          <div id="lobbyCodeBig" class="text-2xl font-mono font-bold text-amber-400 tracking-widest"></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-sm font-semibold text-slate-300 mb-2">Joined Franchises (<span id="lobbyCount">0</span>)</h3>
+        <div id="lobbyTeamsList" class="grid sm:grid-cols-2 gap-2"></div>
+      </div>
+
+      <div id="hostLobbyControls" class="hidden pt-2">
+        <button id="startAuctionBtn"
+          class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-lg transition">
+          Start Mega Auction 🚀
+        </button>
+      </div>
+      <p id="guestLobbyWait" class="text-center text-sm text-slate-400">
+        Waiting for the host to start the auction...
+      </p>
+    </section>
+
+    <!-- 3. LIVE AUCTION STAGE -->
+    <section id="screenLive" class="hidden grid lg:grid-cols-3 gap-5 mt-2">
+      <!-- LEFT / CENTER: CURRENT PLAYER & BIDDING -->
+      <div class="lg:col-span-2 space-y-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative overflow-hidden">
+          <!-- Timer Bar -->
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mb-4">
+            <div id="timerBar" class="h-full bg-amber-400 transition-all duration-200" style="width: 100%"></div>
+          </div>
+
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <div class="flex items-center gap-2 text-xs font-semibold mb-1">
+                <span id="lotBadge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">LOT #1</span>
+                <span id="roleBadge" class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">BATTER</span>
+                <span id="countryBadge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300">🇮🇳 IND</span>
+              </div>
+              <h2 id="playerName" class="text-3xl font-extrabold text-white tracking-tight">Player Name</h2>
+              <p class="text-sm text-slate-400 mt-1">
+                Base Price: <span id="playerBase" class="text-slate-200 font-semibold"></span> •
+                Rating: <span id="playerRating" class="text-amber-400 font-bold"></span>/100
+              </p>
+            </div>
+
+            <div class="text-right">
+              <div class="text-xs uppercase text-slate-400">Time Left</div>
+              <div id="timerText" class="text-4xl font-mono font-black text-amber-400">12s</div>
+            </div>
+          </div>
+
+          <!-- CURRENT BID BOX -->
+          <div class="mt-6 grid sm:grid-cols-2 gap-4 bg-slate-950/70 border border-slate-800 rounded-xl p-4">
+            <div>
+              <div class="text-xs uppercase text-slate-400">Current Bid</div>
+              <div id="currentBidText" class="text-3xl font-black text-emerald-400 mt-0.5">₹2.00 Cr</div>
+            </div>
+            <div>
+              <div class="text-xs uppercase text-slate-400">Highest Bidder</div>
+              <div id="highestBidderText" class="text-xl font-bold text-white mt-1">No bids yet</div>
+            </div>
+          </div>
+
+          <!-- BID ACTION AREA -->
+          <div class="mt-5 space-y-2">
+            <button id="placeBidBtn"
+              class="w-full py-4 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:bg-slate-800 disabled:text-slate-500 text-slate-950 font-black text-xl transition shadow-lg">
+              BID ₹2.00 Cr
+            </button>
+            <p id="bidBlockReason" class="text-xs text-center text-rose-400 min-h-[16px]"></p>
+          </div>
+
+          <!-- HOST CONTROLS -->
+          <div id="hostLiveControls" class="hidden mt-4 pt-4 border-t border-slate-800 flex flex-wrap gap-2">
+            <button id="pauseBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">
+              ⏸ Pause Timer
+            </button>
+            <button id="forceNextBtn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold">
+              🔨 Hammer Now
+            </button>
+            <button id="endAuctionBtn" class="ml-auto px-3 py-1.5 rounded-lg bg-rose-900/50 hover:bg-rose-800 text-rose-200 text-xs font-semibold">
+              End Auction
+            </button>
+          </div>
+        </div>
+
+        <!-- LIVE STATUS FEED -->
+        <div class="bg-slate-900 border border-slate-800 rounded-xl px-4 py-3 flex items-center justify-between gap-2 text-sm">
+          <span class="text-slate-400 shrink-0">Latest:</span>
+          <span id="lastEventText" class="font-medium text-amber-300 text-right">Waiting for first bid...</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: TEAMS & PURSES -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3 h-fit">
+        <h3 class="font-bold text-sm uppercase tracking-wider text-slate-300">Franchises & Purse</h3>
+        <div id="liveTeamsList" class="space-y-2.5 max-h-[70vh] overflow-y-auto pr-1"></div>
+      </div>
+    </section>
+
+    <!-- 4. FINISHED / RESULTS SCREEN -->
+    <section id="screenFinished" class="hidden mt-6 space-y-6">
+      <div class="bg-gradient-to-r from-amber-500/20 to-indigo-500/20 border border-amber-500/30 rounded-2xl p-6 text-center">
+        <h2 class="text-3xl font-black text-amber-400">🏆 AUCTION COMPLETE!</h2>
+        <p id="winnerBanner" class="text-lg text-white mt-2 font-semibold"></p>
+      </div>
+      <div id="finalSquadsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import {
+      getDatabase, ref, set, get, onValue, runTransaction, update
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAAYDZ3vpIVXfc5CCNG1UvarZn0nfhB1OQ",
+      authDomain: "cricket-auction-4248b.firebaseapp.com",
+      databaseURL: "https://cricket-auction-4248b-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "cricket-auction-4248b",
+      storageBucket: "cricket-auction-4248b.firebasestorage.app",
+      messagingSenderId: "647937907205",
+      appId: "1:647937907205:web:3b6b2d4f98c70de4989a6c"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const BASE_PLAYERS = [
+      { id: 1, name: "Virat Kohli", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 96 },
+      { id: 2, name: "Jasprit Bumrah", role: "BOWLER", country: "IND", overseas: false, base: 200, rating: 97 },
+      { id: 3, name: "Pat Cummins", role: "BOWLER", country: "AUS", overseas: true, base: 200, rating: 93 },
+      { id: 4, name: "Rashid Khan", role: "ALL-ROUNDER", country: "AFG", overseas: true, base: 200, rating: 95 },
+      { id: 5, name: "Suryakumar Yadav", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 94 },
+      { id: 6, name: "Jos Buttler", role: "WK-BATTER", country: "ENG", overseas: true, base: 200, rating: 92 },
+      { id: 7, name: "Hardik Pandya", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 200, rating: 93 },
+      { id: 8, name: "Heinrich Klaasen", role: "WK-BATTER", country: "RSA", overseas: true, base: 200, rating: 93 },
+      { id: 9, name: "Rishabh Pant", role: "WK-BATTER", country: "IND", overseas: false, base: 200, rating: 92 },
+      { id: 10, name: "Shubman Gill", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 91 },
+      { id: 11, name: "Andre Russell", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 150, rating: 91 },
+      { id: 12, name: "Ravindra Jadeja", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 150, rating: 90 },
+      { id: 13, name: "Mitchell Starc", role: "BOWLER", country: "AUS", overseas: true, base: 200, rating: 90 },
+      { id: 14, name: "KL Rahul", role: "WK-BATTER", country: "IND", overseas: false, base: 150, rating: 89 },
+      { id: 15, name: "Trent Boult", role: "BOWLER", country: "NZ", overseas: true, base: 150, rating: 90 },
+      { id: 16, name: "Yashasvi Jaiswal", role: "BATTER", country: "IND", overseas: false, base: 150, rating: 91 },
+      { id: 17, name: "Arshdeep Singh", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 88 },
+      { id: 18, name: "Sam Curran", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 150, rating: 87 },
+      { id: 19, name: "Kuldeep Yadav", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 89 },
+      { id: 20, name: "Nicholas Pooran", role: "WK-BATTER", country: "WI", overseas: true, base: 150, rating: 91 },
+      { id: 21, name: "Mohammed Shami", role: "BOWLER", country: "IND", overseas: false, base: 150, rating: 89 },
+      { id: 22, name: "Glenn Maxwell", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 150, rating: 88 },
+      { id: 23, name: "Abhishek Sharma", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50, rating: 86 },
+      { id: 24, name: "Rinku Singh", role: "BATTER", country: "IND", overseas: false, base: 50, rating: 87 },
+      { id: 25, name: "Matheesha Pathirana", role: "BOWLER", country: "SL", overseas: true, base: 100, rating: 88 },
+      { id: 26, name: "Yuzvendra Chahal", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 87 },
+      { id: 27, name: "Tilak Varma", role: "BATTER", country: "IND", overseas: false, base: 50, rating: 86 },
+      { id: 28, name: "Harshit Rana", role: "BOWLER", country: "IND", overseas: false, base: 30, rating: 83 },
+      { id: 29, name: "Nitish Kumar Reddy", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 30, rating: 84 },
+      { id: 30, name: "Jitesh Sharma", role: "WK-BATTER", country: "IND", overseas: false, base: 30, rating: 82 }
+    ];
+
+    const MIN_BASE_RESERVE = 30;
+
+    let myId = localStorage.getItem("cricket_auction_uid");
+    if (!myId) {
+      myId = "u_" + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem("cricket_auction_uid", myId);
+    }
+
+    let serverOffset = 0;
+    onValue(ref(db, ".info/serverTimeOffset"), (snap) => {
+      serverOffset = snap.val() || 0;
+    });
+    const serverNow = () => Date.now() + serverOffset;
+
+    let currentRoomCode = null;
+    let roomUnsub = null;
+    let currentRoomData = null;
+    let timerInterval = null;
+    let isResolvingLot = false;
+
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+    function formatMoney(lakhs) {
+      if (lakhs >= 100) return `₹${(lakhs / 100).toFixed(2)} Cr`;
+      return `₹${lakhs} L`;
+    }
+
+    function calcNextBid(auction, basePrice) {
+      if (!auction.highestBidderId) return basePrice;
+      const cur = auction.currentBid;
+      if (cur < 200) return cur + 20;
+      if (cur < 500) return cur + 25;
+      if (cur < 1000) return cur + 50;
+      return cur + 100;
+    }
+
+    function playSound(type) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        if (type === "bid") {
+          osc.frequency.value = 660;
+          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.08);
+        } else {
+          osc.type = "triangle";
+          osc.frequency.value = 220;
+          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.25);
+        }
+      } catch {}
+    }
+
+    function showScreen(name) {
+      ["screenHome", "screenLobby", "screenLive", "screenFinished"].forEach(id => {
+        $(id).classList.toggle("hidden", id !== name);
+      });
+      $("headerInfo").classList.toggle("hidden", name === "screenHome");
+    }
+
+    function showHomeError(msg) {
+      const el = $("homeError");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    const urlRoom = new URLSearchParams(window.location.search).get("room");
+    if (urlRoom) $("inputJoinCode").value = urlRoom.toUpperCase().slice(0, 6);
+
+    $("createRoomBtn").onclick = async () => {
+      const owner = $("inputOwner").value.trim();
+      const teamName = $("inputTeam").value.trim().toUpperCase();
+      if (!owner || !teamName) return showHomeError("Please enter your name and team name.");
+
+      const btn = $("createRoomBtn");
+      btn.disabled = true;
+      btn.textContent = "Creating...";
+      try {
+        const purseCr = Math.max(20, Math.min(200, Number($("setPurse").value) || 100));
+        const maxSquad = Math.max(5, Math.min(25, Number($("setSquad").value) || 12));
+        const maxOverseas = Math.max(1, Math.min(10, Number($("setOverseas").value) || 4));
+        const timerSec = Math.max(5, Math.min(30, Number($("setTimer").value) || 12));
+
+        const code = Math.random().toString(36).substring(2, 8).toUpperCase();
+        const shuffledPool = [...BASE_PLAYERS].sort(() => Math.random() - 0.5);
+
+        const roomPayload = {
+          hostId: myId,
+          status: "lobby",
+          settings: { purseLakhs: purseCr * 100, maxSquad, maxOverseas, timerSec },
+          teams: {
+            [myId]: { name: teamName, owner, purse: purseCr * 100, overseasCount: 0 }
+          },
+          pool: shuffledPool,
+          auction: {
+            index: 0,
+            currentBid: shuffledPool[0].base,
+            highestBidderId: null,
+            highestBidderTeam: null,
+            endsAt: 0,
+            isPaused: false,
+            pausedRemainingMs: timerSec * 1000,
+            lastEvent: "Room created"
+          }
+        };
+
+        await set(ref(db, `rooms/${code}`), roomPayload);
+        enterRoom(code);
+      } catch (err) {
+        showHomeError("Error: " + (err?.message || "Could not create room."));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create Room";
+      }
+    };
+
+    $("joinRoomBtn").onclick = async () => {
+      const owner = $("inputOwner").value.trim();
+      const teamName = $("inputTeam").value.trim().toUpperCase();
+      const code = $("inputJoinCode").value.trim().toUpperCase();
+      if (!owner || !teamName || code.length < 4) {
+        return showHomeError("Enter your name, team name, and valid room code.");
+      }
+
+      const btn = $("joinRoomBtn");
+      btn.disabled = true;
+      btn.textContent = "Joining...";
+      try {
+        const snap = await get(ref(db, `rooms/${code}`));
+        if (!snap.exists()) return showHomeError("Room not found. Check the code.");
+        const room = snap.val();
+
+        if (!room.teams?.[myId]) {
+          if (room.status !== "lobby") return showHomeError("Auction already started!");
+          await set(ref(db, `rooms/${code}/teams/${myId}`), {
+            name: teamName,
+            owner,
+            purse: room.settings.purseLakhs,
+            overseasCount: 0
+          });
+        }
+        enterRoom(code);
+      } catch (err) {
+        showHomeError("Error: " + (err?.message || "Could not join room."));
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Join Room";
+      }
+    };
+
+    $("leaveRoomBtn").onclick = () => {
+      if (roomUnsub) roomUnsub();
+      if (timerInterval) clearInterval(timerInterval);
+      currentRoomCode = null;
+      currentRoomData = null;
+      showScreen("screenHome");
+    };
+
+    $("copyLinkBtn").onclick = async () => {
+      const link = `${location.origin}${location.pathname}?room=${currentRoomCode}`;
+      try {
+        await navigator.clipboard.writeText(link);
+        $("copyLinkBtn").textContent = "Copied!";
+        setTimeout(() => ($("copyLinkBtn").textContent = "Copy Invite"), 1500);
+      } catch {
+        prompt("Copy this invite link:", link);
+      }
+    };
+
+    function enterRoom(code) {
+      currentRoomCode = code;
+      $("hdrRoomCode").textContent = code;
+      $("homeError").classList.add("hidden");
+
+      if (roomUnsub) roomUnsub();
+      roomUnsub = onValue(ref(db, `rooms/${code}`), (snap) => {
+        if (!snap.exists()) return;
+        const prevBidder = currentRoomData?.auction?.highestBidderId;
+        const prevIndex = currentRoomData?.auction?.index;
+        currentRoomData = snap.val();
+
+        if (prevBidder !== currentRoomData.auction?.highestBidderId && currentRoomData.auction?.highestBidderId) {
+          playSound("bid");
+        }
+        if (prevIndex !== undefined && prevIndex !== currentRoomData.auction?.index) {
+          playSound("hammer");
+        }
+        renderRoom(currentRoomData);
+      });
+
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = setInterval(tickTimer, 200);
+    }
+
+    function renderRoom(room) {
+      const isHost = room.hostId === myId;
+      const teams = room.teams || {};
+
+      if (room.status === "lobby") {
+        showScreen("screenLobby");
+        $("lobbyCodeBig").textContent = currentRoomCode;
+        $("lobbyRulesText").textContent =
+          `Purse: ${formatMoney(room.settings.purseLakhs)} • Max Squad: ${room.settings.maxSquad} • Max Overseas: ${room.settings.maxOverseas} • Timer: ${room.settings.timerSec}s`;
+
+        const entries = Object.entries(teams);
+        $("lobbyCount").textContent = entries.length;
+        $("lobbyTeamsList").innerHTML = entries.map(([uid, t]) => `
+          <div class="p-3 rounded-xl bg-slate-800 border ${uid === myId ? 'border-amber-400' : 'border-slate-700'} flex justify-between items-center">
+            <div>
+              <div class="font-bold text-white">${esc(t.name)} ${uid === room.hostId ? '👑' : ''}</div>
+              <div class="text-xs text-slate-400">${esc(t.owner)}</div>
+            </div>
+            <span class="text-xs font-mono text-emerald-400">${formatMoney(t.purse)}</span>
+          </div>
+        `).join("");
+
+        $("hostLobbyControls").classList.toggle("hidden", !isHost);
+        $("guestLobbyWait").classList.toggle("hidden", isHost);
+      }
+      else if (room.status === "live") {
+        showScreen("screenLive");
+        const pool = room.pool || [];
+        const a = room.auction;
+        const player = pool[a.index];
+        if (!player) return;
+
+        $("lotBadge").textContent = `LOT #${a.index + 1} / ${pool.length}`;
+        $("roleBadge").textContent = player.role;
+        $("countryBadge").textContent = player.overseas ? `✈️ ${player.country} (OS)` : `🇮🇳 IND`;
+        $("playerName").textContent = player.name;
+        $("playerBase").textContent = formatMoney(player.base);
+        $("playerRating").textContent = player.rating;
+        $("currentBidText").textContent = formatMoney(a.currentBid);
+        $("highestBidderText").textContent = a.highestBidderTeam
+          ? `${a.highestBidderTeam} 🔥`
+          : "No bids yet";
+        $("lastEventText").textContent = a.lastEvent || "";
+
+        const myTeam = teams[myId];
+        const nextBid = calcNextBid(a, player.base);
+        const bidBtn = $("placeBidBtn");
+        const reasonEl = $("bidBlockReason");
+        let blockReason = "";
+
+        if (!myTeam) {
+          blockReason = "Spectator mode (you are not in a team).";
+        } else {
+          const mySquad = myTeam.squad || [];
+          const remainingAfterThis = Math.max(0, room.settings.maxSquad - (mySquad.length + 1));
+          const maxAllowed = myTeam.purse - (remainingAfterThis * MIN_BASE_RESERVE);
+
+          if (a.isPaused) blockReason = "Auction is paused by host.";
+          else if (a.highestBidderId === myId) blockReason = "You already hold the highest bid!";
+          else if (mySquad.length >= room.settings.maxSquad) blockReason = "Your squad is full!";
+          else if (player.overseas && (myTeam.overseasCount || 0) >= room.settings.maxOverseas) blockReason = "Overseas player limit reached!";
+          else if (nextBid > myTeam.purse) blockReason = "Not enough purse remaining!";
+          else if (nextBid > maxAllowed) blockReason = `Must keep ${formatMoney(remainingAfterThis * MIN_BASE_RESERVE)} reserved for remaining slots.`;
+        }
+
+        bidBtn.textContent = a.highestBidderId ? `BID ${formatMoney(nextBid)}` : `OPEN BID ${formatMoney(nextBid)}`;
+        bidBtn.disabled = Boolean(blockReason);
+        reasonEl.textContent = blockReason;
+
+        $("hostLiveControls").classList.toggle("hidden", !isHost);
+        $("pauseBtn").textContent = a.isPaused ? "▶ Resume Timer" : "⏸ Pause Timer";
+
+        $("liveTeamsList").innerHTML = Object.entries(teams).map(([uid, t]) => {
+          const sq = t.squad || [];
+          const isLeader = uid === a.highestBidderId;
+          return `
+            <div class="p-3 rounded-xl bg-slate-950/60 border ${isLeader ? 'border-emerald-400' : 'border-slate-800'}">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-sm ${uid === myId ? 'text-amber-400' : 'text-white'}">
+                  ${esc(t.name)} ${isLeader ? '🔥' : ''}
+                </span>
+                <span class="font-mono text-xs text-emerald-400 font-bold">${formatMoney(t.purse)}</span>
+              </div>
+              <div class="flex justify-between text-xs text-slate-400 mt-1">
+                <span>${esc(t.owner)}</span>
+                <span>Squad: ${sq.length}/${room.settings.maxSquad} • OS: ${t.overseasCount || 0}/${room.settings.maxOverseas}</span>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+      else if (room.status === "finished") {
+        showScreen("screenFinished");
+        const ranked = Object.values(teams).map(t => {
+          const sq = t.squad || [];
+          const score = sq.reduce((sum, p) => sum + p.rating, 0);
+          return { ...t, sq, score };
+        }).sort((a, b) => b.score - a.score);
+
+        $("winnerBanner").textContent = ranked[0]
+          ? `Top Rated Franchise: ${ranked[0].name} (${ranked[0].owner}) — Squad Power: ${ranked[0].score}`
+          : "Auction Ended";
+
+        $("finalSquadsGrid").innerHTML = ranked.map((t, idx) => `
+          <div class="bg-slate-900 border ${idx === 0 ? 'border-amber-400' : 'border-slate-800'} rounded-2xl p-4 space-y-3">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+              <div>
+                <div class="font-bold text-lg text-white">#${idx + 1} ${esc(t.name)}</div>
+                <div class="text-xs text-slate-400">${esc(t.owner)} • Power Score: <strong class="text-amber-400">${t.score}</strong></div>
+              </div>
+              <div class="text-right text-xs font-mono text-emerald-400">Left: ${formatMoney(t.purse)}</div>
+            </div>
+            <ul class="space-y-1 text-xs max-h-60 overflow-y-auto">
+              ${t.sq.length ? t.sq.map(p => `
+                <li class="flex justify-between py-1 border-b border-slate-800/50">
+                  <span>${esc(p.name)} <span class="text-slate-500">(${p.role.slice(0,3)})</span></span>
+                  <span class="font-mono text-emerald-400">${formatMoney(p.price)}</span>
+                </li>
+              `).join("") : `<li class="text-slate-500 italic">No players bought</li>`}
+            </ul>
+          </div>
+        `).join("");
+      }
+    }
+
+    $("startAuctionBtn").onclick = async () => {
+      if (!currentRoomData) return;
+      const timerMs = currentRoomData.settings.timerSec * 1000;
+      await update(ref(db, `rooms/${currentRoomCode}`), {
+        status: "live",
+        "auction/endsAt": serverNow() + timerMs,
+        "auction/isPaused": false,
+        "auction/lastEvent": "Auction started! Bidding open."
+      });
+    };
+
+    $("placeBidBtn").onclick = async () => {
+      if (!currentRoomData || currentRoomData.status !== "live") return;
+      const expectedIndex = currentRoomData.auction.index;
+      const player = currentRoomData.pool[expectedIndex];
+      const expectedNextBid = calcNextBid(currentRoomData.auction, player.base);
+
+      await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+        if (!room || room.status !== "live") return;
+        const a = room.auction;
+        if (a.isPaused || a.index !== expectedIndex) return;
+        if (serverNow() >= a.endsAt) return;
+        if (a.highestBidderId === myId) return;
+
+        const myTeam = room.teams?.[myId];
+        if (!myTeam) return;
+        const curPlayer = room.pool[a.index];
+        const actualNextBid = calcNextBid(a, curPlayer.base);
+        if (actualNextBid !== expectedNextBid) return;
+
+        const mySquad = myTeam.squad || [];
+        const remSlots = Math.max(0, room.settings.maxSquad - (mySquad.length + 1));
+        const maxAllowed = myTeam.purse - (remSlots * MIN_BASE_RESERVE);
+        if (mySquad.length >= room.settings.maxSquad) return;
+        if (curPlayer.overseas && (myTeam.overseasCount || 0) >= room.settings.maxOverseas) return;
+        if (actualNextBid > maxAllowed) return;
+
+        a.currentBid = actualNextBid;
+        a.highestBidderId = myId;
+        a.highestBidderTeam = myTeam.name;
+        a.endsAt = serverNow() + room.settings.timerSec * 1000;
+        a.lastEvent = `${myTeam.name} bid ${formatMoney(actualNextBid)} for ${curPlayer.name}`;
+        return room;
+      });
+    };
+
+    function tickTimer() {
+      const room = currentRoomData;
+      if (!room || room.status !== "live") return;
+      const a = room.auction;
+      const totalMs = room.settings.timerSec * 1000;
+      const remMs = a.isPaused ? (a.pausedRemainingMs || 0) : Math.max(0, a.endsAt - serverNow());
+      const sec = Math.ceil(remMs / 1000);
+
+      $("timerText").textContent = a.isPaused ? "PAUSED" : `${sec}s`;
+      const pct = Math.max(0, Math.min(100, (remMs / totalMs) * 100));
+      $("timerBar").style.width = `${pct}%`;
+      $("timerBar").className = `h-full transition-all duration-200 ${sec <= 3 ? "bg-rose-500" : "bg-amber-400"}`;
+
+      const overdue = !a.isPaused && a.endsAt > 0 && (serverNow() - a.endsAt);
+      const shouldResolve = (room.hostId === myId && overdue > 800) || (overdue > 3000);
+      if (shouldResolve && !isResolvingLot) {
+        resolveCurrentLot(a.index, false);
+      }
+    }
+
+    async function resolveCurrentLot(expectedIndex, force) {
+      isResolvingLot = true;
+      try {
+        await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+          if (!room || room.status !== "live") return;
+          const a = room.auction;
+          if (a.index !== expectedIndex) return;
+          if (!force && (a.isPaused || serverNow() < a.endsAt)) return;
+
+          const player = room.pool[a.index];
+          let eventMsg = "";
+
+          if (a.highestBidderId && room.teams?.[a.highestBidderId]) {
+            const winTeam = room.teams[a.highestBidderId];
+            const squad = winTeam.squad || [];
+            squad.push({ ...player, price: a.currentBid });
+            winTeam.squad = squad;
+            winTeam.purse -= a.currentBid;
+            if (player.overseas) winTeam.overseasCount = (winTeam.overseasCount || 0) + 1;
+            eventMsg = `🔨 SOLD! ${player.name} → ${winTeam.name} (${formatMoney(a.currentBid)})`;
+          } else {
+            eventMsg = `❌ UNSOLD: ${player.name}`;
+          }
+
+          const nextIdx = a.index + 1;
+          if (nextIdx >= room.pool.length) {
+            room.status = "finished";
+            a.lastEvent = eventMsg;
+          } else {
+            const nextPlayer = room.pool[nextIdx];
+            a.index = nextIdx;
+            a.currentBid = nextPlayer.base;
+            a.highestBidderId = null;
+            a.highestBidderTeam = null;
+            a.isPaused = false;
+            a.endsAt = serverNow() + room.settings.timerSec * 1000;
+            a.lastEvent = eventMsg;
+          }
+          return room;
+        });
+      } finally {
+        setTimeout(() => (isResolvingLot = false), 500);
+      }
+    }
+
+    $("pauseBtn").onclick = async () => {
+      if (!currentRoomData || currentRoomData.hostId !== myId) return;
+      const a = currentRoomData.auction;
+      if (a.isPaused) {
+        await update(ref(db, `rooms/${currentRoomCode}/auction`), {
+          isPaused: false,
+          endsAt: serverNow() + (a.pausedRemainingMs || 5000)
+        });
+      } else {
+        await update(ref(db, `rooms/${currentRoomCode}/auction`), {
+          isPaused: true,
+          pausedRemainingMs: Math.max(2000, a.endsAt - serverNow())
+        });
+      }
+    };
+
+    $("forceNextBtn").onclick = () => {
+      if (!currentRoomData || currentRoomData.hostId !== myId) return;
+      resolveCurrentLot(currentRoomData.auction.index, true);
+    };
+
+    $("endAuctionBtn").onclick = async () => {
+      if (!currentRoomData || currentRoomData.hostId !== myId) return;
+      await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" });
+    };
+  </script>
+</body>
+  </html>
