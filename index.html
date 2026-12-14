@@ -63,18 +63,27 @@
             </div>
             <div>
               <label class="text-slate-400">Max Squad</label>
-              <input id="setSquad" type="number" value="12" min="5" max="25"
+              <input id="setSquad" type="number" value="15" min="5" max="25"
                 class="w-full mt-1 px-2 py-1.5 rounded bg-slate-900 border border-slate-700" />
             </div>
             <div>
               <label class="text-slate-400">Max Overseas</label>
-              <input id="setOverseas" type="number" value="4" min="1" max="10"
+              <input id="setOverseas" type="number" value="5" min="1" max="10"
                 class="w-full mt-1 px-2 py-1.5 rounded bg-slate-900 border border-slate-700" />
             </div>
             <div>
               <label class="text-slate-400">Timer (sec)</label>
               <input id="setTimer" type="number" value="12" min="5" max="30"
                 class="w-full mt-1 px-2 py-1.5 rounded bg-slate-900 border border-slate-700" />
+            </div>
+            <div class="col-span-2">
+              <label class="text-slate-400">Total Lots (Players)</label>
+              <select id="setLots" class="w-full mt-1 px-2 py-1.5 rounded bg-slate-900 border border-slate-700">
+                <option value="30">30 Lots (Quick)</option>
+                <option value="60">60 Lots (Medium)</option>
+                <option value="90">90 Lots (Large)</option>
+                <option value="120" selected>120 Lots (Full Mega Auction)</option>
+              </select>
             </div>
           </div>
           <button id="createRoomBtn"
@@ -240,36 +249,131 @@
     const db = getDatabase(app);
 
     const BASE_PLAYERS = [
+      // MARQUEE (Base ₹2 Cr)
       { id: 1, name: "Virat Kohli", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 96 },
       { id: 2, name: "Jasprit Bumrah", role: "BOWLER", country: "IND", overseas: false, base: 200, rating: 97 },
-      { id: 3, name: "Pat Cummins", role: "BOWLER", country: "AUS", overseas: true, base: 200, rating: 93 },
-      { id: 4, name: "Rashid Khan", role: "ALL-ROUNDER", country: "AFG", overseas: true, base: 200, rating: 95 },
-      { id: 5, name: "Suryakumar Yadav", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 94 },
-      { id: 6, name: "Jos Buttler", role: "WK-BATTER", country: "ENG", overseas: true, base: 200, rating: 92 },
-      { id: 7, name: "Hardik Pandya", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 200, rating: 93 },
-      { id: 8, name: "Heinrich Klaasen", role: "WK-BATTER", country: "RSA", overseas: true, base: 200, rating: 93 },
-      { id: 9, name: "Rishabh Pant", role: "WK-BATTER", country: "IND", overseas: false, base: 200, rating: 92 },
-      { id: 10, name: "Shubman Gill", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 91 },
-      { id: 11, name: "Andre Russell", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 150, rating: 91 },
-      { id: 12, name: "Ravindra Jadeja", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 150, rating: 90 },
-      { id: 13, name: "Mitchell Starc", role: "BOWLER", country: "AUS", overseas: true, base: 200, rating: 90 },
-      { id: 14, name: "KL Rahul", role: "WK-BATTER", country: "IND", overseas: false, base: 150, rating: 89 },
-      { id: 15, name: "Trent Boult", role: "BOWLER", country: "NZ", overseas: true, base: 150, rating: 90 },
-      { id: 16, name: "Yashasvi Jaiswal", role: "BATTER", country: "IND", overseas: false, base: 150, rating: 91 },
-      { id: 17, name: "Arshdeep Singh", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 88 },
-      { id: 18, name: "Sam Curran", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 150, rating: 87 },
-      { id: 19, name: "Kuldeep Yadav", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 89 },
-      { id: 20, name: "Nicholas Pooran", role: "WK-BATTER", country: "WI", overseas: true, base: 150, rating: 91 },
-      { id: 21, name: "Mohammed Shami", role: "BOWLER", country: "IND", overseas: false, base: 150, rating: 89 },
-      { id: 22, name: "Glenn Maxwell", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 150, rating: 88 },
-      { id: 23, name: "Abhishek Sharma", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50, rating: 86 },
-      { id: 24, name: "Rinku Singh", role: "BATTER", country: "IND", overseas: false, base: 50, rating: 87 },
-      { id: 25, name: "Matheesha Pathirana", role: "BOWLER", country: "SL", overseas: true, base: 100, rating: 88 },
-      { id: 26, name: "Yuzvendra Chahal", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 87 },
-      { id: 27, name: "Tilak Varma", role: "BATTER", country: "IND", overseas: false, base: 50, rating: 86 },
-      { id: 28, name: "Harshit Rana", role: "BOWLER", country: "IND", overseas: false, base: 30, rating: 83 },
-      { id: 29, name: "Nitish Kumar Reddy", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 30, rating: 84 },
-      { id: 30, name: "Jitesh Sharma", role: "WK-BATTER", country: "IND", overseas: false, base: 30, rating: 82 }
+      { id: 3, name: "Rohit Sharma", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 93 },
+      { id: 4, name: "Suryakumar Yadav", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 94 },
+      { id: 5, name: "Hardik Pandya", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 200, rating: 93 },
+      { id: 6, name: "Rishabh Pant", role: "WK-BATTER", country: "IND", overseas: false, base: 200, rating: 92 },
+      { id: 7, name: "Shubman Gill", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 91 },
+      { id: 8, name: "Yashasvi Jaiswal", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 92 },
+      { id: 9, name: "Shreyas Iyer", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 90 },
+      { id: 10, name: "KL Rahul", role: "WK-BATTER", country: "IND", overseas: false, base: 200, rating: 89 },
+      { id: 11, name: "Sanju Samson", role: "WK-BATTER", country: "IND", overseas: false, base: 200, rating: 90 },
+      { id: 12, name: "Ravindra Jadeja", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 200, rating: 90 },
+      { id: 13, name: "Axar Patel", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 200, rating: 90 },
+      { id: 14, name: "Kuldeep Yadav", role: "BOWLER", country: "IND", overseas: false, base: 200, rating: 90 },
+      { id: 15, name: "Arshdeep Singh", role: "BOWLER", country: "IND", overseas: false, base: 200, rating: 89 },
+      { id: 16, name: "Pat Cummins", role: "BOWLER", country: "AUS", overseas: true, base: 200, rating: 93 },
+      { id: 17, name: "Travis Head", role: "BATTER", country: "AUS", overseas: true, base: 200, rating: 93 },
+      { id: 18, name: "Rashid Khan", role: "ALL-ROUNDER", country: "AFG", overseas: true, base: 200, rating: 95 },
+      { id: 19, name: "Heinrich Klaasen", role: "WK-BATTER", country: "RSA", overseas: true, base: 200, rating: 93 },
+      { id: 20, name: "Jos Buttler", role: "WK-BATTER", country: "ENG", overseas: true, base: 200, rating: 92 },
+      { id: 21, name: "Nicholas Pooran", role: "WK-BATTER", country: "WI", overseas: true, base: 200, rating: 92 },
+      { id: 22, name: "Mitchell Starc", role: "BOWLER", country: "AUS", overseas: true, base: 200, rating: 90 },
+      { id: 23, name: "Trent Boult", role: "BOWLER", country: "NZ", overseas: true, base: 200, rating: 90 },
+      { id: 24, name: "Kagiso Rabada", role: "BOWLER", country: "RSA", overseas: true, base: 200, rating: 90 },
+
+      // CAPPED STARS (Base ₹75L – ₹1.5 Cr)
+      { id: 25, name: "Andre Russell", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 150, rating: 91 },
+      { id: 26, name: "Sunil Narine", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 150, rating: 92 },
+      { id: 27, name: "Glenn Maxwell", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 150, rating: 88 },
+      { id: 28, name: "Josh Hazlewood", role: "BOWLER", country: "AUS", overseas: true, base: 150, rating: 91 },
+      { id: 29, name: "Mohammed Shami", role: "BOWLER", country: "IND", overseas: false, base: 150, rating: 89 },
+      { id: 30, name: "Mohammed Siraj", role: "BOWLER", country: "IND", overseas: false, base: 150, rating: 88 },
+      { id: 31, name: "Ishan Kishan", role: "WK-BATTER", country: "IND", overseas: false, base: 150, rating: 87 },
+      { id: 32, name: "Ruturaj Gaikwad", role: "BATTER", country: "IND", overseas: false, base: 150, rating: 89 },
+      { id: 33, name: "Tilak Varma", role: "BATTER", country: "IND", overseas: false, base: 150, rating: 88 },
+      { id: 34, name: "Rinku Singh", role: "BATTER", country: "IND", overseas: false, base: 150, rating: 88 },
+      { id: 35, name: "Abhishek Sharma", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 150, rating: 89 },
+      { id: 36, name: "Varun Chakaravarthy", role: "BOWLER", country: "IND", overseas: false, base: 150, rating: 90 },
+      { id: 37, name: "Yuzvendra Chahal", role: "BOWLER", country: "IND", overseas: false, base: 150, rating: 87 },
+      { id: 38, name: "Ravichandran Ashwin", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 150, rating: 86 },
+      { id: 39, name: "Sam Curran", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 150, rating: 87 },
+      { id: 40, name: "Liam Livingstone", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 150, rating: 87 },
+      { id: 41, name: "Phil Salt", role: "WK-BATTER", country: "ENG", overseas: true, base: 150, rating: 89 },
+      { id: 42, name: "Quinton de Kock", role: "WK-BATTER", country: "RSA", overseas: true, base: 150, rating: 88 },
+      { id: 43, name: "David Miller", role: "BATTER", country: "RSA", overseas: true, base: 150, rating: 87 },
+      { id: 44, name: "Faf du Plessis", role: "BATTER", country: "RSA", overseas: true, base: 150, rating: 86 },
+      { id: 45, name: "Marcus Stoinis", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 150, rating: 87 },
+      { id: 46, name: "Mitchell Marsh", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 150, rating: 87 },
+      { id: 47, name: "Cameron Green", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 150, rating: 88 },
+      { id: 48, name: "Rachin Ravindra", role: "ALL-ROUNDER", country: "NZ", overseas: true, base: 150, rating: 87 },
+      { id: 49, name: "Matheesha Pathirana", role: "BOWLER", country: "SL", overseas: true, base: 150, rating: 89 },
+      { id: 50, name: "Noor Ahmad", role: "BOWLER", country: "AFG", overseas: true, base: 100, rating: 88 },
+      { id: 51, name: "Jofra Archer", role: "BOWLER", country: "ENG", overseas: true, base: 150, rating: 88 },
+      { id: 52, name: "Mark Wood", role: "BOWLER", country: "ENG", overseas: true, base: 150, rating: 87 },
+      { id: 53, name: "Bhuvneshwar Kumar", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 86 },
+      { id: 54, name: "T Natarajan", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 85 },
+      { id: 55, name: "Mukesh Kumar", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 84 },
+      { id: 56, name: "Avesh Khan", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 85 },
+      { id: 57, name: "Khaleel Ahmed", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 85 },
+      { id: 58, name: "Harshal Patel", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 86 },
+      { id: 59, name: "Ravi Bishnoi", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 86 },
+      { id: 60, name: "Washington Sundar", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 100, rating: 85 },
+      { id: 61, name: "Shivam Dube", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 100, rating: 87 },
+      { id: 62, name: "Venkatesh Iyer", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 100, rating: 86 },
+      { id: 63, name: "Krunal Pandya", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 100, rating: 85 },
+      { id: 64, name: "Nitish Rana", role: "BATTER", country: "IND", overseas: false, base: 100, rating: 84 },
+      { id: 65, name: "Rahul Tripathi", role: "BATTER", country: "IND", overseas: false, base: 100, rating: 84 },
+      { id: 66, name: "Ajinkya Rahane", role: "BATTER", country: "IND", overseas: false, base: 100, rating: 83 },
+      { id: 67, name: "Sai Sudharsan", role: "BATTER", country: "IND", overseas: false, base: 100, rating: 88 },
+      { id: 68, name: "Rajat Patidar", role: "BATTER", country: "IND", overseas: false, base: 100, rating: 87 },
+      { id: 69, name: "Riyan Parag", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 100, rating: 87 },
+      { id: 70, name: "Tristan Stubbs", role: "WK-BATTER", country: "RSA", overseas: true, base: 100, rating: 88 },
+      { id: 71, name: "Jake Fraser-McGurk", role: "BATTER", country: "AUS", overseas: true, base: 100, rating: 86 },
+      { id: 72, name: "Will Jacks", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 100, rating: 86 },
+      { id: 73, name: "Jacob Bethell", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 75, rating: 84 },
+      { id: 74, name: "Marco Jansen", role: "ALL-ROUNDER", country: "RSA", overseas: true, base: 100, rating: 87 },
+      { id: 75, name: "Gerald Coetzee", role: "BOWLER", country: "RSA", overseas: true, base: 100, rating: 85 },
+      { id: 76, name: "Anrich Nortje", role: "BOWLER", country: "RSA", overseas: true, base: 100, rating: 86 },
+      { id: 77, name: "Lockie Ferguson", role: "BOWLER", country: "NZ", overseas: true, base: 100, rating: 86 },
+      { id: 78, name: "Devon Conway", role: "WK-BATTER", country: "NZ", overseas: true, base: 100, rating: 87 },
+
+      // VALUE & UNCAPPED PICKS (Base ₹30L – ₹50L)
+      { id: 79, name: "Wanindu Hasaranga", role: "ALL-ROUNDER", country: "SL", overseas: true, base: 50, rating: 87 },
+      { id: 80, name: "Maheesh Theekshana", role: "BOWLER", country: "SL", overseas: true, base: 50, rating: 85 },
+      { id: 81, name: "Rahmanullah Gurbaz", role: "WK-BATTER", country: "AFG", overseas: true, base: 50, rating: 85 },
+      { id: 82, name: "Azmatullah Omarzai", role: "ALL-ROUNDER", country: "AFG", overseas: true, base: 50, rating: 84 },
+      { id: 83, name: "Fazalhaq Farooqi", role: "BOWLER", country: "AFG", overseas: true, base: 50, rating: 84 },
+      { id: 84, name: "Rovman Powell", role: "BATTER", country: "WI", overseas: true, base: 50, rating: 84 },
+      { id: 85, name: "Shimron Hetmyer", role: "BATTER", country: "WI", overseas: true, base: 50, rating: 86 },
+      { id: 86, name: "Romario Shepherd", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 50, rating: 84 },
+      { id: 87, name: "Alzarri Joseph", role: "BOWLER", country: "WI", overseas: true, base: 50, rating: 83 },
+      { id: 88, name: "Tim David", role: "BATTER", country: "AUS", overseas: true, base: 50, rating: 86 },
+      { id: 89, name: "Glenn Phillips", role: "ALL-ROUNDER", country: "NZ", overseas: true, base: 50, rating: 86 },
+      { id: 90, name: "Mitchell Santner", role: "ALL-ROUNDER", country: "NZ", overseas: true, base: 50, rating: 86 },
+      { id: 91, name: "Nitish Kumar Reddy", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50, rating: 86 },
+      { id: 92, name: "Harshit Rana", role: "BOWLER", country: "IND", overseas: false, base: 50, rating: 85 },
+      { id: 93, name: "Mayank Yadav", role: "BOWLER", country: "IND", overseas: false, base: 50, rating: 86 },
+      { id: 94, name: "Dhruv Jurel", role: "WK-BATTER", country: "IND", overseas: false, base: 50, rating: 85 },
+      { id: 95, name: "Jitesh Sharma", role: "WK-BATTER", country: "IND", overseas: false, base: 50, rating: 84 },
+      { id: 96, name: "Prabhsimran Singh", role: "WK-BATTER", country: "IND", overseas: false, base: 50, rating: 84 },
+      { id: 97, name: "Shashank Singh", role: "BATTER", country: "IND", overseas: false, base: 50, rating: 85 },
+      { id: 98, name: "Ashutosh Sharma", role: "BATTER", country: "IND", overseas: false, base: 50, rating: 84 },
+      { id: 99, name: "Ramandeep Singh", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50, rating: 84 },
+      { id: 100, name: "Deepak Chahar", role: "BOWLER", country: "IND", overseas: false, base: 50, rating: 84 },
+      { id: 101, name: "Shardul Thakur", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50, rating: 83 },
+      { id: 102, name: "Prasidh Krishna", role: "BOWLER", country: "IND", overseas: false, base: 50, rating: 85 },
+      { id: 103, name: "Akash Deep", role: "BOWLER", country: "IND", overseas: false, base: 50, rating: 83 },
+      { id: 104, name: "Mohit Sharma", role: "BOWLER", country: "IND", overseas: false, base: 50, rating: 83 },
+      { id: 105, name: "Yash Dayal", role: "BOWLER", country: "IND", overseas: false, base: 50, rating: 84 },
+      { id: 106, name: "Tushar Deshpande", role: "BOWLER", country: "IND", overseas: false, base: 50, rating: 83 },
+      { id: 107, name: "Vaibhav Arora", role: "BOWLER", country: "IND", overseas: false, base: 30, rating: 82 },
+      { id: 108, name: "Suyash Sharma", role: "BOWLER", country: "IND", overseas: false, base: 30, rating: 82 },
+      { id: 109, name: "Nehal Wadhera", role: "BATTER", country: "IND", overseas: false, base: 30, rating: 82 },
+      { id: 110, name: "Ayush Badoni", role: "BATTER", country: "IND", overseas: false, base: 30, rating: 82 },
+      { id: 111, name: "Shahrukh Khan", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 30, rating: 82 },
+      { id: 112, name: "Abdul Samad", role: "BATTER", country: "IND", overseas: false, base: 30, rating: 82 },
+      { id: 113, name: "Sameer Rizvi", role: "BATTER", country: "IND", overseas: false, base: 30, rating: 80 },
+      { id: 114, name: "Angkrish Raghuvanshi", role: "BATTER", country: "IND", overseas: false, base: 30, rating: 82 },
+      { id: 115, name: "Priyansh Arya", role: "BATTER", country: "IND", overseas: false, base: 30, rating: 82 },
+      { id: 116, name: "Vaibhav Suryavanshi", role: "BATTER", country: "IND", overseas: false, base: 30, rating: 82 },
+      { id: 117, name: "Digvesh Rathi", role: "BOWLER", country: "IND", overseas: false, base: 30, rating: 82 },
+      { id: 118, name: "Vipraj Nigam", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 30, rating: 82 },
+      { id: 119, name: "Naman Dhir", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 30, rating: 83 },
+      { id: 120, name: "Abishek Porel", role: "WK-BATTER", country: "IND", overseas: false, base: 30, rating: 83 }
     ];
 
     const MIN_BASE_RESERVE = 30;
@@ -307,6 +411,20 @@
       if (cur < 500) return cur + 25;
       if (cur < 1000) return cur + 50;
       return cur + 100;
+    }
+
+    function buildPool(lotCount) {
+      const marquee = BASE_PLAYERS.filter(p => p.base === 200).sort(() => Math.random() - 0.5);
+      const mid = BASE_PLAYERS.filter(p => p.base >= 75 && p.base < 200).sort(() => Math.random() - 0.5);
+      const budget = BASE_PLAYERS.filter(p => p.base < 75).sort(() => Math.random() - 0.5);
+      const mCount = Math.min(marquee.length, Math.round(lotCount * 0.2));
+      const midCount = Math.min(mid.length, Math.round(lotCount * 0.45));
+      const bCount = Math.max(0, lotCount - mCount - midCount);
+      return [
+        ...marquee.slice(0, mCount),
+        ...mid.slice(0, midCount),
+        ...budget.slice(0, bCount)
+      ];
     }
 
     function playSound(type) {
@@ -357,12 +475,13 @@
       btn.textContent = "Creating...";
       try {
         const purseCr = Math.max(20, Math.min(200, Number($("setPurse").value) || 100));
-        const maxSquad = Math.max(5, Math.min(25, Number($("setSquad").value) || 12));
-        const maxOverseas = Math.max(1, Math.min(10, Number($("setOverseas").value) || 4));
+        const maxSquad = Math.max(5, Math.min(25, Number($("setSquad").value) || 15));
+        const maxOverseas = Math.max(1, Math.min(10, Number($("setOverseas").value) || 5));
         const timerSec = Math.max(5, Math.min(30, Number($("setTimer").value) || 12));
+        const lotCount = Math.min(BASE_PLAYERS.length, Math.max(30, Number($("setLots").value) || 120));
 
         const code = Math.random().toString(36).substring(2, 8).toUpperCase();
-        const shuffledPool = [...BASE_PLAYERS].sort(() => Math.random() - 0.5);
+        const shuffledPool = buildPool(lotCount);
 
         const roomPayload = {
           hostId: myId,
@@ -480,7 +599,7 @@
         showScreen("screenLobby");
         $("lobbyCodeBig").textContent = currentRoomCode;
         $("lobbyRulesText").textContent =
-          `Purse: ${formatMoney(room.settings.purseLakhs)} • Max Squad: ${room.settings.maxSquad} • Max Overseas: ${room.settings.maxOverseas} • Timer: ${room.settings.timerSec}s`;
+          `Purse: ${formatMoney(room.settings.purseLakhs)} • Lots: ${(room.pool || []).length} • Max Squad: ${room.settings.maxSquad} • Max OS: ${room.settings.maxOverseas} • Timer: ${room.settings.timerSec}s`;
 
         const entries = Object.entries(teams);
         $("lobbyCount").textContent = entries.length;
@@ -735,4 +854,4 @@
     };
   </script>
 </body>
-  </html>
+</html>
