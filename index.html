@@ -3,18 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cricket Mega Auction - Live Multiplayer</title>
+  <title>Cricket Mega Auction & Match Simulator</title>
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 <body class="bg-gradient-to-br from-sky-100 via-indigo-100 to-amber-100 text-slate-900 min-h-screen font-sans">
 
   <!-- HEADER -->
-  <header class="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 text-white border-b-4 border-amber-400 shadow-lg sticky top-0 z-20">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+  <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white border-b-4 border-amber-400 shadow-lg sticky top-0 z-20">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-2">
         <span class="text-2xl">🏏</span>
-        <h1 class="font-extrabold text-lg tracking-tight text-amber-300 drop-shadow">CRICKET AUCTION LIVE</h1>
+        <h1 class="font-extrabold text-lg tracking-tight text-amber-300 drop-shadow">CRICKET ARENA</h1>
       </div>
+
+      <!-- MODE SWITCHER -->
+      <div class="flex items-center gap-1.5 bg-black/30 p-1 rounded-xl border border-white/15 text-xs sm:text-sm">
+        <button id="navAuctionBtn" class="px-3 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 transition">
+          🔨 Live Auction
+        </button>
+        <button id="navSimBtn" class="px-3 py-1.5 rounded-lg font-bold text-white/85 hover:bg-white/10 transition">
+          🏏 Match Simulator
+        </button>
+      </div>
+
       <div id="headerInfo" class="hidden flex items-center gap-2 text-xs sm:text-sm">
         <span class="px-2.5 py-1 rounded-lg bg-white/15 border border-white/30 font-mono text-white">
           Room: <strong id="hdrRoomCode" class="text-amber-300"></strong>
@@ -29,13 +40,17 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto p-4">
+  <main class="max-w-7xl mx-auto p-4">
+
+    <!-- ===================================================== -->
+    <!-- PART A: MULTIPLAYER AUCTION SCREENS                   -->
+    <!-- ===================================================== -->
 
     <!-- 1. HOME / CREATE OR JOIN SCREEN -->
     <section id="screenHome" class="max-w-xl mx-auto mt-6 bg-white border-2 border-indigo-200 rounded-2xl p-6 shadow-xl space-y-6">
       <div>
         <h2 class="text-2xl font-extrabold text-indigo-950">Join or Host an Auction</h2>
-        <p class="text-slate-600 text-sm mt-1">Real-time bidding with friends on separate devices.</p>
+        <p class="text-slate-600 text-sm mt-1">250 Current Stars & IPL Legends! Bid live with friends, then play a tournament with your squads.</p>
       </div>
 
       <div class="grid sm:grid-cols-2 gap-4">
@@ -58,7 +73,7 @@
           <div class="grid grid-cols-2 gap-2 text-xs">
             <div>
               <label class="text-slate-700 font-medium">Purse (Cr)</label>
-              <input id="setPurse" type="number" value="100" min="20" max="200"
+              <input id="setPurse" type="number" value="100" min="20" max="300"
                 class="w-full mt-1 px-2 py-1.5 rounded bg-white border border-amber-300 text-slate-900" />
             </div>
             <div>
@@ -81,8 +96,9 @@
               <select id="setLots" class="w-full mt-1 px-2 py-1.5 rounded bg-white border border-amber-300 text-slate-900">
                 <option value="30">30 Lots (Quick)</option>
                 <option value="60">60 Lots (Medium)</option>
-                <option value="90">90 Lots (Large)</option>
-                <option value="120" selected>120 Lots (Full Mega Auction)</option>
+                <option value="100">100 Lots (Standard)</option>
+                <option value="150">150 Lots (Big Auction)</option>
+                <option value="250" selected>250 Lots (Legends + Full Mega Auction)</option>
               </select>
             </div>
           </div>
@@ -141,18 +157,14 @@
 
     <!-- 3. LIVE AUCTION STAGE -->
     <section id="screenLive" class="hidden grid lg:grid-cols-3 gap-5 mt-2">
-      <!-- LEFT / CENTER: CURRENT PLAYER & BIDDING -->
       <div class="lg:col-span-2 space-y-4">
         <div class="bg-white border-2 border-indigo-200 rounded-2xl p-5 shadow-xl relative overflow-hidden">
-          <!-- Timer Bar -->
           <div class="w-full h-2.5 bg-indigo-100 rounded-full overflow-hidden mb-4">
             <div id="timerBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-200" style="width: 100%"></div>
           </div>
 
-          <!-- PLAYER SPOTLIGHT BANNER WITH PHOTO -->
           <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 text-white rounded-xl p-4 shadow-md flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-4">
-              <!-- PLAYER IMAGE / INITIALS AVATAR -->
               <div id="playerPhotoBox" data-pid=""
                 class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-400 to-orange-500 shadow-lg overflow-hidden shrink-0 flex items-center justify-center">
                 <span id="playerInitials" class="text-2xl sm:text-3xl font-black text-slate-950 select-none">VK</span>
@@ -180,7 +192,6 @@
             </div>
           </div>
 
-          <!-- CURRENT BID BOX -->
           <div class="mt-4 grid sm:grid-cols-2 gap-4 bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-300 rounded-xl p-4">
             <div>
               <div class="text-xs uppercase font-bold text-emerald-800">Current Bid</div>
@@ -192,7 +203,6 @@
             </div>
           </div>
 
-          <!-- BID ACTION AREA -->
           <div class="mt-4 space-y-2">
             <button id="placeBidBtn"
               class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 hover:from-amber-300 hover:to-orange-400 disabled:from-slate-200 disabled:to-slate-200 disabled:text-slate-400 text-slate-950 font-black text-xl transition shadow-lg">
@@ -201,7 +211,6 @@
             <p id="bidBlockReason" class="text-xs font-semibold text-center text-rose-600 min-h-[16px]"></p>
           </div>
 
-          <!-- HOST CONTROLS -->
           <div id="hostLiveControls" class="hidden mt-4 pt-4 border-t border-indigo-100 flex flex-wrap gap-2">
             <button id="pauseBtn" class="px-3 py-1.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-xs font-bold">
               ⏸ Pause Timer
@@ -215,7 +224,6 @@
           </div>
         </div>
 
-        <!-- LIVE STATUS & RECENT SOLD FEED -->
         <div class="bg-white border-2 border-indigo-200 rounded-xl p-4 shadow space-y-2">
           <div class="flex items-center justify-between gap-2 text-sm">
             <span class="text-slate-500 font-semibold shrink-0">Latest:</span>
@@ -228,7 +236,6 @@
         </div>
       </div>
 
-      <!-- RIGHT: TEAMS, PURSES & TAKEN PLAYERS -->
       <div class="bg-white border-2 border-indigo-200 rounded-2xl p-4 shadow-xl space-y-3 h-fit">
         <div class="flex items-center justify-between border-b border-indigo-100 pb-2">
           <h3 class="font-extrabold text-sm uppercase tracking-wider text-indigo-900">Franchises & Taken Players</h3>
@@ -239,11 +246,326 @@
 
     <!-- 4. FINISHED / RESULTS SCREEN -->
     <section id="screenFinished" class="hidden mt-6 space-y-6">
-      <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 border-4 border-amber-400 rounded-2xl p-6 text-center text-white shadow-xl">
+      <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 border-4 border-amber-400 rounded-2xl p-6 text-center text-white shadow-xl space-y-3">
         <h2 class="text-3xl font-black text-amber-300">🏆 AUCTION COMPLETE!</h2>
-        <p id="winnerBanner" class="text-lg text-white mt-2 font-semibold"></p>
+        <p id="winnerBanner" class="text-lg text-white font-semibold"></p>
+        <button id="playAuctionTournamentBtn"
+          class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-base shadow-lg transition">
+          🏏 Play Match With Bought Squads →
+        </button>
       </div>
       <div id="finalSquadsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- PART B: CRIKKY-STYLE MATCH SIMULATOR                  -->
+    <!-- ===================================================== -->
+    <section id="screenSim" class="hidden space-y-4 mt-1">
+
+      <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white rounded-2xl p-4 shadow-lg border-2 border-emerald-700 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-2xl shadow">🏏</div>
+          <div>
+            <h2 class="text-xl font-black tracking-tight text-white">Cricket Sixes</h2>
+            <p class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">Roll. Swing. Win. • Single Match or Full Tournament</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span id="simSourceBadge" class="px-3 py-1.5 rounded-lg bg-white/15 border border-white/20 font-bold text-amber-200">
+            IPL 10 Franchises
+          </span>
+          <button id="simResetAllBtn" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold transition">
+            🔄 Change Team / Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 1: CHOOSE YOUR TEAM -->
+      <div id="simStepTeam" class="max-w-lg mx-auto bg-[#fdfbf7] border-t-4 border-amber-500 border-x border-b border-amber-200 rounded-2xl p-6 shadow-xl text-center space-y-4">
+        <div>
+          <h3 class="text-2xl font-serif font-extrabold text-emerald-950">Choose your team</h3>
+          <p class="text-xs text-slate-500 mt-1">Pick a franchise to bat & bowl with</p>
+        </div>
+        <div id="simTeamGrid" class="grid grid-cols-3 gap-2.5"></div>
+      </div>
+
+      <!-- STEP 2: CHOOSE GAME MODE -->
+      <div id="simStepMode" class="hidden max-w-lg mx-auto bg-[#fdfbf7] border-t-4 border-amber-500 border-x border-b border-amber-200 rounded-2xl p-6 shadow-xl text-center space-y-5">
+        <div class="flex items-center justify-center gap-2">
+          <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-xs">🏏</span>
+          <span id="simPickedTeamBadge" class="px-3 py-1 rounded-lg border-2 border-emerald-800 text-emerald-900 font-extrabold text-sm">CSK</span>
+        </div>
+        <p class="text-xs text-slate-500">Choose your game mode</p>
+        <div class="space-y-3">
+          <button id="simModeSingleBtn"
+            class="w-full py-4 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md transition">
+            <div class="font-black text-base tracking-wide">🎮 SINGLE MATCH</div>
+            <div class="text-xs font-medium text-slate-900/80 mt-0.5">Play one match against any opponent</div>
+          </button>
+          <button id="simModeTourneyBtn"
+            class="w-full py-4 px-4 rounded-xl bg-rose-700 hover:bg-rose-600 text-white shadow-md transition">
+            <div class="font-black text-base tracking-wide">🏆 TOURNAMENT</div>
+            <div class="text-xs font-medium text-rose-100 mt-0.5">Round robin + playoffs like IPL</div>
+          </button>
+        </div>
+        <button id="simBackToTeamBtn" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline">
+          ← Choose different team
+        </button>
+      </div>
+
+      <!-- STEP 2B: PICK OPPONENT -->
+      <div id="simStepOpponent" class="hidden max-w-lg mx-auto bg-[#fdfbf7] border-t-4 border-amber-500 border-x border-b border-amber-200 rounded-2xl p-6 shadow-xl text-center space-y-4">
+        <div>
+          <h3 class="text-2xl font-serif font-extrabold text-emerald-950">Choose Opponent</h3>
+          <p class="text-xs text-slate-500 mt-1">Who will <strong id="simOppYourTeam">CSK</strong> face?</p>
+        </div>
+        <div id="simOpponentGrid" class="grid grid-cols-3 gap-2.5"></div>
+        <button id="simBackToModeBtn" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline">
+          ← Back to game mode
+        </button>
+      </div>
+
+      <!-- STEP 3 & 4: ACTIVE MATCH / LEAGUE SHELL -->
+      <div id="simShell" class="hidden space-y-4">
+
+        <!-- TOSS SCREEN -->
+        <div id="simStepToss" class="hidden max-w-xl mx-auto bg-[#fdfbf7] border-t-4 border-amber-500 border-x border-b border-amber-200 rounded-2xl p-6 shadow-xl space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-xl">🏏</span>
+            <div>
+              <h3 id="simTossTitle" class="font-extrabold text-emerald-950 text-base">League Match 1</h3>
+              <p id="simTossSubtitle" class="text-xs text-slate-500">Match 1 • Season opener</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-11 items-center gap-2 text-center">
+            <div class="col-span-5 p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300">
+              <div id="simTossYouShort" class="inline-block px-3 py-1 rounded-lg border border-emerald-700 font-black text-emerald-900 bg-white mb-2">CSK</div>
+              <div id="simTossYouName" class="font-bold text-sm text-slate-900">Chennai Super Kings</div>
+              <div class="text-[10px] font-bold uppercase text-emerald-700 mt-1">YOU</div>
+            </div>
+            <div class="col-span-1 text-xs font-black italic text-slate-400">VS</div>
+            <div class="col-span-5 p-4 rounded-xl bg-amber-50/70 border border-amber-200">
+              <div id="simTossOppShort" class="inline-block px-3 py-1 rounded-lg border border-amber-300 font-black text-slate-800 bg-white mb-2">DC</div>
+              <div id="simTossOppName" class="font-bold text-sm text-slate-900">Delhi Capitals</div>
+              <div class="text-[10px] font-bold uppercase text-slate-500 mt-1">OPPONENT</div>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl border border-amber-200 bg-white space-y-3">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold uppercase text-slate-500">🪙 TOSS</span>
+              <span id="simTossMessage" class="font-extrabold text-emerald-900">You won the toss — bat or bowl?</span>
+            </div>
+            <div id="simTossUserBtns" class="grid grid-cols-2 gap-3">
+              <button id="simBatFirstBtn" class="py-3 rounded-xl border-2 border-slate-200 hover:border-emerald-600 hover:bg-emerald-50 font-extrabold text-xs text-slate-900 transition">
+                BAT FIRST
+              </button>
+              <button id="simBowlFirstBtn" class="py-3 rounded-xl border-2 border-slate-200 hover:border-emerald-600 hover:bg-emerald-50 font-extrabold text-xs text-slate-900 transition">
+                BOWL FIRST
+              </button>
+            </div>
+            <button id="simTossStartBtn" class="hidden w-full py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-sm transition">
+              START MATCH ▶
+            </button>
+          </div>
+
+          <button id="simExitBtn" class="w-full py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700">
+            🚪 Exit
+          </button>
+        </div>
+
+        <!-- TAB 1: LIVE MATCH -->
+        <div id="simTabMatch" class="hidden grid lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-5 bg-[#fdfbf7] border-t-4 border-amber-500 border-x border-b border-amber-200 rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="grid grid-cols-2 text-center border-b border-amber-200">
+              <div class="p-3 bg-amber-50/70">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">CRR</div>
+                <div id="simCrr" class="text-xl font-black text-slate-900">0</div>
+              </div>
+              <div class="p-3 bg-emerald-50/80 border-l border-amber-200">
+                <div id="simProjLabel" class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">PROJECTED</div>
+                <div id="simProjVal" class="text-xl font-black text-emerald-900">0</div>
+              </div>
+            </div>
+
+            <div class="p-5 flex items-center justify-between gap-4 border-b border-amber-100">
+              <div>
+                <div id="simInningsTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">CSK • 1ST INNINGS</div>
+                <div id="simMainScore" class="text-5xl font-black text-slate-900 tracking-tight my-1">
+                  0<span class="text-2xl text-slate-500 font-bold">/0</span>
+                </div>
+                <span id="simOversBadge" class="inline-block px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-mono font-bold">
+                  OVERS 0.0
+                </span>
+              </div>
+
+              <div class="flex flex-col items-center">
+                <div id="simBallCircle"
+                  class="w-20 h-20 rounded-full border-4 border-amber-200 bg-white shadow-inner flex items-center justify-center text-2xl font-black text-slate-700">
+                  -
+                </div>
+                <span id="simLastBallText" class="text-[11px] text-slate-500 font-semibold mt-1.5 text-center max-w-[120px]">Ready</span>
+              </div>
+            </div>
+
+            <div id="simChaseBanner" class="hidden bg-amber-100 border-b border-amber-300 px-4 py-2 text-xs font-extrabold text-amber-950 text-center"></div>
+            <div id="simResultBanner" class="hidden bg-emerald-800 text-amber-300 px-4 py-3 text-sm font-black text-center"></div>
+
+            <div class="p-4 space-y-3 flex-1">
+              <div class="flex justify-between items-center text-xs font-extrabold uppercase text-amber-800">
+                <span id="simMatchTitle">LEAGUE MATCH 1</span>
+                <span id="simFixtureTeams">CSK vs DC</span>
+              </div>
+
+              <div class="rounded-xl border border-amber-200 overflow-hidden bg-white text-xs">
+                <div class="grid grid-cols-12 bg-amber-50/90 px-3 py-1.5 font-bold text-slate-600">
+                  <div class="col-span-6">Batter</div>
+                  <div class="col-span-2 text-right">R</div>
+                  <div class="col-span-2 text-right">B</div>
+                  <div class="col-span-2 text-right">SR</div>
+                </div>
+                <div id="simCreaseBatters" class="divide-y divide-amber-100"></div>
+
+                <div class="grid grid-cols-12 bg-amber-50/90 px-3 py-1.5 font-bold text-slate-600 border-t border-amber-200">
+                  <div class="col-span-6">Bowler</div>
+                  <div class="col-span-2 text-right">O</div>
+                  <div class="col-span-2 text-right">R</div>
+                  <div class="col-span-2 text-right">W</div>
+                </div>
+                <div id="simCreaseBowler" class="px-3 py-2 grid grid-cols-12 items-center font-medium text-slate-800"></div>
+              </div>
+
+              <div class="flex justify-between items-center text-xs text-slate-600 px-1">
+                <span>Partnership: <strong id="simPartnership" class="text-slate-900">0 (0)</strong></span>
+                <span id="simOverBalls" class="font-mono text-[11px] text-slate-500"></span>
+              </div>
+
+              <div id="simPickerBox" class="hidden space-y-2 pt-1">
+                <div id="simPickerTitle" class="text-center text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                  SELECT STRIKER
+                </div>
+                <div id="simPickerGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
+              </div>
+
+              <div id="simTacticsBox" class="hidden grid grid-cols-2 gap-3 pt-1">
+                <button id="simSafeBtn"
+                  class="py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 active:scale-[0.98] text-white font-black tracking-wide shadow-md transition">
+                  SAFE
+                </button>
+                <button id="simAggBtn"
+                  class="py-3.5 rounded-xl bg-rose-700 hover:bg-rose-600 active:scale-[0.98] text-white font-black tracking-wide shadow-md transition">
+                  AGGRESSIVE
+                </button>
+              </div>
+
+              <button id="simInningsBtn"
+                class="w-full py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-extrabold text-xs tracking-wide transition">
+                ⏩ SIMULATE INNINGS
+              </button>
+
+              <button id="simNextMatchBtn"
+                class="hidden w-full py-3 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-black text-sm shadow-md transition">
+                ▶ Play Next Match
+              </button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7 bg-[#fdfbf7] border border-amber-200 rounded-2xl shadow-xl overflow-hidden flex flex-col">
+            <div class="overflow-x-auto flex-1">
+              <table class="w-full text-xs">
+                <thead class="bg-amber-50/70 text-slate-500 border-b border-amber-100">
+                  <tr>
+                    <th class="text-left px-3 py-2.5 font-bold">Batter</th>
+                    <th class="text-right px-2 py-2.5 font-bold">R</th>
+                    <th class="text-right px-2 py-2.5 font-bold">B</th>
+                    <th class="text-right px-2 py-2.5 font-bold">4</th>
+                    <th class="text-right px-2 py-2.5 font-bold">6</th>
+                    <th class="text-right px-3 py-2.5 font-bold">SR</th>
+                  </tr>
+                </thead>
+                <tbody id="simFullBatTable" class="divide-y divide-slate-100 bg-white"></tbody>
+              </table>
+
+              <div class="border-t border-emerald-200 bg-emerald-50/40">
+                <table class="w-full text-xs">
+                  <thead class="text-slate-500 border-b border-emerald-100">
+                    <tr>
+                      <th class="text-left px-3 py-2 font-bold">Bowler</th>
+                      <th class="text-right px-2 py-2 font-bold">O</th>
+                      <th class="text-right px-2 py-2 font-bold">R</th>
+                      <th class="text-right px-2 py-2 font-bold">W</th>
+                      <th class="text-right px-3 py-2 font-bold">ECO</th>
+                    </tr>
+                  </thead>
+                  <tbody id="simFullBowlTable" class="divide-y divide-emerald-100 bg-white"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: MATCHES / FIXTURES -->
+        <div id="simTabMatches" class="hidden bg-white border border-amber-200 rounded-2xl p-5 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3">
+            <h3 class="text-lg font-extrabold text-emerald-950">Fixtures & Playoffs</h3>
+            <button id="simAutoAllBtn" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow">
+              ⚡ Simulate Remaining League Matches
+            </button>
+          </div>
+          <div id="simFixturesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+        </div>
+
+        <!-- TAB 3: POINTS TABLE -->
+        <div id="simTabTable" class="hidden bg-white border border-amber-200 rounded-2xl p-5 shadow-xl space-y-4">
+          <h3 class="text-lg font-extrabold text-emerald-950 border-b border-amber-100 pb-2">Points Table (Top 4 Qualify)</h3>
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+              <thead class="bg-emerald-900 text-amber-300 text-xs uppercase">
+                <tr>
+                  <th class="text-left px-3 py-2.5 rounded-tl-lg"># Team</th>
+                  <th class="text-center px-2 py-2.5">P</th>
+                  <th class="text-center px-2 py-2.5">W</th>
+                  <th class="text-center px-2 py-2.5">L</th>
+                  <th class="text-center px-2 py-2.5">T</th>
+                  <th class="text-center px-2 py-2.5">Pts</th>
+                  <th class="text-right px-3 py-2.5 rounded-tr-lg">NRR</th>
+                </tr>
+              </thead>
+              <tbody id="simPointsBody" class="divide-y divide-slate-200"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 4: STATS (ORANGE & PURPLE CAPS) -->
+        <div id="simTabStats" class="hidden grid md:grid-cols-2 gap-5">
+          <div class="bg-white border-2 border-orange-300 rounded-2xl p-5 shadow-xl space-y-3">
+            <h3 class="text-lg font-extrabold text-orange-700 border-b border-orange-100 pb-2">🧡 Orange Cap (Most Runs)</h3>
+            <div id="simOrangeList" class="space-y-2 text-sm"></div>
+          </div>
+          <div class="bg-white border-2 border-purple-300 rounded-2xl p-5 shadow-xl space-y-3">
+            <h3 class="text-lg font-extrabold text-purple-700 border-b border-purple-100 pb-2">💜 Purple Cap (Most Wickets)</h3>
+            <div id="simPurpleList" class="space-y-2 text-sm"></div>
+          </div>
+        </div>
+
+        <!-- BOTTOM NAVIGATION BAR -->
+        <div id="simBottomBar" class="bg-white border border-amber-200 rounded-2xl p-1.5 shadow-lg grid grid-cols-4 gap-1.5 sticky bottom-2 z-10">
+          <button data-simtab="match" class="sim-tab-btn py-2.5 rounded-xl text-xs font-bold flex flex-col items-center gap-0.5 bg-emerald-50 text-emerald-900 border border-emerald-200">
+            <span>🏠</span><span>Home</span>
+          </button>
+          <button data-simtab="matches" class="sim-tab-btn py-2.5 rounded-xl text-xs font-bold flex flex-col items-center gap-0.5 text-slate-600 hover:bg-slate-50">
+            <span>📋</span><span>Matches</span>
+          </button>
+          <button data-simtab="table" class="sim-tab-btn py-2.5 rounded-xl text-xs font-bold flex flex-col items-center gap-0.5 text-slate-600 hover:bg-slate-50">
+            <span>📊</span><span>Table</span>
+          </button>
+          <button data-simtab="stats" class="sim-tab-btn py-2.5 rounded-xl text-xs font-bold flex flex-col items-center gap-0.5 text-slate-600 hover:bg-slate-50">
+            <span>📈</span><span>Stats</span>
+          </button>
+        </div>
+      </div>
+
     </section>
 
   </main>
@@ -268,7 +590,7 @@
     const db = getDatabase(app);
 
     const BASE_PLAYERS = [
-      // MARQUEE (Base ₹2 Cr)
+      // CURRENT MARQUEE (Base ₹2 Cr)
       { id: 1, name: "Virat Kohli", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 96 },
       { id: 2, name: "Jasprit Bumrah", role: "BOWLER", country: "IND", overseas: false, base: 200, rating: 97 },
       { id: 3, name: "Rohit Sharma", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 93 },
@@ -294,7 +616,7 @@
       { id: 23, name: "Trent Boult", role: "BOWLER", country: "NZ", overseas: true, base: 200, rating: 90 },
       { id: 24, name: "Kagiso Rabada", role: "BOWLER", country: "RSA", overseas: true, base: 200, rating: 90 },
 
-      // CAPPED STARS (Base ₹75L – ₹1.5 Cr)
+      // CURRENT CAPPED STARS (Base ₹75L – ₹1.5 Cr)
       { id: 25, name: "Andre Russell", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 150, rating: 91 },
       { id: 26, name: "Sunil Narine", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 150, rating: 92 },
       { id: 27, name: "Glenn Maxwell", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 150, rating: 88 },
@@ -392,11 +714,152 @@
       { id: 117, name: "Digvesh Rathi", role: "BOWLER", country: "IND", overseas: false, base: 30, rating: 82 },
       { id: 118, name: "Vipraj Nigam", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 30, rating: 82 },
       { id: 119, name: "Naman Dhir", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 30, rating: 83 },
-      { id: 120, name: "Abishek Porel", role: "WK-BATTER", country: "IND", overseas: false, base: 30, rating: 83 }
+      { id: 120, name: "Abishek Porel", role: "WK-BATTER", country: "IND", overseas: false, base: 30, rating: 83 },
+
+      // OLD STAR IPL LEGENDS - MARQUEE (Base ₹2 Cr)
+      { id: 121, name: "MS Dhoni", role: "WK-BATTER", country: "IND", overseas: false, base: 200, rating: 96 },
+      { id: 122, name: "AB de Villiers", role: "WK-BATTER", country: "RSA", overseas: true, base: 200, rating: 97 },
+      { id: 123, name: "Chris Gayle", role: "BATTER", country: "WI", overseas: true, base: 200, rating: 96 },
+      { id: 124, name: "Suresh Raina", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 95 },
+      { id: 125, name: "Lasith Malinga", role: "BOWLER", country: "SL", overseas: true, base: 200, rating: 96 },
+      { id: 126, name: "David Warner", role: "BATTER", country: "AUS", overseas: true, base: 200, rating: 95 },
+      { id: 127, name: "Yuvraj Singh", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 200, rating: 93 },
+      { id: 128, name: "Sachin Tendulkar", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 95 },
+      { id: 129, name: "Virender Sehwag", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 93 },
+      { id: 130, name: "Gautam Gambhir", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 92 },
+      { id: 131, name: "Kieron Pollard", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 200, rating: 93 },
+      { id: 132, name: "Dwayne Bravo", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 200, rating: 93 },
+      { id: 133, name: "Shane Watson", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 200, rating: 93 },
+      { id: 134, name: "Dale Steyn", role: "BOWLER", country: "RSA", overseas: true, base: 200, rating: 93 },
+      { id: 135, name: "Jacques Kallis", role: "ALL-ROUNDER", country: "RSA", overseas: true, base: 200, rating: 92 },
+      { id: 136, name: "Shikhar Dhawan", role: "BATTER", country: "IND", overseas: false, base: 200, rating: 91 },
+      { id: 137, name: "Harbhajan Singh", role: "BOWLER", country: "IND", overseas: false, base: 200, rating: 90 },
+      { id: 138, name: "Zaheer Khan", role: "BOWLER", country: "IND", overseas: false, base: 200, rating: 90 },
+      { id: 139, name: "Shane Warne", role: "BOWLER", country: "AUS", overseas: true, base: 200, rating: 93 },
+      { id: 140, name: "Adam Gilchrist", role: "WK-BATTER", country: "AUS", overseas: true, base: 200, rating: 92 },
+
+      // CLASSIC IPL LEGENDS & CHAMPIONS (Base ₹1 Cr – ₹1.5 Cr)
+      { id: 141, name: "Brendon McCullum", role: "WK-BATTER", country: "NZ", overseas: true, base: 150, rating: 90 },
+      { id: 142, name: "Michael Hussey", role: "BATTER", country: "AUS", overseas: true, base: 150, rating: 91 },
+      { id: 143, name: "Shaun Marsh", role: "BATTER", country: "AUS", overseas: true, base: 150, rating: 89 },
+      { id: 144, name: "Matthew Hayden", role: "BATTER", country: "AUS", overseas: true, base: 150, rating: 90 },
+      { id: 145, name: "Andrew Symonds", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 150, rating: 89 },
+      { id: 146, name: "Brett Lee", role: "BOWLER", country: "AUS", overseas: true, base: 150, rating: 89 },
+      { id: 147, name: "Mitchell Johnson", role: "BOWLER", country: "AUS", overseas: true, base: 150, rating: 89 },
+      { id: 148, name: "Muttiah Muralitharan", role: "BOWLER", country: "SL", overseas: true, base: 150, rating: 90 },
+      { id: 149, name: "Kumar Sangakkara", role: "WK-BATTER", country: "SL", overseas: true, base: 150, rating: 89 },
+      { id: 150, name: "Mahela Jayawardene", role: "BATTER", country: "SL", overseas: true, base: 150, rating: 88 },
+      { id: 151, name: "Sanath Jayasuriya", role: "ALL-ROUNDER", country: "SL", overseas: true, base: 150, rating: 89 },
+      { id: 152, name: "Tillakaratne Dilshan", role: "BATTER", country: "SL", overseas: true, base: 150, rating: 88 },
+      { id: 153, name: "Anil Kumble", role: "BOWLER", country: "IND", overseas: false, base: 150, rating: 90 },
+      { id: 154, name: "Rahul Dravid", role: "BATTER", country: "IND", overseas: false, base: 150, rating: 88 },
+      { id: 155, name: "Sourav Ganguly", role: "BATTER", country: "IND", overseas: false, base: 150, rating: 88 },
+      { id: 156, name: "VVS Laxman", role: "BATTER", country: "IND", overseas: false, base: 150, rating: 85 },
+      { id: 157, name: "Yusuf Pathan", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 150, rating: 90 },
+      { id: 158, name: "Irfan Pathan", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 150, rating: 88 },
+      { id: 159, name: "Robin Uthappa", role: "WK-BATTER", country: "IND", overseas: false, base: 150, rating: 89 },
+      { id: 160, name: "Ambati Rayudu", role: "BATTER", country: "IND", overseas: false, base: 150, rating: 89 },
+      { id: 161, name: "Dinesh Karthik", role: "WK-BATTER", country: "IND", overseas: false, base: 150, rating: 89 },
+      { id: 162, name: "Ashish Nehra", role: "BOWLER", country: "IND", overseas: false, base: 150, rating: 88 },
+      { id: 163, name: "Amit Mishra", role: "BOWLER", country: "IND", overseas: false, base: 150, rating: 88 },
+      { id: 164, name: "Piyush Chawla", role: "BOWLER", country: "IND", overseas: false, base: 150, rating: 87 },
+      { id: 165, name: "Imran Tahir", role: "BOWLER", country: "RSA", overseas: true, base: 150, rating: 90 },
+      { id: 166, name: "Morne Morkel", role: "BOWLER", country: "RSA", overseas: true, base: 150, rating: 89 },
+      { id: 167, name: "Chris Morris", role: "ALL-ROUNDER", country: "RSA", overseas: true, base: 150, rating: 88 },
+      { id: 168, name: "Kevin Pietersen", role: "BATTER", country: "ENG", overseas: true, base: 150, rating: 89 },
+      { id: 169, name: "Eoin Morgan", role: "BATTER", country: "ENG", overseas: true, base: 150, rating: 88 },
+      { id: 170, name: "Shakib Al Hasan", role: "ALL-ROUNDER", country: "BAN", overseas: true, base: 150, rating: 88 },
+      { id: 171, name: "Albie Morkel", role: "ALL-ROUNDER", country: "RSA", overseas: true, base: 100, rating: 88 },
+      { id: 172, name: "Dwayne Smith", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 100, rating: 87 },
+      { id: 173, name: "Lendl Simmons", role: "BATTER", country: "WI", overseas: true, base: 100, rating: 87 },
+      { id: 174, name: "Shaun Pollock", role: "ALL-ROUNDER", country: "RSA", overseas: true, base: 100, rating: 87 },
+      { id: 175, name: "Graeme Smith", role: "BATTER", country: "RSA", overseas: true, base: 100, rating: 86 },
+      { id: 176, name: "Herschelle Gibbs", role: "BATTER", country: "RSA", overseas: true, base: 100, rating: 86 },
+      { id: 177, name: "JP Duminy", role: "ALL-ROUNDER", country: "RSA", overseas: true, base: 100, rating: 87 },
+      { id: 178, name: "Ross Taylor", role: "BATTER", country: "NZ", overseas: true, base: 100, rating: 87 },
+      { id: 179, name: "Daniel Vettori", role: "ALL-ROUNDER", country: "NZ", overseas: true, base: 100, rating: 87 },
+      { id: 180, name: "Stephen Fleming", role: "BATTER", country: "NZ", overseas: true, base: 100, rating: 85 },
+      { id: 181, name: "Aaron Finch", role: "BATTER", country: "AUS", overseas: true, base: 100, rating: 87 },
+      { id: 182, name: "Steve Smith", role: "BATTER", country: "AUS", overseas: true, base: 100, rating: 89 },
+      { id: 183, name: "Brad Hodge", role: "BATTER", country: "AUS", overseas: true, base: 100, rating: 86 },
+      { id: 184, name: "George Bailey", role: "BATTER", country: "AUS", overseas: true, base: 100, rating: 85 },
+      { id: 185, name: "James Faulkner", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 100, rating: 87 },
+      { id: 186, name: "Shaun Tait", role: "BOWLER", country: "AUS", overseas: true, base: 100, rating: 85 },
+      { id: 187, name: "Brad Hogg", role: "BOWLER", country: "AUS", overseas: true, base: 100, rating: 85 },
+      { id: 188, name: "Doug Bollinger", role: "BOWLER", country: "AUS", overseas: true, base: 100, rating: 86 },
+      { id: 189, name: "Dirk Nannes", role: "BOWLER", country: "AUS", overseas: true, base: 100, rating: 85 },
+      { id: 190, name: "Ryan Harris", role: "BOWLER", country: "AUS", overseas: true, base: 100, rating: 86 },
+      { id: 191, name: "Wriddhiman Saha", role: "WK-BATTER", country: "IND", overseas: false, base: 100, rating: 86 },
+      { id: 192, name: "Murali Vijay", role: "BATTER", country: "IND", overseas: false, base: 100, rating: 86 },
+      { id: 193, name: "Parthiv Patel", role: "WK-BATTER", country: "IND", overseas: false, base: 100, rating: 85 },
+      { id: 194, name: "Umesh Yadav", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 86 },
+      { id: 195, name: "Ishant Sharma", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 85 },
+      { id: 196, name: "Praveen Kumar", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 85 },
+      { id: 197, name: "RP Singh", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 86 },
+      { id: 198, name: "Munaf Patel", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 85 },
+      { id: 199, name: "Pragyan Ojha", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 86 },
+      { id: 200, name: "S Sreesanth", role: "BOWLER", country: "IND", overseas: false, base: 100, rating: 85 },
+      { id: 229, name: "Kane Williamson", role: "BATTER", country: "NZ", overseas: true, base: 150, rating: 90 },
+      { id: 230, name: "Ben Stokes", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 150, rating: 90 },
+      { id: 231, name: "Jonny Bairstow", role: "WK-BATTER", country: "ENG", overseas: true, base: 100, rating: 88 },
+      { id: 238, name: "Sohail Tanvir", role: "BOWLER", country: "PAK", overseas: true, base: 100, rating: 87 },
+      { id: 239, name: "Shoaib Akhtar", role: "BOWLER", country: "PAK", overseas: true, base: 100, rating: 88 },
+
+      // CULT IPL FAVORITES & VALUE STARS (Base ₹30L – ₹75L)
+      { id: 201, name: "Lakshmipathy Balaji", role: "BOWLER", country: "IND", overseas: false, base: 75, rating: 85 },
+      { id: 202, name: "Vinay Kumar", role: "BOWLER", country: "IND", overseas: false, base: 75, rating: 85 },
+      { id: 203, name: "Dhawal Kulkarni", role: "BOWLER", country: "IND", overseas: false, base: 75, rating: 84 },
+      { id: 204, name: "Jaydev Unadkat", role: "BOWLER", country: "IND", overseas: false, base: 75, rating: 84 },
+      { id: 205, name: "Sandeep Sharma", role: "BOWLER", country: "IND", overseas: false, base: 75, rating: 86 },
+      { id: 206, name: "Siddarth Kaul", role: "BOWLER", country: "IND", overseas: false, base: 75, rating: 83 },
+      { id: 207, name: "Karn Sharma", role: "BOWLER", country: "IND", overseas: false, base: 75, rating: 84 },
+      { id: 208, name: "Rahul Chahar", role: "BOWLER", country: "IND", overseas: false, base: 75, rating: 84 },
+      { id: 209, name: "Mayank Agarwal", role: "BATTER", country: "IND", overseas: false, base: 75, rating: 85 },
+      { id: 210, name: "Manish Pandey", role: "BATTER", country: "IND", overseas: false, base: 75, rating: 86 },
+      { id: 211, name: "Manoj Tiwary", role: "BATTER", country: "IND", overseas: false, base: 75, rating: 84 },
+      { id: 212, name: "Saurabh Tiwary", role: "BATTER", country: "IND", overseas: false, base: 75, rating: 83 },
+      { id: 213, name: "Kedar Jadhav", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 75, rating: 84 },
+      { id: 214, name: "Stuart Binny", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 75, rating: 82 },
+      { id: 215, name: "Rishi Dhawan", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 75, rating: 82 },
+      { id: 216, name: "Pawan Negi", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 75, rating: 82 },
+      { id: 217, name: "Naman Ojha", role: "WK-BATTER", country: "IND", overseas: false, base: 75, rating: 83 },
+      { id: 218, name: "Subramaniam Badrinath", role: "BATTER", country: "IND", overseas: false, base: 75, rating: 85 },
+      { id: 219, name: "Shadab Jakati", role: "BOWLER", country: "IND", overseas: false, base: 75, rating: 83 },
+      { id: 220, name: "Rajat Bhatia", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 75, rating: 84 },
+      { id: 221, name: "Darren Sammy", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 75, rating: 84 },
+      { id: 222, name: "Samuel Badree", role: "BOWLER", country: "WI", overseas: true, base: 75, rating: 85 },
+      { id: 223, name: "Jason Holder", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 75, rating: 85 },
+      { id: 224, name: "Evin Lewis", role: "BATTER", country: "WI", overseas: true, base: 75, rating: 85 },
+      { id: 225, name: "Chris Lynn", role: "BATTER", country: "AUS", overseas: true, base: 75, rating: 86 },
+      { id: 226, name: "Moises Henriques", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 75, rating: 85 },
+      { id: 227, name: "Ben Cutting", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 75, rating: 84 },
+      { id: 228, name: "Nathan Coulter-Nile", role: "BOWLER", country: "AUS", overseas: true, base: 75, rating: 85 },
+      { id: 232, name: "Jason Roy", role: "BATTER", country: "ENG", overseas: true, base: 75, rating: 86 },
+      { id: 233, name: "Moeen Ali", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 75, rating: 86 },
+      { id: 234, name: "Chris Woakes", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 75, rating: 85 },
+      { id: 235, name: "Adil Rashid", role: "BOWLER", country: "ENG", overseas: true, base: 75, rating: 86 },
+      { id: 236, name: "Mustafizur Rahman", role: "BOWLER", country: "BAN", overseas: true, base: 75, rating: 86 },
+      { id: 237, name: "Mashrafe Mortaza", role: "BOWLER", country: "BAN", overseas: true, base: 50, rating: 83 },
+      { id: 240, name: "Umar Gul", role: "BOWLER", country: "PAK", overseas: true, base: 75, rating: 85 },
+      { id: 241, name: "Prithvi Shaw", role: "BATTER", country: "IND", overseas: false, base: 50, rating: 84 },
+      { id: 242, name: "Devdutt Padikkal", role: "BATTER", country: "IND", overseas: false, base: 50, rating: 84 },
+      { id: 243, name: "Rahul Tewatia", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50, rating: 85 },
+      { id: 244, name: "Vijay Shankar", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50, rating: 83 },
+      { id: 245, name: "Karun Nair", role: "BATTER", country: "IND", overseas: false, base: 50, rating: 84 },
+      { id: 246, name: "Cheteshwar Pujara", role: "BATTER", country: "IND", overseas: false, base: 50, rating: 83 },
+      { id: 247, name: "Deepak Hooda", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50, rating: 83 },
+      { id: 248, name: "Sarfaraz Khan", role: "BATTER", country: "IND", overseas: false, base: 30, rating: 82 },
+      { id: 249, name: "Navdeep Saini", role: "BOWLER", country: "IND", overseas: false, base: 30, rating: 82 },
+      { id: 250, name: "Shivam Mavi", role: "BOWLER", country: "IND", overseas: false, base: 30, rating: 82 }
     ];
 
     const MIN_BASE_RESERVE = 30;
+    const $ = (id) => document.getElementById(id);
+    const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
+    // =========================================================
+    // PART A: MULTIPLAYER AUCTION LOGIC
+    // =========================================================
     let myId = localStorage.getItem("cricket_auction_uid");
     if (!myId) {
       myId = "u_" + Math.random().toString(36).slice(2, 10);
@@ -414,11 +877,9 @@
     let currentRoomData = null;
     let timerInterval = null;
     let isResolvingLot = false;
+    let activeAppMode = "auction";
     const openSquads = new Set([myId]);
     const photoCache = new Map();
-
-    const $ = (id) => document.getElementById(id);
-    const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
     function getInitials(name) {
       const parts = String(name || "").trim().split(/\s+/);
@@ -496,14 +957,22 @@
       const marquee = BASE_PLAYERS.filter(p => p.base === 200).sort(() => Math.random() - 0.5);
       const mid = BASE_PLAYERS.filter(p => p.base >= 75 && p.base < 200).sort(() => Math.random() - 0.5);
       const budget = BASE_PLAYERS.filter(p => p.base < 75).sort(() => Math.random() - 0.5);
-      const mCount = Math.min(marquee.length, Math.round(lotCount * 0.2));
-      const midCount = Math.min(mid.length, Math.round(lotCount * 0.45));
-      const bCount = Math.max(0, lotCount - mCount - midCount);
-      return [
-        ...marquee.slice(0, mCount),
-        ...mid.slice(0, midCount),
-        ...budget.slice(0, bCount)
+
+      const mTarget = Math.min(marquee.length, Math.round(lotCount * 0.2));
+      const midTarget = Math.min(mid.length, Math.round(lotCount * 0.5));
+      const chosen = [
+        ...marquee.slice(0, mTarget),
+        ...mid.slice(0, midTarget)
       ];
+      const remainingNeeded = lotCount - chosen.length;
+      chosen.push(...budget.slice(0, remainingNeeded));
+
+      if (chosen.length < lotCount) {
+        const usedIds = new Set(chosen.map(p => p.id));
+        const leftovers = [...marquee, ...mid, ...budget].filter(p => !usedIds.has(p.id));
+        chosen.push(...leftovers.slice(0, lotCount - chosen.length));
+      }
+      return chosen;
     }
 
     function playSound(type) {
@@ -529,11 +998,33 @@
     }
 
     function showScreen(name) {
-      ["screenHome", "screenLobby", "screenLive", "screenFinished"].forEach(id => {
+      ["screenHome", "screenLobby", "screenLive", "screenFinished", "screenSim"].forEach(id => {
         $(id).classList.toggle("hidden", id !== name);
       });
-      $("headerInfo").classList.toggle("hidden", name === "screenHome");
+      $("headerInfo").classList.toggle("hidden", name === "screenHome" || name === "screenSim");
     }
+
+    function switchMode(mode) {
+      activeAppMode = mode;
+      $("navAuctionBtn").className = mode === "auction"
+        ? "px-3 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 transition"
+        : "px-3 py-1.5 rounded-lg font-bold text-white/85 hover:bg-white/10 transition";
+      $("navSimBtn").className = mode === "sim"
+        ? "px-3 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 transition"
+        : "px-3 py-1.5 rounded-lg font-bold text-white/85 hover:bg-white/10 transition";
+
+      if (mode === "sim") {
+        showScreen("screenSim");
+        if (!sim.teamsMap) initDefaultSimTeams();
+        renderSim();
+      } else {
+        if (currentRoomData) renderRoom(currentRoomData);
+        else showScreen("screenHome");
+      }
+    }
+
+    $("navAuctionBtn").onclick = () => switchMode("auction");
+    $("navSimBtn").onclick = () => switchMode("sim");
 
     function showHomeError(msg) {
       const el = $("homeError");
@@ -562,11 +1053,11 @@
       btn.disabled = true;
       btn.textContent = "Creating...";
       try {
-        const purseCr = Math.max(20, Math.min(200, Number($("setPurse").value) || 100));
+        const purseCr = Math.max(20, Math.min(300, Number($("setPurse").value) || 100));
         const maxSquad = Math.max(5, Math.min(25, Number($("setSquad").value) || 15));
         const maxOverseas = Math.max(1, Math.min(10, Number($("setOverseas").value) || 5));
         const timerSec = Math.max(5, Math.min(30, Number($("setTimer").value) || 12));
-        const lotCount = Math.min(BASE_PLAYERS.length, Math.max(30, Number($("setLots").value) || 120));
+        const lotCount = Math.min(BASE_PLAYERS.length, Math.max(30, Number($("setLots").value) || 250));
 
         const code = Math.random().toString(36).substring(2, 8).toUpperCase();
         const shuffledPool = buildPool(lotCount);
@@ -658,6 +1149,9 @@
       currentRoomCode = code;
       $("hdrRoomCode").textContent = code;
       $("homeError").classList.add("hidden");
+      activeAppMode = "auction";
+      $("navAuctionBtn").className = "px-3 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 transition";
+      $("navSimBtn").className = "px-3 py-1.5 rounded-lg font-bold text-white/85 hover:bg-white/10 transition";
 
       if (roomUnsub) roomUnsub();
       roomUnsub = onValue(ref(db, `rooms/${code}`), (snap) => {
@@ -672,7 +1166,7 @@
         if (prevIndex !== undefined && prevIndex !== currentRoomData.auction?.index) {
           playSound("hammer");
         }
-        renderRoom(currentRoomData);
+        if (activeAppMode === "auction") renderRoom(currentRoomData);
       });
 
       if (timerInterval) clearInterval(timerInterval);
@@ -971,6 +1465,921 @@
       if (!currentRoomData || currentRoomData.hostId !== myId) return;
       await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" });
     };
+
+    // =========================================================
+    // PART B: CRIKKY SIXES MATCH & TOURNAMENT SIMULATOR
+    // =========================================================
+    const MAX_BALLS = 120;
+    const MAX_BOWLER_BALLS = 24;
+
+    const FULL_NAMES = {
+      CSK: "Chennai Super Kings", DC: "Delhi Capitals", GT: "Gujarat Titans",
+      KKR: "Kolkata Knight Riders", LSG: "Lucknow Super Giants", MI: "Mumbai Indians",
+      PBKS: "Punjab Kings", RCB: "Royal Challengers Bengaluru", RR: "Rajasthan Royals",
+      SRH: "Sunrisers Hyderabad"
+    };
+
+    const DEFAULT_PRESETS = {
+      CSK: [11, 32, 78, 61, 12, 38, 113, 50, 49, 57, 100],
+      DC: [10, 71, 44, 70, 120, 13, 118, 22, 14, 54, 55],
+      GT: [7, 20, 67, 89, 111, 60, 18, 24, 30, 102, 104],
+      KKR: [26, 42, 66, 62, 34, 25, 99, 114, 36, 92, 107],
+      LSG: [6, 46, 21, 43, 110, 112, 101, 59, 93, 56, 117],
+      MI: [3, 48, 4, 33, 5, 119, 90, 72, 2, 23, 75],
+      PBKS: [9, 96, 115, 109, 45, 97, 74, 27, 15, 37, 77],
+      RCB: [1, 41, 68, 95, 40, 88, 63, 28, 53, 105, 108],
+      RR: [8, 116, 64, 69, 94, 85, 79, 80, 51, 106, 83],
+      SRH: [17, 35, 31, 19, 91, 98, 16, 29, 58, 76, 87]
+    };
+
+    const sim = {
+      sourceLabel: "IPL 10 Franchises",
+      teamsMap: null,
+      step: "pick_team",
+      tab: "match",
+      mode: "tournament",
+      userTeam: null,
+      oppTeam: null,
+      fixtures: [],
+      table: {},
+      playerStats: {},
+      playoffStage: 0,
+      champion: "",
+      tossWinner: null,
+      tossDecisionText: "",
+      currentMatch: null
+    };
+
+    function buildPlayingXI(teamName, rawSquad) {
+      const list = [...(rawSquad || [])];
+      const usedIds = new Set(list.map(p => p.id));
+      let reserveCounter = 1;
+      for (const p of BASE_PLAYERS) {
+        if (list.length >= 11) break;
+        if (!usedIds.has(p.id)) {
+          list.push({ ...p, rating: Math.min(82, p.rating) });
+          usedIds.add(p.id);
+        }
+      }
+      while (list.length < 11) {
+        list.push({ id: 900 + reserveCounter, name: `${teamName} Player ${reserveCounter++}`, role: "ALL-ROUNDER", rating: 78 });
+      }
+      const orderRank = (r) => r === "BATTER" ? 1 : r === "WK-BATTER" ? 2 : r === "ALL-ROUNDER" ? 3 : 4;
+      return list.slice(0, 11).sort((a, b) => orderRank(a.role) - orderRank(b.role) || b.rating - a.rating);
+    }
+
+    function initDefaultSimTeams() {
+      const byId = Object.fromEntries(BASE_PLAYERS.map(p => [p.id, p]));
+      const map = {};
+      for (const [tName, ids] of Object.entries(DEFAULT_PRESETS)) {
+        map[tName] = buildPlayingXI(tName, ids.map(id => byId[id]).filter(Boolean));
+      }
+      sim.teamsMap = map;
+      sim.sourceLabel = "IPL 10 Franchises";
+      sim.step = "pick_team";
+    }
+
+    function loadAuctionSimTeams(teamsObj, sourceLabel) {
+      const map = {};
+      for (const [name, sq] of Object.entries(teamsObj)) {
+        map[name] = buildPlayingXI(name, sq);
+      }
+      sim.teamsMap = map;
+      sim.sourceLabel = sourceLabel;
+      sim.step = "pick_team";
+    }
+
+    function buildRoundRobinFixtures(names) {
+      const arr = [...names];
+      if (arr.length % 2 === 1) arr.push(null);
+      const n = arr.length;
+      const fixtures = [];
+      let mNum = 1;
+      for (let r = 0; r < n - 1; r++) {
+        for (let i = 0; i < n / 2; i++) {
+          const t1 = arr[i];
+          const t2 = arr[n - 1 - i];
+          if (t1 && t2) {
+            fixtures.push({ id: mNum++, label: `League Match ${mNum - 1}`, home: t1, away: t2, done: false, result: "", winner: null });
+          }
+        }
+        arr.splice(1, 0, arr.pop());
+      }
+      return fixtures;
+    }
+
+    function startTournamentSetup() {
+      sim.mode = "tournament";
+      sim.table = {};
+      sim.playerStats = {};
+      sim.playoffStage = 0;
+      sim.champion = "";
+      for (const name of Object.keys(sim.teamsMap)) {
+        sim.table[name] = { name, p: 0, w: 0, l: 0, t: 0, pts: 0, rf: 0, bf: 0, ra: 0, ba: 0 };
+      }
+      sim.fixtures = buildRoundRobinFixtures(Object.keys(sim.teamsMap));
+      advanceToNextUserFixture();
+    }
+
+    function startSingleMatchSetup(oppName) {
+      sim.mode = "single";
+      sim.oppTeam = oppName;
+      sim.table = {};
+      sim.playerStats = {};
+      sim.playoffStage = 0;
+      sim.champion = "";
+      [sim.userTeam, oppName].forEach(name => {
+        sim.table[name] = { name, p: 0, w: 0, l: 0, t: 0, pts: 0, rf: 0, bf: 0, ra: 0, ba: 0 };
+      });
+      sim.fixtures = [{ id: 1, label: "Single Match", home: sim.userTeam, away: oppName, done: false, result: "", winner: null }];
+      prepareTossForFixture(0);
+    }
+
+    function autoSimAIOnlyMatch(fxIdx) {
+      const fx = sim.fixtures[fxIdx];
+      if (!fx || fx.done) return;
+      const batFirst = Math.random() < 0.5 ? fx.home : fx.away;
+      const bowlFirst = batFirst === fx.home ? fx.away : fx.home;
+      sim.currentMatch = {
+        fixtureIdx: fxIdx,
+        inningsNum: 1,
+        inn1: createInningsState(batFirst, bowlFirst, null, true),
+        inn2: null,
+        finished: false,
+        resultText: ""
+      };
+      while (!sim.currentMatch.finished) {
+        stepBall(Math.random() < 0.42 ? "AGGRESSIVE" : "SAFE", true);
+      }
+    }
+
+    function checkAndGeneratePlayoffs() {
+      if (sim.mode !== "tournament") return;
+      const allDone = sim.fixtures.every(f => f.done);
+      if (!allDone) return;
+
+      const sorted = getSortedTable();
+      const n = sorted.length;
+
+      if (sim.playoffStage === 0) {
+        if (n >= 4) {
+          sim.playoffStage = 1;
+          const nextId = sim.fixtures.length + 1;
+          sim.fixtures.push({ id: nextId, label: "Qualifier 1", home: sorted[0].name, away: sorted[1].name, done: false, result: "", winner: null, loser: null });
+          sim.fixtures.push({ id: nextId + 1, label: "Eliminator", home: sorted[2].name, away: sorted[3].name, done: false, result: "", winner: null, loser: null });
+        } else if (n >= 2) {
+          sim.playoffStage = 3;
+          const nextId = sim.fixtures.length + 1;
+          sim.fixtures.push({ id: nextId, label: "THE FINAL 🏆", home: sorted[0].name, away: sorted[1].name, done: false, result: "", winner: null, loser: null });
+        }
+      } else if (sim.playoffStage === 1) {
+        const q1 = sim.fixtures.find(f => f.label === "Qualifier 1");
+        const el = sim.fixtures.find(f => f.label === "Eliminator");
+        if (q1?.done && el?.done) {
+          sim.playoffStage = 2;
+          sim.fixtures.push({
+            id: sim.fixtures.length + 1,
+            label: "Qualifier 2",
+            home: q1.loser || q1.away,
+            away: el.winner || el.home,
+            done: false, result: "", winner: null, loser: null
+          });
+        }
+      } else if (sim.playoffStage === 2) {
+        const q1 = sim.fixtures.find(f => f.label === "Qualifier 1");
+        const q2 = sim.fixtures.find(f => f.label === "Qualifier 2");
+        if (q1?.done && q2?.done) {
+          sim.playoffStage = 3;
+          sim.fixtures.push({
+            id: sim.fixtures.length + 1,
+            label: "THE FINAL 🏆",
+            home: q1.winner || q1.home,
+            away: q2.winner || q2.home,
+            done: false, result: "", winner: null, loser: null
+          });
+        }
+      } else if (sim.playoffStage === 3) {
+        const fin = sim.fixtures.find(f => f.label.includes("FINAL"));
+        if (fin?.done) {
+          sim.playoffStage = 4;
+          sim.champion = fin.winner;
+        }
+      }
+    }
+
+    function advanceToNextUserFixture() {
+      while (true) {
+        checkAndGeneratePlayoffs();
+        const nextIdx = sim.fixtures.findIndex(f => !f.done);
+        if (nextIdx === -1) {
+          sim.tab = "table";
+          sim.step = "play";
+          renderSim();
+          return;
+        }
+        const fx = sim.fixtures[nextIdx];
+        if (fx.home === sim.userTeam || fx.away === sim.userTeam) {
+          prepareTossForFixture(nextIdx);
+          return;
+        }
+        autoSimAIOnlyMatch(nextIdx);
+      }
+    }
+
+    function prepareTossForFixture(fxIdx) {
+      const fx = sim.fixtures[fxIdx];
+      const opp = fx.home === sim.userTeam ? fx.away : fx.home;
+      sim.oppTeam = opp;
+      sim.currentMatch = { fixtureIdx: fxIdx };
+      sim.tossWinner = Math.random() < 0.5 ? sim.userTeam : opp;
+      const aiBat = Math.random() < 0.5;
+      sim.tossDecisionText = sim.tossWinner === sim.userTeam
+        ? "You won the toss — bat or bowl?"
+        : `${opp} won the toss and chose to ${aiBat ? "BAT" : "BOWL"} first`;
+      sim.aiBatFirstIfWon = aiBat;
+      sim.step = "toss";
+      sim.tab = "match";
+      renderSim();
+    }
+
+    function createInningsState(batTeamName, bowlTeamName, target = null, autoPick = false) {
+      const batXI = sim.teamsMap[batTeamName];
+      const bowlXI = sim.teamsMap[bowlTeamName];
+      const batters = batXI.map(p => ({
+        name: p.name, role: p.role, rating: p.rating,
+        runs: 0, balls: 0, fours: 0, sixes: 0, out: false, howOut: ""
+      }));
+      const bowlCandidates = [...bowlXI].sort((a, b) => {
+        const w = (r) => r === "BOWLER" ? 1 : r === "ALL-ROUNDER" ? 2 : 3;
+        return w(a.role) - w(b.role) || b.rating - a.rating;
+      }).slice(0, 6);
+      const bowlers = bowlCandidates.map(p => ({
+        name: p.name, role: p.role, rating: p.rating,
+        balls: 0, runs: 0, wickets: 0
+      }));
+
+      const userBats = !autoPick && batTeamName === sim.userTeam;
+      const userBowls = !autoPick && bowlTeamName === sim.userTeam;
+
+      return {
+        batTeam: batTeamName,
+        bowlTeam: bowlTeamName,
+        target,
+        runs: 0,
+        wickets: 0,
+        balls: 0,
+        batters,
+        bowlers,
+        strikerIdx: userBats ? null : 0,
+        nonStrikerIdx: userBats ? null : 1,
+        bowlerIdx: userBowls ? null : 0,
+        lastBowlerIdx: null,
+        partnership: { runs: 0, balls: 0 },
+        overLog: [],
+        lastBall: "-",
+        lastBallDesc: "Ready to bowl",
+        done: false
+      };
+    }
+
+    function launchMatchFromToss(userBatsFirst) {
+      const fxIdx = sim.currentMatch.fixtureIdx;
+      const batFirst = userBatsFirst ? sim.userTeam : sim.oppTeam;
+      const bowlFirst = userBatsFirst ? sim.oppTeam : sim.userTeam;
+      sim.currentMatch = {
+        fixtureIdx: fxIdx,
+        inningsNum: 1,
+        inn1: createInningsState(batFirst, bowlFirst, null, false),
+        inn2: null,
+        finished: false,
+        resultText: ""
+      };
+      sim.step = "play";
+      sim.tab = "match";
+      renderSim();
+    }
+
+    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+    function oversStr(balls) { return `${Math.floor(balls / 6)}.${balls % 6}`; }
+
+    function autoFillMissingPlayers(inn) {
+      if (inn.strikerIdx === null) {
+        const i = inn.batters.findIndex((b, idx) => !b.out && idx !== inn.nonStrikerIdx);
+        if (i !== -1) inn.strikerIdx = i;
+      }
+      if (inn.nonStrikerIdx === null) {
+        const i = inn.batters.findIndex((b, idx) => !b.out && idx !== inn.strikerIdx);
+        if (i !== -1) inn.nonStrikerIdx = i;
+      }
+      if (inn.bowlerIdx === null) {
+        inn.bowlerIdx = pickNextBowler(inn);
+      }
+    }
+
+    function pickNextBowler(inn) {
+      const options = inn.bowlers
+        .map((b, idx) => ({ b, idx }))
+        .filter(x => x.idx !== inn.lastBowlerIdx && x.b.balls < MAX_BOWLER_BALLS)
+        .sort((a, b) => a.b.balls - b.b.balls || b.b.rating - a.b.rating);
+      return options.length ? options[0].idx : 0;
+    }
+
+    function stepBall(tactic, autoMode = false) {
+      const m = sim.currentMatch;
+      if (!m || m.finished) return;
+      const inn = m.inningsNum === 1 ? m.inn1 : m.inn2;
+      if (inn.done) return;
+
+      if (autoMode) autoFillMissingPlayers(inn);
+      if (inn.strikerIdx === null || inn.nonStrikerIdx === null || inn.bowlerIdx === null) return;
+
+      const bat = inn.batters[inn.strikerIdx];
+      const bowl = inn.bowlers[inn.bowlerIdx];
+      const diff = clamp((bat.rating - bowl.rating) / 100, -0.15, 0.15);
+
+      const pW = tactic === "AGGRESSIVE"
+        ? clamp(0.085 - diff * 0.12, 0.045, 0.14)
+        : clamp(0.032 - diff * 0.08, 0.015, 0.07);
+      const p6 = tactic === "AGGRESSIVE"
+        ? clamp(0.14 + diff * 0.15, 0.06, 0.24)
+        : clamp(0.045 + diff * 0.08, 0.015, 0.09);
+      const p4 = tactic === "AGGRESSIVE"
+        ? clamp(0.18 + diff * 0.12, 0.10, 0.26)
+        : clamp(0.11 + diff * 0.12, 0.06, 0.18);
+      const p2 = tactic === "AGGRESSIVE" ? 0.08 : 0.09;
+      const p1 = tactic === "AGGRESSIVE" ? 0.30 : 0.42;
+
+      const r = Math.random();
+      let outcome = "0";
+      if (r < pW) outcome = "W";
+      else if (r < pW + p6) outcome = "6";
+      else if (r < pW + p6 + p4) outcome = "4";
+      else if (r < pW + p6 + p4 + p2) outcome = "2";
+      else if (r < pW + p6 + p4 + p2 + p1) outcome = "1";
+
+      inn.balls += 1;
+      bat.balls += 1;
+      bowl.balls += 1;
+      inn.partnership.balls += 1;
+      if (inn.balls % 6 === 1) inn.overLog = [];
+
+      if (outcome === "W") {
+        inn.wickets += 1;
+        bowl.wickets += 1;
+        bat.out = true;
+        bat.howOut = `b ${bowl.name.split(" ").pop()}`;
+        inn.lastBall = "W";
+        inn.lastBallDesc = `OUT! ${bat.name} (${bat.runs})`;
+        inn.overLog.push("W");
+        inn.partnership = { runs: 0, balls: 0 };
+
+        if (inn.wickets >= 10) {
+          inn.done = true;
+        } else if (!autoMode && inn.batTeam === sim.userTeam) {
+          inn.strikerIdx = null;
+        } else {
+          const nxt = inn.batters.findIndex((b, idx) => !b.out && idx !== inn.nonStrikerIdx);
+          if (nxt === -1) inn.done = true;
+          else inn.strikerIdx = nxt;
+        }
+      } else {
+        const runs = Number(outcome);
+        inn.runs += runs;
+        bat.runs += runs;
+        bowl.runs += runs;
+        inn.partnership.runs += runs;
+        if (runs === 4) bat.fours += 1;
+        if (runs === 6) bat.sixes += 1;
+        inn.lastBall = runs === 0 ? "•" : String(runs);
+        inn.lastBallDesc = runs === 6 ? `SIX! ${bat.name}` : runs === 4 ? `FOUR! ${bat.name}` : `${runs} run${runs === 1 ? "" : "s"}`;
+        inn.overLog.push(inn.lastBall);
+
+        if (runs % 2 === 1 && inn.strikerIdx !== null && inn.nonStrikerIdx !== null) {
+          [inn.strikerIdx, inn.nonStrikerIdx] = [inn.nonStrikerIdx, inn.strikerIdx];
+        }
+      }
+
+      if (inn.target !== null && inn.runs >= inn.target) inn.done = true;
+      else if (inn.balls >= MAX_BALLS) inn.done = true;
+
+      if (!inn.done && inn.balls % 6 === 0) {
+        if (inn.strikerIdx !== null && inn.nonStrikerIdx !== null) {
+          [inn.strikerIdx, inn.nonStrikerIdx] = [inn.nonStrikerIdx, inn.strikerIdx];
+        }
+        inn.lastBowlerIdx = inn.bowlerIdx;
+        if (!autoMode && inn.bowlTeam === sim.userTeam) {
+          inn.bowlerIdx = null;
+        } else {
+          inn.bowlerIdx = pickNextBowler(inn);
+        }
+      }
+
+      if (inn.done) {
+        if (m.inningsNum === 1) {
+          m.inningsNum = 2;
+          m.inn2 = createInningsState(m.inn1.bowlTeam, m.inn1.batTeam, m.inn1.runs + 1, autoMode);
+        } else {
+          finalizeSimMatch();
+        }
+      }
+    }
+
+    function finalizeSimMatch() {
+      const m = sim.currentMatch;
+      if (!m || m.finished) return;
+      m.finished = true;
+      const i1 = m.inn1;
+      const i2 = m.inn2;
+      let winner = null;
+      let loser = null;
+
+      if (i2.runs >= i1.runs + 1) {
+        winner = i2.batTeam; loser = i1.batTeam;
+        m.resultText = `${winner} won by ${10 - i2.wickets} wickets!`;
+      } else if (i1.runs > i2.runs) {
+        winner = i1.batTeam; loser = i2.batTeam;
+        m.resultText = `${winner} won by ${i1.runs - i2.runs} runs!`;
+      } else {
+        winner = i1.batTeam; loser = i2.batTeam;
+        m.resultText = `Match Tied!`;
+      }
+
+      const fx = sim.fixtures[m.fixtureIdx];
+      fx.done = true;
+      fx.result = m.resultText;
+      fx.winner = winner;
+      fx.loser = loser;
+
+      if (fx.label.startsWith("League") || fx.label === "Single Match") {
+        const t1 = sim.table[i1.batTeam];
+        const t2 = sim.table[i2.batTeam];
+        if (t1 && t2) {
+          const b1 = i1.wickets >= 10 ? MAX_BALLS : i1.balls;
+          const b2 = i2.wickets >= 10 ? MAX_BALLS : i2.balls;
+          t1.p += 1; t2.p += 1;
+          t1.rf += i1.runs; t1.bf += b1; t1.ra += i2.runs; t1.ba += b2;
+          t2.rf += i2.runs; t2.bf += b2; t2.ra += i1.runs; t2.ba += b1;
+          if (i2.runs > i1.runs) { t2.w += 1; t2.pts += 2; t1.l += 1; }
+          else if (i1.runs > i2.runs) { t1.w += 1; t1.pts += 2; t2.l += 1; }
+          else { t1.t += 1; t2.t += 1; t1.pts += 1; t2.pts += 1; }
+        }
+      }
+
+      const recordInningsStats = (inn) => {
+        for (const b of inn.batters) {
+          if (b.balls === 0 && !b.out) continue;
+          const k = `${inn.batTeam}::${b.name}`;
+          if (!sim.playerStats[k]) sim.playerStats[k] = { name: b.name, team: inn.batTeam, runs: 0, balls: 0, wickets: 0, bowlRuns: 0 };
+          sim.playerStats[k].runs += b.runs;
+          sim.playerStats[k].balls += b.balls;
+        }
+        for (const bw of inn.bowlers) {
+          if (bw.balls === 0) continue;
+          const k = `${inn.bowlTeam}::${bw.name}`;
+          if (!sim.playerStats[k]) sim.playerStats[k] = { name: bw.name, team: inn.bowlTeam, runs: 0, balls: 0, wickets: 0, bowlRuns: 0 };
+          sim.playerStats[k].wickets += bw.wickets;
+          sim.playerStats[k].bowlRuns += bw.runs;
+        }
+      };
+      recordInningsStats(i1);
+      recordInningsStats(i2);
+      checkAndGeneratePlayoffs();
+    }
+
+    function simCurrentInnings() {
+      const m = sim.currentMatch;
+      if (!m || m.finished) return;
+      const startInn = m.inningsNum;
+      while (!m.finished && m.inningsNum === startInn) {
+        stepBall(Math.random() < 0.42 ? "AGGRESSIVE" : "SAFE", true);
+      }
+    }
+
+    function getSortedTable() {
+      return Object.values(sim.table).map(t => {
+        const nrr = (t.bf > 0 && t.ba > 0) ? ((t.rf / (t.bf / 6)) - (t.ra / (t.ba / 6))) : 0;
+        return { ...t, nrr };
+      }).sort((a, b) => b.pts - a.pts || b.nrr - a.nrr);
+    }
+
+    function renderSim() {
+      if (!sim.teamsMap) return;
+      $("simSourceBadge").textContent = sim.sourceLabel;
+
+      const showOnlyStep = (id) => {
+        ["simStepTeam", "simStepMode", "simStepOpponent", "simShell"].forEach(s => {
+          $(s).classList.toggle("hidden", s !== id);
+        });
+      };
+
+      if (sim.step === "pick_team") {
+        showOnlyStep("simStepTeam");
+        const names = Object.keys(sim.teamsMap);
+        $("simTeamGrid").innerHTML = names.map(name => `
+          <button data-pick-team="${esc(name)}"
+            class="py-3.5 px-2 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-600 font-extrabold text-sm text-slate-900 shadow-sm transition">
+            ${esc(name)}
+          </button>
+        `).join("");
+        return;
+      }
+
+      if (sim.step === "pick_mode") {
+        showOnlyStep("simStepMode");
+        $("simPickedTeamBadge").textContent = sim.userTeam;
+        return;
+      }
+
+      if (sim.step === "pick_opponent") {
+        showOnlyStep("simStepOpponent");
+        $("simOppYourTeam").textContent = sim.userTeam;
+        const others = Object.keys(sim.teamsMap).filter(n => n !== sim.userTeam);
+        $("simOpponentGrid").innerHTML = others.map(name => `
+          <button data-pick-opp="${esc(name)}"
+            class="py-3.5 px-2 rounded-xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-500 font-extrabold text-sm text-slate-900 shadow-sm transition">
+            ${esc(name)}
+          </button>
+        `).join("");
+        return;
+      }
+
+      showOnlyStep("simShell");
+      $("simBottomBar").classList.toggle("hidden", sim.mode === "single" && sim.step === "toss");
+
+      document.querySelectorAll(".sim-tab-btn").forEach(btn => {
+        const active = btn.dataset.simtab === sim.tab;
+        btn.className = active
+          ? "sim-tab-btn py-2.5 rounded-xl text-xs font-bold flex flex-col items-center gap-0.5 bg-emerald-50 text-emerald-900 border border-emerald-200"
+          : "sim-tab-btn py-2.5 rounded-xl text-xs font-bold flex flex-col items-center gap-0.5 text-slate-600 hover:bg-slate-50";
+      });
+
+      const isToss = sim.step === "toss" && sim.tab === "match";
+      $("simStepToss").classList.toggle("hidden", !isToss);
+      $("simTabMatch").classList.toggle("hidden", isToss || sim.tab !== "match");
+      $("simTabMatches").classList.toggle("hidden", sim.tab !== "matches");
+      $("simTabTable").classList.toggle("hidden", sim.tab !== "table");
+      $("simTabStats").classList.toggle("hidden", sim.tab !== "stats");
+
+      if (isToss) renderSimToss();
+      else if (sim.tab === "match") renderSimLiveMatch();
+      else if (sim.tab === "matches") renderSimMatchesTab();
+      else if (sim.tab === "table") renderSimTableTab();
+      else if (sim.tab === "stats") renderSimStatsTab();
+    }
+
+    function renderSimToss() {
+      const fx = sim.fixtures[sim.currentMatch.fixtureIdx];
+      $("simTossTitle").textContent = fx.label;
+      $("simTossSubtitle").textContent = sim.mode === "single"
+        ? "Single Match"
+        : `Match ${fx.id} of ${sim.fixtures.length}`;
+      $("simTossYouShort").textContent = sim.userTeam;
+      $("simTossYouName").textContent = FULL_NAMES[sim.userTeam] || sim.userTeam;
+      $("simTossOppShort").textContent = sim.oppTeam;
+      $("simTossOppName").textContent = FULL_NAMES[sim.oppTeam] || sim.oppTeam;
+      $("simTossMessage").textContent = sim.tossDecisionText;
+
+      const userWon = sim.tossWinner === sim.userTeam;
+      $("simTossUserBtns").classList.toggle("hidden", !userWon);
+      $("simTossStartBtn").classList.toggle("hidden", userWon);
+    }
+
+    function renderSimLiveMatch() {
+      const m = sim.currentMatch;
+      if (!m || !m.inn1) return;
+      const inn = m.finished ? m.inn2 : (m.inningsNum === 1 ? m.inn1 : m.inn2);
+      const crr = inn.balls > 0 ? ((inn.runs / inn.balls) * 6).toFixed(2) : "0";
+
+      $("simCrr").textContent = crr;
+      if (inn.target !== null) {
+        const remBalls = Math.max(0, MAX_BALLS - inn.balls);
+        const need = Math.max(0, inn.target - inn.runs);
+        const rrr = remBalls > 0 ? ((need / remBalls) * 6).toFixed(2) : "0.00";
+        $("simProjLabel").textContent = "TARGET / RRR";
+        $("simProjVal").textContent = `${inn.target} (${rrr})`;
+      } else {
+        const proj = inn.balls > 0 ? Math.round((inn.runs / inn.balls) * MAX_BALLS) : 0;
+        $("simProjLabel").textContent = "PROJECTED";
+        $("simProjVal").textContent = proj;
+      }
+
+      $("simInningsTitle").textContent = `${inn.batTeam} • ${m.inningsNum === 1 && !m.finished ? "1ST" : "2ND"} INNINGS`;
+      $("simMainScore").innerHTML = `${inn.runs}<span class="text-2xl text-slate-500 font-bold">/${inn.wickets}</span>`;
+      $("simOversBadge").textContent = `OVERS ${oversStr(inn.balls)}`;
+
+      const circle = $("simBallCircle");
+      circle.textContent = inn.lastBall;
+      circle.className = `w-20 h-20 rounded-full border-4 shadow-inner flex items-center justify-center text-2xl font-black ${
+        inn.lastBall === "W" ? "border-rose-500 bg-rose-50 text-rose-700" :
+        inn.lastBall === "6" ? "border-amber-400 bg-amber-50 text-amber-700" :
+        inn.lastBall === "4" ? "border-emerald-500 bg-emerald-50 text-emerald-700" :
+        "border-amber-200 bg-white text-slate-700"
+      }`;
+      $("simLastBallText").textContent = inn.lastBallDesc;
+
+      const fx = sim.fixtures[m.fixtureIdx];
+      $("simMatchTitle").textContent = fx.label;
+      $("simFixtureTeams").textContent = `${fx.home} vs ${fx.away}`;
+
+      const chaseEl = $("simChaseBanner");
+      if (inn.target !== null && !m.finished) {
+        chaseEl.classList.remove("hidden");
+        chaseEl.textContent = `${inn.batTeam} need ${Math.max(0, inn.target - inn.runs)} runs from ${MAX_BALLS - inn.balls} balls (1st Inn: ${m.inn1.runs}/${m.inn1.wickets})`;
+      } else {
+        chaseEl.classList.add("hidden");
+      }
+
+      const resEl = $("simResultBanner");
+      if (m.finished) {
+        resEl.classList.remove("hidden");
+        resEl.textContent = sim.champion
+          ? `🏆 ${m.resultText} — TOURNAMENT CHAMPION: ${sim.champion}!`
+          : `🏆 ${m.resultText}`;
+      } else {
+        resEl.classList.add("hidden");
+      }
+
+      const b1 = inn.strikerIdx !== null ? inn.batters[inn.strikerIdx] : null;
+      const b2 = inn.nonStrikerIdx !== null ? inn.batters[inn.nonStrikerIdx] : null;
+      $("simCreaseBatters").innerHTML = [
+        { b: b1, strike: true },
+        { b: b2, strike: false }
+      ].map(({ b, strike }) => {
+        if (!b) return `<div class="px-3 py-2 text-slate-400">—</div>`;
+        const sr = b.balls > 0 ? ((b.runs / b.balls) * 100).toFixed(1) : "-";
+        return `
+          <div class="grid grid-cols-12 px-3 py-2 items-center ${strike ? 'bg-amber-50/70 font-bold' : ''}">
+            <div class="col-span-6 truncate">${esc(b.name)} ${strike ? '<span class="text-emerald-700">*</span>' : ''}</div>
+            <div class="col-span-2 text-right">${b.runs}</div>
+            <div class="col-span-2 text-right text-slate-500">${b.balls}</div>
+            <div class="col-span-2 text-right text-slate-500">${sr}</div>
+          </div>
+        `;
+      }).join("");
+
+      const bw = inn.bowlerIdx !== null ? inn.bowlers[inn.bowlerIdx] : null;
+      $("simCreaseBowler").innerHTML = bw ? `
+        <div class="col-span-6 font-bold truncate">${esc(bw.name)}</div>
+        <div class="col-span-2 text-right font-mono">${oversStr(bw.balls)}</div>
+        <div class="col-span-2 text-right">${bw.runs}</div>
+        <div class="col-span-2 text-right font-bold text-emerald-800">${bw.wickets}</div>
+      ` : `<div class="col-span-12 text-slate-400">Select bowler below</div>`;
+
+      $("simPartnership").textContent = `${inn.partnership.runs} (${inn.partnership.balls})`;
+      $("simOverBalls").textContent = inn.overLog.length ? `Over: ${inn.overLog.join(" ")}` : "";
+
+      const pickerBox = $("simPickerBox");
+      const tacticsBox = $("simTacticsBox");
+      if (m.finished) {
+        pickerBox.classList.add("hidden");
+        tacticsBox.classList.add("hidden");
+        $("simInningsBtn").classList.add("hidden");
+        $("simNextMatchBtn").classList.remove("hidden");
+        $("simNextMatchBtn").textContent = sim.mode === "single"
+          ? "🔄 Play Another Match"
+          : (sim.champion ? "🏆 Tournament Complete — View Table" : "▶ Play Next Match");
+      } else {
+        $("simNextMatchBtn").classList.add("hidden");
+        $("simInningsBtn").classList.remove("hidden");
+
+        if (inn.strikerIdx === null) {
+          pickerBox.classList.remove("hidden");
+          tacticsBox.classList.add("hidden");
+          $("simPickerTitle").textContent = inn.wickets === 0 ? "SELECT STRIKER" : "SELECT NEXT BATTER";
+          $("simPickerGrid").innerHTML = inn.batters.map((b, idx) => {
+            if (b.out || idx === inn.nonStrikerIdx) return "";
+            return `<button data-pick-bat="striker:${idx}" class="py-2 px-2 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-600 text-xs font-bold text-slate-800 truncate">${esc(b.name)}</button>`;
+          }).join("");
+        } else if (inn.nonStrikerIdx === null) {
+          pickerBox.classList.remove("hidden");
+          tacticsBox.classList.add("hidden");
+          $("simPickerTitle").textContent = "SELECT NON-STRIKER";
+          $("simPickerGrid").innerHTML = inn.batters.map((b, idx) => {
+            if (b.out || idx === inn.strikerIdx) return "";
+            return `<button data-pick-bat="non:${idx}" class="py-2 px-2 rounded-lg bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-500 text-xs font-bold text-slate-800 truncate">${esc(b.name)}</button>`;
+          }).join("");
+        } else if (inn.bowlerIdx === null) {
+          pickerBox.classList.remove("hidden");
+          tacticsBox.classList.add("hidden");
+          $("simPickerTitle").textContent = "SELECT BOWLER FOR THIS OVER";
+          $("simPickerGrid").innerHTML = inn.bowlers.map((b, idx) => {
+            if (idx === inn.lastBowlerIdx || b.balls >= MAX_BOWLER_BALLS) return "";
+            return `<button data-pick-bowl="${idx}" class="py-2 px-2 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-500 text-xs font-bold text-slate-800 truncate">${esc(b.name)} (${oversStr(b.balls)})</button>`;
+          }).join("");
+        } else {
+          pickerBox.classList.add("hidden");
+          tacticsBox.classList.remove("hidden");
+        }
+      }
+
+      $("simFullBatTable").innerHTML = inn.batters.map((b, idx) => {
+        const isStriker = !m.finished && idx === inn.strikerIdx;
+        const isNonStriker = !m.finished && idx === inn.nonStrikerIdx;
+        const sr = b.balls > 0 ? ((b.runs / b.balls) * 100).toFixed(1) : "-";
+        const rowCls = isStriker
+          ? "bg-emerald-50/90 font-bold"
+          : isNonStriker
+            ? "bg-amber-50/80 font-semibold"
+            : b.out ? "text-slate-400" : "text-slate-700";
+        return `
+          <tr class="${rowCls}">
+            <td class="px-3 py-2">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full ${isStriker ? 'bg-emerald-600' : isNonStriker ? 'bg-amber-500' : b.out ? 'bg-rose-400' : 'bg-slate-300'}"></span>
+                <span>${esc(b.name)} ${isStriker ? '*' : ''}</span>
+              </div>
+              ${b.howOut ? `<div class="text-[10px] text-slate-400 pl-3.5">${esc(b.howOut)}</div>` : ''}
+            </td>
+            <td class="text-right px-2 py-2 font-bold">${b.runs}</td>
+            <td class="text-right px-2 py-2">${b.balls}</td>
+            <td class="text-right px-2 py-2">${b.fours}</td>
+            <td class="text-right px-2 py-2">${b.sixes}</td>
+            <td class="text-right px-3 py-2">${sr}</td>
+          </tr>
+        `;
+      }).join("");
+
+      $("simFullBowlTable").innerHTML = inn.bowlers.map((b, idx) => {
+        const eco = b.balls > 0 ? ((b.runs / b.balls) * 6).toFixed(2) : "-";
+        const active = !m.finished && idx === inn.bowlerIdx;
+        return `
+          <tr class="${active ? 'bg-emerald-50 font-bold' : ''}">
+            <td class="px-3 py-2">${esc(b.name)} ${active ? '<span class="text-emerald-700">*</span>' : ''}</td>
+            <td class="text-right px-2 py-2 font-mono">${oversStr(b.balls)}</td>
+            <td class="text-right px-2 py-2">${b.runs}</td>
+            <td class="text-right px-2 py-2 font-bold text-emerald-800">${b.wickets}</td>
+            <td class="text-right px-3 py-2">${eco}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderSimMatchesTab() {
+      $("simAutoAllBtn").classList.toggle("hidden", sim.mode === "single");
+      $("simFixturesGrid").innerHTML = sim.fixtures.map((fx, idx) => {
+        const isUser = fx.home === sim.userTeam || fx.away === sim.userTeam;
+        return `
+          <div class="p-3.5 rounded-xl border-2 ${sim.currentMatch?.fixtureIdx === idx ? 'border-emerald-500 bg-emerald-50/50' : isUser ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-slate-50'} space-y-2">
+            <div class="flex justify-between items-center text-xs text-slate-500 font-bold">
+              <span>${esc(fx.label)}</span>
+              <span>${fx.done ? '✅ Done' : '⏳ Upcoming'}</span>
+            </div>
+            <div class="font-extrabold text-indigo-950 text-base">${esc(fx.home)} vs ${esc(fx.away)}</div>
+            ${fx.done
+              ? `<div class="text-xs font-bold text-emerald-700">${esc(fx.result)}</div>`
+              : `<button data-play-fx="${idx}" class="w-full py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold">Play This Match</button>`
+            }
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderSimTableTab() {
+      const rows = getSortedTable();
+      $("simPointsBody").innerHTML = rows.map((t, idx) => `
+        <tr class="${t.name === sim.userTeam ? 'bg-amber-50 font-bold' : idx < 4 ? 'bg-emerald-50/40' : ''}">
+          <td class="px-3 py-2.5 font-extrabold text-indigo-950">${idx + 1}. ${esc(t.name)} ${t.name === sim.userTeam ? '(You)' : ''}</td>
+          <td class="text-center px-2 py-2.5">${t.p}</td>
+          <td class="text-center px-2 py-2.5 font-semibold text-emerald-700">${t.w}</td>
+          <td class="text-center px-2 py-2.5 text-rose-600">${t.l}</td>
+          <td class="text-center px-2 py-2.5">${t.t}</td>
+          <td class="text-center px-2 py-2.5 font-black text-indigo-900">${t.pts}</td>
+          <td class="text-right px-3 py-2.5 font-mono font-bold ${t.nrr >= 0 ? 'text-emerald-700' : 'text-rose-600'}">
+            ${t.nrr >= 0 ? '+' : ''}${t.nrr.toFixed(3)}
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderSimStatsTab() {
+      const all = Object.values(sim.playerStats);
+      const topRuns = [...all].filter(p => p.runs > 0).sort((a, b) => b.runs - a.runs).slice(0, 8);
+      const topWkts = [...all].filter(p => p.wickets > 0).sort((a, b) => b.wickets - a.wickets || a.bowlRuns - b.bowlRuns).slice(0, 8);
+
+      $("simOrangeList").innerHTML = topRuns.length
+        ? topRuns.map((p, i) => `
+          <div class="flex justify-between items-center p-2 rounded-lg ${i === 0 ? 'bg-orange-50 border border-orange-300 font-bold' : 'bg-slate-50'}">
+            <span>${i + 1}. ${esc(p.name)} <span class="text-xs text-slate-500">(${esc(p.team)})</span></span>
+            <span class="font-mono text-orange-700 font-extrabold">${p.runs} <span class="text-xs font-normal text-slate-500">(${p.balls}b)</span></span>
+          </div>
+        `).join("")
+        : `<p class="text-slate-500 italic">Complete a match to see Orange Cap leaders.</p>`;
+
+      $("simPurpleList").innerHTML = topWkts.length
+        ? topWkts.map((p, i) => `
+          <div class="flex justify-between items-center p-2 rounded-lg ${i === 0 ? 'bg-purple-50 border border-purple-300 font-bold' : 'bg-slate-50'}">
+            <span>${i + 1}. ${esc(p.name)} <span class="text-xs text-slate-500">(${esc(p.team)})</span></span>
+            <span class="font-mono text-purple-700 font-extrabold">${p.wickets} wkts</span>
+          </div>
+        `).join("")
+        : `<p class="text-slate-500 italic">Complete a match to see Purple Cap leaders.</p>`;
+    }
+
+    // SIMULATOR EVENTS
+    $("simTeamGrid").onclick = (e) => {
+      const btn = e.target.closest("[data-pick-team]");
+      if (!btn) return;
+      sim.userTeam = btn.dataset.pickTeam;
+      sim.step = "pick_mode";
+      renderSim();
+    };
+
+    $("simBackToTeamBtn").onclick = () => { sim.step = "pick_team"; renderSim(); };
+    $("simBackToModeBtn").onclick = () => { sim.step = "pick_mode"; renderSim(); };
+    $("simResetAllBtn").onclick = () => { initDefaultSimTeams(); renderSim(); };
+
+    $("simModeSingleBtn").onclick = () => { sim.step = "pick_opponent"; renderSim(); };
+    $("simModeTourneyBtn").onclick = () => { startTournamentSetup(); };
+
+    $("simOpponentGrid").onclick = (e) => {
+      const btn = e.target.closest("[data-pick-opp]");
+      if (!btn) return;
+      startSingleMatchSetup(btn.dataset.pickOpp);
+    };
+
+    $("simBatFirstBtn").onclick = () => launchMatchFromToss(true);
+    $("simBowlFirstBtn").onclick = () => launchMatchFromToss(false);
+    $("simTossStartBtn").onclick = () => launchMatchFromToss(!sim.aiBatFirstIfWon);
+    $("simExitBtn").onclick = () => { sim.step = "pick_mode"; renderSim(); };
+
+    $("simPickerGrid").onclick = (e) => {
+      const batBtn = e.target.closest("[data-pick-bat]");
+      const bowlBtn = e.target.closest("[data-pick-bowl]");
+      const m = sim.currentMatch;
+      if (!m || m.finished) return;
+      const inn = m.inningsNum === 1 ? m.inn1 : m.inn2;
+
+      if (batBtn) {
+        const [slot, idxStr] = batBtn.dataset.pickBat.split(":");
+        if (slot === "striker") inn.strikerIdx = Number(idxStr);
+        else inn.nonStrikerIdx = Number(idxStr);
+        renderSim();
+      } else if (bowlBtn) {
+        inn.bowlerIdx = Number(bowlBtn.dataset.pickBowl);
+        renderSim();
+      }
+    };
+
+    $("simSafeBtn").onclick = () => { stepBall("SAFE", false); renderSim(); };
+    $("simAggBtn").onclick = () => { stepBall("AGGRESSIVE", false); renderSim(); };
+    $("simInningsBtn").onclick = () => { simCurrentInnings(); renderSim(); };
+
+    $("simNextMatchBtn").onclick = () => {
+      if (sim.mode === "single") {
+        sim.step = "pick_mode";
+        renderSim();
+      } else if (sim.champion) {
+        sim.tab = "table";
+        renderSim();
+      } else {
+        advanceToNextUserFixture();
+      }
+    };
+
+    document.querySelectorAll(".sim-tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        sim.tab = btn.dataset.simtab;
+        if (sim.step === "toss") sim.step = "play";
+        renderSim();
+      };
+    });
+
+    $("simFixturesGrid").onclick = (e) => {
+      const btn = e.target.closest("[data-play-fx]");
+      if (!btn) return;
+      const idx = Number(btn.dataset.playFx);
+      const fx = sim.fixtures[idx];
+      if (fx.home === sim.userTeam || fx.away === sim.userTeam) {
+        prepareTossForFixture(idx);
+      } else {
+        autoSimAIOnlyMatch(idx);
+        renderSim();
+      }
+    };
+
+    $("simAutoAllBtn").onclick = () => {
+      for (let i = 0; i < sim.fixtures.length; i++) {
+        if (!sim.fixtures[i].done) autoSimAIOnlyMatch(i);
+      }
+      checkAndGeneratePlayoffs();
+      sim.tab = "table";
+      renderSim();
+    };
+
+    $("playAuctionTournamentBtn").onclick = () => {
+      if (!currentRoomData?.teams) return;
+      const teamsObj = {};
+      for (const t of Object.values(currentRoomData.teams)) {
+        teamsObj[t.name] = t.squad || [];
+      }
+      if (Object.keys(teamsObj).length < 2) {
+        alert("Need at least 2 teams to play! Loading 10 IPL franchises instead.");
+        initDefaultSimTeams();
+      } else {
+        loadAuctionSimTeams(teamsObj, `Auction Room ${currentRoomCode} Squads`);
+      }
+      switchMode("sim");
+    };
   </script>
 </body>
-    </html>
+</html>
