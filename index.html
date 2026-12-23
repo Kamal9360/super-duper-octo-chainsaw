@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>CrikAuction — Live Multiplayer Cricket Auction</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Cpath d='M22 2.5L38 8.5V21C38 30.8 31.2 38.2 22 41.5C12.8 38.2 6 30.8 6 21V8.5L22 2.5Z' fill='%23B86E14' stroke='%23F2D399' stroke-width='2'/%3E%3Cpath d='M22 5.5L35 10.4V20.8C35 28.9 29.4 35.1 22 38C14.6 35.1 9 28.9 9 20.8V10.4L22 5.5Z' fill='%23082B21'/%3E%3Crect x='16' y='15' width='2' height='16' rx='1' fill='%23F4EFE3'/%3E%3Crect x='21' y='15' width='2' height='16' rx='1' fill='%23F4EFE3'/%3E%3Crect x='26' y='15' width='2' height='16' rx='1' fill='%23F4EFE3'/%3E%3Crect x='15.5' y='13.2' width='5.5' height='1.5' rx='0.7' fill='%23E0A44A'/%3E%3Crect x='23' y='13.2' width='5.5' height='1.5' rx='0.7' fill='%23E0A44A'/%3E%3Ccircle cx='29.5' cy='12.5' r='3.2' fill='%23991B1B' stroke='%23F2D399' stroke-width='0.9'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
@@ -40,29 +41,49 @@
 
   <!-- TOP NAVIGATION BAR -->
   <header class="bg-[#082B21] text-white border-b border-[#144738] sticky top-0 z-30 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <div class="w-9 h-9 rounded-lg bg-[#B86E14] text-white flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-4-15v15m8-15v15M6 6h12" />
-          </svg>
-        </div>
+        <!-- CUSTOM BRAND CREST LOGO -->
+        <svg class="w-10 h-10 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CrikAuction Logo">
+          <path d="M22 2.5L38 8.5V21C38 30.8 31.2 38.2 22 41.5C12.8 38.2 6 30.8 6 21V8.5L22 2.5Z" fill="#B86E14" stroke="#F2D399" stroke-width="1.6"/>
+          <path d="M22 5.5L35 10.4V20.8C35 28.9 29.4 35.1 22 38C14.6 35.1 9 28.9 9 20.8V10.4L22 5.5Z" fill="#082B21"/>
+          <rect x="16" y="15" width="2" height="16" rx="1" fill="#F4EFE3"/>
+          <rect x="21" y="15" width="2" height="16" rx="1" fill="#F4EFE3"/>
+          <rect x="26" y="15" width="2" height="16" rx="1" fill="#F4EFE3"/>
+          <rect x="15.5" y="13.2" width="5.5" height="1.5" rx="0.7" fill="#E0A44A"/>
+          <rect x="23" y="13.2" width="5.5" height="1.5" rx="0.7" fill="#E0A44A"/>
+          <circle cx="29.5" cy="12.5" r="3.2" fill="#991B1B" stroke="#F2D399" stroke-width="0.9"/>
+        </svg>
         <div>
           <h1 class="font-serif font-bold text-lg text-white leading-none tracking-tight">CrikAuction</h1>
           <p class="text-[10px] uppercase tracking-[0.14em] text-[#95B2A6] mt-1">Official Mega Auction Room</p>
         </div>
       </div>
 
-      <div id="headerInfo" class="hidden flex items-center gap-2 text-xs">
-        <span class="px-2.5 py-1.5 rounded-md bg-[#051D16] border border-[#195443] font-mono text-[#E9E4D8]">
-          ROOM <strong id="hdrRoomCode" class="text-[#E0A44A] ml-1"></strong>
-        </span>
-        <button id="copyLinkBtn" class="px-3 py-1.5 rounded-md bg-[#B86E14] hover:bg-[#9C5C0E] text-white font-semibold transition">
-          Copy Invite
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <!-- AUCTIONEER VOICE TOGGLE -->
+        <button id="voiceToggleBtn" type="button"
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#134234] hover:bg-[#195443] border border-[#226B56] text-[#E9E4D8] font-semibold transition">
+          <svg id="voiceIconOn" class="w-3.5 h-3.5 text-[#E0A44A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <svg id="voiceIconOff" class="hidden w-3.5 h-3.5 text-[#95B2A6]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 9.75L19.5 12m0 0l2.25 2.25M19.5 12l2.25-2.25M19.5 12l-2.25 2.25m-10.5-6l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
+          </svg>
+          <span id="voiceToggleLabel">Voice: ON</span>
         </button>
-        <button id="leaveRoomBtn" class="px-3 py-1.5 rounded-md bg-[#134234] hover:bg-[#8F2424] text-[#E9E4D8] font-medium transition">
-          Leave
-        </button>
+
+        <div id="headerInfo" class="hidden flex items-center gap-2">
+          <span class="px-2.5 py-1.5 rounded-md bg-[#051D16] border border-[#195443] font-mono text-[#E9E4D8]">
+            ROOM <strong id="hdrRoomCode" class="text-[#E0A44A] ml-1"></strong>
+          </span>
+          <button id="copyLinkBtn" class="px-3 py-1.5 rounded-md bg-[#B86E14] hover:bg-[#9C5C0E] text-white font-semibold transition">
+            Copy Invite
+          </button>
+          <button id="leaveRoomBtn" class="px-3 py-1.5 rounded-md bg-[#134234] hover:bg-[#8F2424] text-[#E9E4D8] font-medium transition">
+            Leave
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -75,10 +96,10 @@
         <div>
           <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#9C6316]">Multiplayer Draft</div>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#082B21] mt-1">Host or Join an Auction</h2>
-          <p class="text-[#5C6662] text-sm mt-1">Real-time synchronized bidding across phones and desktops with 250 stars and classic IPL legends.</p>
+          <p class="text-[#5C6662] text-sm mt-1">Structured IPL sets, live auctioneer voice, and 250 stars &amp; legends synced in real time.</p>
         </div>
         <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded bg-[#F0EAE0] text-[#4E5955] border border-[#DDD4BC]">
-          250 Players Ready
+          7 Sets • 250 Players
         </span>
       </div>
 
@@ -92,26 +113,18 @@
           </div>
           <div>
             <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Franchise Code</label>
-            <input id="inputTeam" type="text" maxlength="16" placeholder="e.g. CSK, MI, RCB"
-              class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#D4CCB5] text-[#1A2421] text-sm uppercase font-semibold focus:outline-none focus:border-[#082B21]" />
+            <div class="flex items-center gap-2.5">
+              <div id="inputTeamLogoPreview" class="shrink-0"></div>
+              <input id="inputTeam" type="text" maxlength="16" placeholder="e.g. CSK, MI, RCB"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#D4CCB5] text-[#1A2421] text-sm uppercase font-semibold focus:outline-none focus:border-[#082B21]" />
+            </div>
           </div>
         </div>
 
-        <!-- QUICK FRANCHISE CHIPS -->
+        <!-- QUICK FRANCHISE CHIPS WITH CREST LOGOS -->
         <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7A7467] mr-1">Quick Pick:</span>
-          <div id="quickTeamChips" class="flex flex-wrap gap-1.5">
-            <button type="button" data-qteam="CSK" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">CSK</button>
-            <button type="button" data-qteam="MI" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">MI</button>
-            <button type="button" data-qteam="RCB" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">RCB</button>
-            <button type="button" data-qteam="KKR" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">KKR</button>
-            <button type="button" data-qteam="SRH" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">SRH</button>
-            <button type="button" data-qteam="RR" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">RR</button>
-            <button type="button" data-qteam="DC" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">DC</button>
-            <button type="button" data-qteam="GT" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">GT</button>
-            <button type="button" data-qteam="LSG" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">LSG</button>
-            <button type="button" data-qteam="PBKS" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">PBKS</button>
-          </div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7A7467] mr-1">Select Franchise:</span>
+          <div id="quickTeamChips" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
 
@@ -120,7 +133,7 @@
         <div class="bg-[#F8F5EC] p-5 rounded-xl border border-[#DFD7C1] space-y-4">
           <div>
             <h3 class="font-serif font-bold text-lg text-[#082B21]">Host New Room</h3>
-            <p class="text-xs text-[#6B7470] mt-0.5">Configure budget, squad limits, and auction pool.</p>
+            <p class="text-xs text-[#6B7470] mt-0.5">Configure budget, squad limits, and auction sets.</p>
           </div>
           <div class="grid grid-cols-2 gap-2.5 text-xs">
             <div>
@@ -143,14 +156,21 @@
               <input id="setTimer" type="number" value="12" min="5" max="30"
                 class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421] tabnum" />
             </div>
-            <div class="col-span-2">
-              <label class="text-[#4E5955] font-semibold">Auction Pool Size</label>
-              <select id="setLots" class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421]">
-                <option value="30">30 Lots — Quick Draft</option>
-                <option value="60">60 Lots — Standard</option>
-                <option value="100">100 Lots — Extended</option>
-                <option value="150">150 Lots — Grand Auction</option>
-                <option value="250" selected>250 Lots — Full Stars &amp; IPL Legends</option>
+            <div>
+              <label class="text-[#4E5955] font-semibold">Pool Size</label>
+              <select id="setLots" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421]">
+                <option value="30">30 Lots</option>
+                <option value="60">60 Lots</option>
+                <option value="100">100 Lots</option>
+                <option value="150">150 Lots</option>
+                <option value="250" selected>250 Lots (All)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[#4E5955] font-semibold">Auction Order</label>
+              <select id="setOrder" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421]">
+                <option value="sets" selected>Structured Sets</option>
+                <option value="shuffled">Full Shuffle</option>
               </select>
             </div>
           </div>
@@ -212,9 +232,17 @@
 
     <!-- 3. LIVE AUCTION STAGE -->
     <section id="screenLive" class="hidden grid lg:grid-cols-12 gap-5">
-      <!-- LEFT: LIVE BIDDING STAGE & LEDGER -->
       <div class="lg:col-span-7 space-y-4">
         <div class="card-almanac rounded-xl p-5 space-y-4">
+          <!-- STRUCTURED SET BANNER -->
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#082B21] text-white px-3.5 py-2 rounded-lg text-xs">
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-[#E0A44A]"></span>
+              <span id="setBannerTitle" class="font-bold uppercase tracking-[0.08em] text-[#F2D399]">SET 1 · MARQUEE STARS</span>
+            </div>
+            <span id="setBannerSub" class="text-[11px] font-mono text-[#A6BFB4] tabnum">1 in Set</span>
+          </div>
+
           <!-- TIMER PROGRESS -->
           <div class="w-full h-1.5 bg-[#EAE3D2] rounded-full overflow-hidden">
             <div id="timerBar" class="h-full bg-[#146C43] transition-all duration-200" style="width: 100%"></div>
@@ -233,7 +261,6 @@
               <div>
                 <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.06em] mb-1.5">
                   <span id="lotBadge" class="px-2 py-0.5 rounded bg-[#EFE9DA] text-[#4E5955] tabnum">LOT 1</span>
-                  <span id="tierBadge" class="px-2 py-0.5 rounded bg-[#F5EBD6] text-[#8F5810] border border-[#E6D0A7]">MARQUEE</span>
                   <span id="roleBadge" class="px-2 py-0.5 rounded bg-[#082B21] text-white">BATTER</span>
                   <span id="countryBadge" class="px-2 py-0.5 rounded bg-[#EAF3EE] text-[#146C43] border border-[#C6DFD1]">IND</span>
                 </div>
@@ -260,7 +287,7 @@
             </div>
             <div class="col-span-4 border-l border-[#E5DEC9] pl-3">
               <div class="text-[10px] uppercase tracking-[0.08em] font-bold text-[#6B7470]">Highest Bidder</div>
-              <div id="highestBidderText" class="text-base sm:text-lg font-bold text-[#082B21] mt-1 truncate">No bids</div>
+              <div id="highestBidderText" class="text-base sm:text-lg font-bold text-[#082B21] mt-1 flex items-center gap-2 truncate">No bids</div>
             </div>
             <div class="col-span-3 border-l border-[#E5DEC9] pl-3 text-right">
               <div class="text-[10px] uppercase tracking-[0.08em] font-bold text-[#6B7470]">Increment</div>
@@ -617,6 +644,68 @@
       { id: 250, name: "Shivam Mavi", role: "BOWLER", country: "IND", overseas: false, base: 30, rating: 82 }
     ];
 
+    const SET_TITLES = {
+      1: "SET 1 · MARQUEE STARS",
+      2: "SET 2 · IPL LEGENDS",
+      3: "SET 3 · SPECIALIST BATTERS",
+      4: "SET 4 · ALL-ROUNDERS",
+      5: "SET 5 · WICKETKEEPERS",
+      6: "SET 6 · FAST & SPIN BOWLERS",
+      7: "SET 7 · UNCAPPED & VALUE"
+    };
+
+    function getSetNumber(p) {
+      if (p.setNum) return p.setNum;
+      if (p.id <= 24) return 1;
+      if (p.id >= 121 && p.id <= 140) return 2;
+      if (p.base < 75) return 7;
+      if (p.role === "BATTER") return 3;
+      if (p.role === "ALL-ROUNDER") return 4;
+      if (p.role === "WK-BATTER") return 5;
+      return 6;
+    }
+
+    const FRANCHISE_THEMES = {
+      CSK:  { bg: "#E5A100", border: "#0F294A", text: "#0F294A" },
+      MI:   { bg: "#004BA0", border: "#D4AF37", text: "#FFFFFF" },
+      RCB:  { bg: "#991B1B", border: "#D4AF37", text: "#FEF3C7" },
+      KKR:  { bg: "#3B1D63", border: "#D4AF37", text: "#FDE68A" },
+      SRH:  { bg: "#EA580C", border: "#1C1917", text: "#FFFFFF" },
+      RR:   { bg: "#BE185D", border: "#1E3A8A", text: "#FFFFFF" },
+      DC:   { bg: "#1D4ED8", border: "#B91C1C", text: "#FFFFFF" },
+      GT:   { bg: "#0F172A", border: "#C8A45D", text: "#FDE68A" },
+      LSG:  { bg: "#0369A1", border: "#EA580C", text: "#FFFFFF" },
+      PBKS: { bg: "#B91C1C", border: "#E5E7EB", text: "#FFFFFF" }
+    };
+    const FALLBACK_THEMES = [
+      { bg: "#082B21", border: "#B86E14", text: "#F2D399" },
+      { bg: "#1E3A8A", border: "#D97706", text: "#FFFFFF" },
+      { bg: "#7C2D12", border: "#FDE68A", text: "#FFFFFF" },
+      { bg: "#4C1D95", border: "#E5C27A", text: "#FFFFFF" },
+      { bg: "#0F766E", border: "#F2D399", text: "#FFFFFF" }
+    ];
+
+    function getTeamTheme(name) {
+      const code = String(name || "TM").trim().toUpperCase();
+      if (FRANCHISE_THEMES[code]) return { code: code.slice(0, 4), ...FRANCHISE_THEMES[code] };
+      let hash = 0;
+      for (let i = 0; i < code.length; i++) hash = (hash * 31 + code.charCodeAt(i)) % FALLBACK_THEMES.length;
+      return { code: code.slice(0, 3) || "TM", ...FALLBACK_THEMES[hash] };
+    }
+
+    function renderTeamLogo(name, size = 26) {
+      const t = getTeamTheme(name);
+      const fs = t.code.length >= 4 ? 8.5 : t.code.length === 3 ? 10 : 12;
+      return `
+        <svg width="${size}" height="${size}" viewBox="0 0 36 36" fill="none" class="shrink-0" aria-hidden="true">
+          <path d="M18 2L32 7.2V17.5C32 25.8 26 31.8 18 34.5C10 31.8 4 25.8 4 17.5V7.2L18 2Z"
+            fill="${t.bg}" stroke="${t.border}" stroke-width="2.2"/>
+          <text x="18" y="21.5" text-anchor="middle" fill="${t.text}"
+            font-family="Inter, sans-serif" font-weight="800" font-size="${fs}" letter-spacing="0.4">${esc(t.code)}</text>
+        </svg>
+      `;
+    }
+
     const MIN_BASE_RESERVE = 30;
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -642,6 +731,67 @@
     const openSquads = new Set([myId]);
     const photoCache = new Map();
 
+    // =========================================================
+    // LIVE AUCTIONEER VOICE (WEB SPEECH API)
+    // =========================================================
+    let voiceEnabled = localStorage.getItem("crikauction_voice") !== "off";
+    let preferredVoice = null;
+
+    function loadVoices() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      preferredVoice =
+        voices.find(v => v.lang === "en-IN") ||
+        voices.find(v => v.lang.startsWith("en-GB")) ||
+        voices.find(v => v.lang.startsWith("en")) ||
+        null;
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function updateVoiceButton() {
+      $("voiceToggleLabel").textContent = voiceEnabled ? "Voice: ON" : "Voice: OFF";
+      $("voiceIconOn").classList.toggle("hidden", !voiceEnabled);
+      $("voiceIconOff").classList.toggle("hidden", voiceEnabled);
+    }
+    updateVoiceButton();
+
+    $("voiceToggleBtn").onclick = () => {
+      voiceEnabled = !voiceEnabled;
+      localStorage.setItem("crikauction_voice", voiceEnabled ? "on" : "off");
+      updateVoiceButton();
+      if (!voiceEnabled && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      } else if (voiceEnabled) {
+        speakText("Auctioneer voice enabled.");
+      }
+    };
+
+    function speakMoney(lakhs) {
+      if (lakhs >= 100) {
+        const cr = (lakhs / 100).toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1");
+        return `${cr} crore`;
+      }
+      return `${lakhs} lakh`;
+    }
+
+    function speakText(text) {
+      if (!voiceEnabled || !("speechSynthesis" in window) || !text) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        if (preferredVoice) utter.voice = preferredVoice;
+        utter.rate = 1.04;
+        utter.pitch = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch {}
+    }
+
+    // =========================================================
+    // PLAYER PHOTOS & FORMATTING
+    // =========================================================
     function getInitials(name) {
       const parts = String(name || "").trim().split(/\s+/);
       if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
@@ -728,26 +878,37 @@
       return c;
     }
 
-    function buildPool(lotCount) {
-      const marquee = BASE_PLAYERS.filter(p => p.base === 200).sort(() => Math.random() - 0.5);
-      const mid = BASE_PLAYERS.filter(p => p.base >= 75 && p.base < 200).sort(() => Math.random() - 0.5);
-      const budget = BASE_PLAYERS.filter(p => p.base < 75).sort(() => Math.random() - 0.5);
+    function buildPool(lotCount, orderMode) {
+      const buckets = { 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [] };
+      for (const p of BASE_PLAYERS) {
+        const s = getSetNumber(p);
+        buckets[s].push({ ...p, setNum: s });
+      }
+      for (const s of Object.keys(buckets)) {
+        buckets[s].sort(() => Math.random() - 0.5);
+      }
 
-      const mTarget = Math.min(marquee.length, Math.round(lotCount * 0.2));
-      const midTarget = Math.min(mid.length, Math.round(lotCount * 0.5));
-      const chosen = [
-        ...marquee.slice(0, mTarget),
-        ...mid.slice(0, midTarget)
-      ];
-      const remainingNeeded = lotCount - chosen.length;
-      chosen.push(...budget.slice(0, remainingNeeded));
+      const ratio = lotCount / BASE_PLAYERS.length;
+      const chosen = [];
+      const leftovers = [];
+
+      for (let s = 1; s <= 7; s++) {
+        const take = Math.min(buckets[s].length, Math.round(buckets[s].length * ratio));
+        chosen.push(...buckets[s].slice(0, take));
+        leftovers.push(...buckets[s].slice(take));
+      }
 
       if (chosen.length < lotCount) {
-        const usedIds = new Set(chosen.map(p => p.id));
-        const leftovers = [...marquee, ...mid, ...budget].filter(p => !usedIds.has(p.id));
+        leftovers.sort(() => Math.random() - 0.5);
         chosen.push(...leftovers.slice(0, lotCount - chosen.length));
+      } else if (chosen.length > lotCount) {
+        chosen.length = lotCount;
       }
-      return chosen;
+
+      if (orderMode === "shuffled") {
+        return chosen.sort(() => Math.random() - 0.5);
+      }
+      return chosen.sort((a, b) => a.setNum - b.setNum);
     }
 
     function playSound(type) {
@@ -759,15 +920,15 @@
         gain.connect(ctx.destination);
         if (type === "bid") {
           osc.frequency.value = 660;
-          gain.gain.setValueAtTime(0.08, ctx.currentTime);
+          gain.gain.setValueAtTime(0.06, ctx.currentTime);
           osc.start();
-          osc.stop(ctx.currentTime + 0.08);
+          osc.stop(ctx.currentTime + 0.07);
         } else {
           osc.type = "triangle";
           osc.frequency.value = 220;
-          gain.gain.setValueAtTime(0.18, ctx.currentTime);
+          gain.gain.setValueAtTime(0.15, ctx.currentTime);
           osc.start();
-          osc.stop(ctx.currentTime + 0.25);
+          osc.stop(ctx.currentTime + 0.22);
         }
       } catch {}
     }
@@ -788,9 +949,28 @@
     const urlRoom = new URLSearchParams(window.location.search).get("room");
     if (urlRoom) $("inputJoinCode").value = urlRoom.toUpperCase().slice(0, 6);
 
+    // RENDER QUICK FRANCHISE CHIPS WITH SVG SHIELDS
+    const IPL_TEAMS = ["CSK", "MI", "RCB", "KKR", "SRH", "RR", "DC", "GT", "LSG", "PBKS"];
+    $("quickTeamChips").innerHTML = IPL_TEAMS.map(t => `
+      <button type="button" data-qteam="${t}"
+        class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">
+        ${renderTeamLogo(t, 18)}
+        <span>${t}</span>
+      </button>
+    `).join("");
+
+    function refreshTeamPreview() {
+      $("inputTeamLogoPreview").innerHTML = renderTeamLogo($("inputTeam").value || "CR", 34);
+    }
+    refreshTeamPreview();
+    $("inputTeam").addEventListener("input", refreshTeamPreview);
+
     $("quickTeamChips").onclick = (e) => {
       const btn = e.target.closest("[data-qteam]");
-      if (btn) $("inputTeam").value = btn.dataset.qteam;
+      if (btn) {
+        $("inputTeam").value = btn.dataset.qteam;
+        refreshTeamPreview();
+      }
     };
 
     document.querySelectorAll(".ledger-tab-btn").forEach(btn => {
@@ -823,14 +1003,15 @@
         const maxOverseas = Math.max(1, Math.min(10, Number($("setOverseas").value) || 5));
         const timerSec = Math.max(5, Math.min(30, Number($("setTimer").value) || 12));
         const lotCount = Math.min(BASE_PLAYERS.length, Math.max(30, Number($("setLots").value) || 250));
+        const orderMode = $("setOrder").value === "shuffled" ? "shuffled" : "sets";
 
         const code = Math.random().toString(36).substring(2, 8).toUpperCase();
-        const shuffledPool = buildPool(lotCount);
+        const shuffledPool = buildPool(lotCount, orderMode);
 
         const roomPayload = {
           hostId: myId,
           status: "lobby",
-          settings: { purseLakhs: purseCr * 100, maxSquad, maxOverseas, timerSec },
+          settings: { purseLakhs: purseCr * 100, maxSquad, maxOverseas, timerSec, orderMode },
           teams: {
             [myId]: { name: teamName, owner, purse: purseCr * 100, overseasCount: 0 }
           },
@@ -892,6 +1073,7 @@
     };
 
     $("leaveRoomBtn").onclick = () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       if (roomUnsub) roomUnsub();
       if (timerInterval) clearInterval(timerInterval);
       currentRoomCode = null;
@@ -918,16 +1100,41 @@
       if (roomUnsub) roomUnsub();
       roomUnsub = onValue(ref(db, `rooms/${code}`), (snap) => {
         if (!snap.exists()) return;
+        const prevStatus = currentRoomData?.status;
         const prevBidder = currentRoomData?.auction?.highestBidderId;
+        const prevBid = currentRoomData?.auction?.currentBid;
         const prevIndex = currentRoomData?.auction?.index;
-        currentRoomData = snap.val();
+        const prevPaused = currentRoomData?.auction?.isPaused;
 
-        if (prevBidder !== currentRoomData.auction?.highestBidderId && currentRoomData.auction?.highestBidderId) {
-          playSound("bid");
-        }
-        if (prevIndex !== undefined && prevIndex !== currentRoomData.auction?.index) {
+        currentRoomData = snap.val();
+        const a = currentRoomData.auction;
+        const pool = currentRoomData.pool || [];
+
+        if (currentRoomData.status === "live") {
+          const curPlayer = pool[a?.index];
+          if (prevStatus === "lobby" && curPlayer) {
+            const sName = SET_TITLES[getSetNumber(curPlayer)] || "Opening Set";
+            speakText(`Auction started. ${sName.replace("·", "")}. First player, ${curPlayer.name}, base price ${speakMoney(curPlayer.base)}.`);
+          } else if (prevIndex !== undefined && prevIndex !== a?.index && curPlayer) {
+            playSound("hammer");
+            const prevPlayer = pool[prevIndex];
+            const prevSet = prevPlayer ? getSetNumber(prevPlayer) : 0;
+            const curSet = getSetNumber(curPlayer);
+            const setChangedText = curSet !== prevSet ? `Moving to ${SET_TITLES[curSet].replace("·", "")}. ` : "";
+            const outcomeSpeech = (a.lastEvent || "").replace("SOLD:", "Sold!").replace("UNSOLD:", "Unsold,");
+            speakText(`${outcomeSpeech}. ${setChangedText}Next player, ${curPlayer.name}, base price ${speakMoney(curPlayer.base)}.`);
+          } else if ((prevBidder !== a?.highestBidderId || prevBid !== a?.currentBid) && a?.highestBidderId) {
+            playSound("bid");
+            speakText(`${a.highestBidderTeam}, ${speakMoney(a.currentBid)}`);
+          } else if (prevPaused !== undefined && prevPaused !== a?.isPaused) {
+            speakText(a.isPaused ? "Auction paused." : "Auction resumed.");
+          }
+        } else if (prevStatus === "live" && currentRoomData.status === "finished") {
           playSound("hammer");
+          const outcomeSpeech = (a?.lastEvent || "").replace("SOLD:", "Sold!").replace("UNSOLD:", "Unsold,");
+          speakText(`${outcomeSpeech}. The Mega Auction is now complete.`);
         }
+
         renderRoom(currentRoomData);
       });
 
@@ -942,19 +1149,23 @@
       if (room.status === "lobby") {
         showScreen("screenLobby");
         $("lobbyCodeBig").textContent = currentRoomCode;
+        const orderLabel = room.settings.orderMode === "shuffled" ? "Shuffled" : "Structured Sets";
         $("lobbyRulesText").textContent =
-          `Purse ${formatMoney(room.settings.purseLakhs)} • Pool ${(room.pool || []).length} Lots • Max Squad ${room.settings.maxSquad} • Overseas ${room.settings.maxOverseas} • ${room.settings.timerSec}s Timer`;
+          `Purse ${formatMoney(room.settings.purseLakhs)} • ${(room.pool || []).length} Lots (${orderLabel}) • Max Squad ${room.settings.maxSquad} • OS ${room.settings.maxOverseas} • ${room.settings.timerSec}s`;
 
         const entries = Object.entries(teams);
         $("lobbyCount").textContent = entries.length;
         $("lobbyTeamsList").innerHTML = entries.map(([uid, t]) => `
-          <div class="p-3.5 rounded-lg ${uid === myId ? 'bg-[#FBF4E4] border border-[#B86E14]' : 'bg-[#F8F5EC] border border-[#DFD7C1]'} flex justify-between items-center">
-            <div>
-              <div class="font-bold text-sm text-[#082B21] flex items-center gap-2">
-                <span>${esc(t.name)}</span>
-                ${uid === room.hostId ? '<span class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider rounded bg-[#082B21] text-white">Host</span>' : ''}
+          <div class="p-3.5 rounded-lg ${uid === myId ? 'bg-[#FBF4E4] border border-[#B86E14]' : 'bg-[#F8F5EC] border border-[#DFD7C1]'} flex justify-between items-center gap-2">
+            <div class="flex items-center gap-2.5">
+              ${renderTeamLogo(t.name, 30)}
+              <div>
+                <div class="font-bold text-sm text-[#082B21] flex items-center gap-2">
+                  <span>${esc(t.name)}</span>
+                  ${uid === room.hostId ? '<span class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider rounded bg-[#082B21] text-white">Host</span>' : ''}
+                </div>
+                <div class="text-xs text-[#5C6662] mt-0.5">${esc(t.owner)}</div>
               </div>
-              <div class="text-xs text-[#5C6662] mt-0.5">${esc(t.owner)}</div>
             </div>
             <span class="text-xs font-mono font-bold text-[#146C43] tabnum">${formatMoney(t.purse)}</span>
           </div>
@@ -972,8 +1183,18 @@
 
         updatePlayerPhoto(player, pool[a.index + 1]);
 
+        const sNum = getSetNumber(player);
+        const setTitle = room.settings.orderMode === "shuffled"
+          ? "SHUFFLED POOL"
+          : (SET_TITLES[sNum] || `SET ${sNum}`);
+        const remainingInSet = pool.slice(a.index).filter(p => getSetNumber(p) === sNum).length;
+
+        $("setBannerTitle").textContent = setTitle;
+        $("setBannerSub").textContent = room.settings.orderMode === "shuffled"
+          ? `${pool.length - a.index} lots left`
+          : `${remainingInSet} left in set`;
+
         $("lotBadge").textContent = `LOT ${a.index + 1} / ${pool.length}`;
-        $("tierBadge").textContent = player.base >= 200 ? "MARQUEE" : player.base >= 75 ? "CAPPED" : "VALUE";
         $("roleBadge").textContent = player.role;
         $("countryBadge").textContent = player.overseas ? `${player.country} · OS` : `IND`;
         $("playerName").textContent = player.name;
@@ -981,7 +1202,7 @@
         $("playerRating").textContent = player.rating;
         $("currentBidText").textContent = formatMoney(a.currentBid);
         $("highestBidderText").innerHTML = a.highestBidderTeam
-          ? `<span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#146C43]"></span>${esc(a.highestBidderTeam)}</span>`
+          ? `${renderTeamLogo(a.highestBidderTeam, 24)}<span>${esc(a.highestBidderTeam)}</span>`
           : `<span class="text-[#7A7467] font-medium">No bids yet</span>`;
         $("nextSlabText").textContent = a.highestBidderId ? `+${formatMoney(calcIncrement(a.currentBid))}` : "Base";
         $("lastEventText").textContent = a.lastEvent || "";
@@ -1015,7 +1236,7 @@
           $("ledgerBody").innerHTML = allSold.length
             ? allSold.map(p => `
               <div class="flex justify-between items-center py-1 border-b border-[#F4EFE3]">
-                <span><strong class="text-[#082B21]">${esc(p.name)}</strong> <span class="text-[#6B7470]">→ ${esc(p.teamName)}</span></span>
+                <span class="flex items-center gap-1.5">${renderTeamLogo(p.teamName, 16)}<strong class="text-[#082B21]">${esc(p.name)}</strong> <span class="text-[#6B7470]">→ ${esc(p.teamName)}</span></span>
                 <span class="font-mono font-bold text-[#146C43]">${formatMoney(p.price)}</span>
               </div>
             `).join("")
@@ -1060,7 +1281,7 @@
         $("hostLiveControls").classList.toggle("hidden", !isHost);
         $("pauseBtn").textContent = a.isPaused ? "Resume Timer" : "Pause Timer";
 
-        // TEAMS PANEL
+        // TEAMS PANEL WITH FRANCHISE LOGOS
         $("liveTeamsList").innerHTML = Object.entries(teams).map(([uid, t]) => {
           const sq = t.squad || [];
           const rc = getRoleCounts(sq);
@@ -1073,19 +1294,20 @@
               : "bg-[#F9F7F1] border border-[#E2DAC6]";
           return `
             <div class="p-3 rounded-lg ${cardStyle}">
-              <div class="flex justify-between items-center">
-                <span class="font-bold text-sm text-[#082B21] flex items-center gap-1.5">
-                  ${isLeader ? '<span class="w-2 h-2 rounded-full bg-[#146C43]"></span>' : ''}
+              <div class="flex justify-between items-center gap-2">
+                <span class="font-bold text-sm text-[#082B21] flex items-center gap-2">
+                  ${renderTeamLogo(t.name, 22)}
                   <span>${esc(t.name)}</span>
                   ${uid === myId ? '<span class="text-[10px] font-semibold text-[#9C6316]">(You)</span>' : ''}
+                  ${isLeader ? '<span class="px-1.5 py-0.5 text-[9px] uppercase rounded bg-[#146C43] text-white">Leading</span>' : ''}
                 </span>
                 <span class="font-mono text-xs text-[#146C43] font-bold tabnum">${formatMoney(t.purse)}</span>
               </div>
-              <div class="flex justify-between items-center text-[11px] text-[#5C6662] mt-1 tabnum">
+              <div class="flex justify-between items-center text-[11px] text-[#5C6662] mt-1.5 tabnum">
                 <span>${esc(t.owner)}</span>
                 <span>Squad ${sq.length}/${room.settings.maxSquad} • OS ${t.overseasCount || 0}/${room.settings.maxOverseas}</span>
               </div>
-              <div class="text-[10px] text-[#6B7470] font-mono mt-1.5 tabnum">
+              <div class="text-[10px] text-[#6B7470] font-mono mt-1 tabnum">
                 BAT ${rc.BAT} · BOWL ${rc.BOWL} · AR ${rc.AR} · WK ${rc.WK}
               </div>
               <button data-toggle-uid="${esc(uid)}"
@@ -1121,10 +1343,13 @@
 
         $("finalSquadsGrid").innerHTML = ranked.map((t, idx) => `
           <div class="card-surface rounded-xl p-4 space-y-3 ${idx === 0 ? 'border-t-[3px] border-t-[#B86E14]' : ''}">
-            <div class="flex justify-between items-center border-b border-[#EFE9DA] pb-2.5">
-              <div>
-                <div class="font-serif font-bold text-lg text-[#082B21]">#${idx + 1} ${esc(t.name)}</div>
-                <div class="text-xs text-[#5C6662]">${esc(t.owner)} • Rating <strong class="text-[#9C6316] tabnum">${t.score}</strong></div>
+            <div class="flex justify-between items-center border-b border-[#EFE9DA] pb-2.5 gap-2">
+              <div class="flex items-center gap-2.5">
+                ${renderTeamLogo(t.name, 30)}
+                <div>
+                  <div class="font-serif font-bold text-lg text-[#082B21]">#${idx + 1} ${esc(t.name)}</div>
+                  <div class="text-xs text-[#5C6662]">${esc(t.owner)} • Rating <strong class="text-[#9C6316] tabnum">${t.score}</strong></div>
+                </div>
               </div>
               <div class="text-right text-xs font-mono font-bold text-[#146C43] tabnum">Purse: ${formatMoney(t.purse)}</div>
             </div>
