@@ -3,569 +3,333 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cricket Mega Auction & Match Simulator</title>
+  <title>CrikAuction — Live Multiplayer Cricket Auction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .tabnum { font-variant-numeric: tabular-nums; }
+    .card-almanac {
+      background: #FCFBF7;
+      border: 1px solid #E2DAC6;
+      border-top: 3px solid #B86E14;
+      box-shadow: 0 2px 12px rgba(8, 43, 33, 0.06);
+    }
+    .card-surface {
+      background: #FFFFFF;
+      border: 1px solid #E2DAC6;
+      box-shadow: 0 1px 4px rgba(8, 43, 33, 0.04);
+    }
+  </style>
 </head>
-<body class="bg-gradient-to-br from-sky-100 via-indigo-100 to-amber-100 text-slate-900 min-h-screen font-sans">
+<body class="bg-[#F4EFE3] text-[#1A2421] min-h-screen font-sans antialiased flex flex-col">
 
-  <!-- HEADER -->
-  <header class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white border-b-4 border-amber-400 shadow-lg sticky top-0 z-20">
-    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-2">
-        <span class="text-2xl">🏏</span>
-        <h1 class="font-extrabold text-lg tracking-tight text-amber-300 drop-shadow">CRICKET ARENA</h1>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-[#082B21] text-white border-b border-[#144738] sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-[#B86E14] text-white flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m-4-15v15m8-15v15M6 6h12" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-serif font-bold text-lg text-white leading-none tracking-tight">CrikAuction</h1>
+          <p class="text-[10px] uppercase tracking-[0.14em] text-[#95B2A6] mt-1">Official Mega Auction Room</p>
+        </div>
       </div>
 
-      <!-- MODE SWITCHER -->
-      <div class="flex items-center gap-1.5 bg-black/30 p-1 rounded-xl border border-white/15 text-xs sm:text-sm">
-        <button id="navAuctionBtn" class="px-3 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 transition">
-          🔨 Live Auction
-        </button>
-        <button id="navSimBtn" class="px-3 py-1.5 rounded-lg font-bold text-white/85 hover:bg-white/10 transition">
-          🏏 Match Simulator
-        </button>
-      </div>
-
-      <div id="headerInfo" class="hidden flex items-center gap-2 text-xs sm:text-sm">
-        <span class="px-2.5 py-1 rounded-lg bg-white/15 border border-white/30 font-mono text-white">
-          Room: <strong id="hdrRoomCode" class="text-amber-300"></strong>
+      <div id="headerInfo" class="hidden flex items-center gap-2 text-xs">
+        <span class="px-2.5 py-1.5 rounded-md bg-[#051D16] border border-[#195443] font-mono text-[#E9E4D8]">
+          ROOM <strong id="hdrRoomCode" class="text-[#E0A44A] ml-1"></strong>
         </span>
-        <button id="copyLinkBtn" class="px-3 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold transition shadow">
+        <button id="copyLinkBtn" class="px-3 py-1.5 rounded-md bg-[#B86E14] hover:bg-[#9C5C0E] text-white font-semibold transition">
           Copy Invite
         </button>
-        <button id="leaveRoomBtn" class="px-2.5 py-1 rounded-lg bg-rose-500 hover:bg-rose-400 text-white font-semibold transition">
+        <button id="leaveRoomBtn" class="px-3 py-1.5 rounded-md bg-[#134234] hover:bg-[#8F2424] text-[#E9E4D8] font-medium transition">
           Leave
         </button>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto p-4">
-
-    <!-- ===================================================== -->
-    <!-- PART A: MULTIPLAYER AUCTION SCREENS                   -->
-    <!-- ===================================================== -->
+  <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 flex-1">
 
     <!-- 1. HOME / CREATE OR JOIN SCREEN -->
-    <section id="screenHome" class="max-w-xl mx-auto mt-6 bg-white border-2 border-indigo-200 rounded-2xl p-6 shadow-xl space-y-6">
-      <div>
-        <h2 class="text-2xl font-extrabold text-indigo-950">Join or Host an Auction</h2>
-        <p class="text-slate-600 text-sm mt-1">250 Current Stars & IPL Legends! Bid live with friends, then play a tournament with your squads.</p>
+    <section id="screenHome" class="max-w-3xl mx-auto mt-4 card-almanac rounded-xl p-6 sm:p-8 space-y-6">
+      <div class="border-b border-[#E5DEC9] pb-4 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#9C6316]">Multiplayer Draft</div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#082B21] mt-1">Host or Join an Auction</h2>
+          <p class="text-[#5C6662] text-sm mt-1">Real-time synchronized bidding across phones and desktops with 250 stars and classic IPL legends.</p>
+        </div>
+        <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded bg-[#F0EAE0] text-[#4E5955] border border-[#DDD4BC]">
+          250 Players Ready
+        </span>
       </div>
 
-      <div class="grid sm:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-xs font-bold uppercase text-indigo-800 mb-1">Your Name</label>
-          <input id="inputOwner" type="text" maxlength="18" placeholder="e.g. Kamalesh"
-            class="w-full px-3 py-2 rounded-lg bg-sky-50 border border-indigo-200 text-slate-900 focus:outline-none focus:border-blue-600" />
+      <!-- FRANCHISE PROFILE -->
+      <div class="space-y-3">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Owner Name</label>
+            <input id="inputOwner" type="text" maxlength="18" placeholder="Enter your name"
+              class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#D4CCB5] text-[#1A2421] text-sm focus:outline-none focus:border-[#082B21]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Franchise Code</label>
+            <input id="inputTeam" type="text" maxlength="16" placeholder="e.g. CSK, MI, RCB"
+              class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#D4CCB5] text-[#1A2421] text-sm uppercase font-semibold focus:outline-none focus:border-[#082B21]" />
+          </div>
         </div>
-        <div>
-          <label class="block text-xs font-bold uppercase text-indigo-800 mb-1">Team / Franchise</label>
-          <input id="inputTeam" type="text" maxlength="16" placeholder="e.g. CSK, MI, RCB"
-            class="w-full px-3 py-2 rounded-lg bg-sky-50 border border-indigo-200 text-slate-900 focus:outline-none focus:border-blue-600" />
+
+        <!-- QUICK FRANCHISE CHIPS -->
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7A7467] mr-1">Quick Pick:</span>
+          <div id="quickTeamChips" class="flex flex-wrap gap-1.5">
+            <button type="button" data-qteam="CSK" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">CSK</button>
+            <button type="button" data-qteam="MI" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">MI</button>
+            <button type="button" data-qteam="RCB" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">RCB</button>
+            <button type="button" data-qteam="KKR" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">KKR</button>
+            <button type="button" data-qteam="SRH" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">SRH</button>
+            <button type="button" data-qteam="RR" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">RR</button>
+            <button type="button" data-qteam="DC" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">DC</button>
+            <button type="button" data-qteam="GT" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">GT</button>
+            <button type="button" data-qteam="LSG" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">LSG</button>
+            <button type="button" data-qteam="PBKS" class="px-2.5 py-1 rounded text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">PBKS</button>
+          </div>
         </div>
       </div>
 
-      <div class="grid sm:grid-cols-2 gap-4 pt-3 border-t border-indigo-100">
+      <div class="grid sm:grid-cols-2 gap-5 pt-2">
         <!-- CREATE ROOM -->
-        <div class="bg-gradient-to-br from-amber-50 to-orange-50 p-4 rounded-xl border-2 border-amber-300 space-y-3">
-          <h3 class="font-bold text-amber-800">Host New Room</h3>
-          <div class="grid grid-cols-2 gap-2 text-xs">
+        <div class="bg-[#F8F5EC] p-5 rounded-xl border border-[#DFD7C1] space-y-4">
+          <div>
+            <h3 class="font-serif font-bold text-lg text-[#082B21]">Host New Room</h3>
+            <p class="text-xs text-[#6B7470] mt-0.5">Configure budget, squad limits, and auction pool.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5 text-xs">
             <div>
-              <label class="text-slate-700 font-medium">Purse (Cr)</label>
+              <label class="text-[#4E5955] font-semibold">Purse (Cr)</label>
               <input id="setPurse" type="number" value="100" min="20" max="300"
-                class="w-full mt-1 px-2 py-1.5 rounded bg-white border border-amber-300 text-slate-900" />
+                class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421] tabnum" />
             </div>
             <div>
-              <label class="text-slate-700 font-medium">Max Squad</label>
+              <label class="text-[#4E5955] font-semibold">Max Squad</label>
               <input id="setSquad" type="number" value="15" min="5" max="25"
-                class="w-full mt-1 px-2 py-1.5 rounded bg-white border border-amber-300 text-slate-900" />
+                class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421] tabnum" />
             </div>
             <div>
-              <label class="text-slate-700 font-medium">Max Overseas</label>
+              <label class="text-[#4E5955] font-semibold">Max Overseas</label>
               <input id="setOverseas" type="number" value="5" min="1" max="10"
-                class="w-full mt-1 px-2 py-1.5 rounded bg-white border border-amber-300 text-slate-900" />
+                class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421] tabnum" />
             </div>
             <div>
-              <label class="text-slate-700 font-medium">Timer (sec)</label>
+              <label class="text-[#4E5955] font-semibold">Timer (sec)</label>
               <input id="setTimer" type="number" value="12" min="5" max="30"
-                class="w-full mt-1 px-2 py-1.5 rounded bg-white border border-amber-300 text-slate-900" />
+                class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421] tabnum" />
             </div>
             <div class="col-span-2">
-              <label class="text-slate-700 font-medium">Total Lots (Players)</label>
-              <select id="setLots" class="w-full mt-1 px-2 py-1.5 rounded bg-white border border-amber-300 text-slate-900">
-                <option value="30">30 Lots (Quick)</option>
-                <option value="60">60 Lots (Medium)</option>
-                <option value="100">100 Lots (Standard)</option>
-                <option value="150">150 Lots (Big Auction)</option>
-                <option value="250" selected>250 Lots (Legends + Full Mega Auction)</option>
+              <label class="text-[#4E5955] font-semibold">Auction Pool Size</label>
+              <select id="setLots" class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421]">
+                <option value="30">30 Lots — Quick Draft</option>
+                <option value="60">60 Lots — Standard</option>
+                <option value="100">100 Lots — Extended</option>
+                <option value="150">150 Lots — Grand Auction</option>
+                <option value="250" selected>250 Lots — Full Stars &amp; IPL Legends</option>
               </select>
             </div>
           </div>
           <button id="createRoomBtn"
-            class="w-full py-2.5 rounded-lg bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-white font-bold shadow-md transition">
-            Create Room
+            class="w-full py-2.5 rounded-lg bg-[#B86E14] hover:bg-[#9C5C0E] text-white font-semibold text-sm transition">
+            Create Auction Room
           </button>
         </div>
 
         <!-- JOIN ROOM -->
-        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-4 rounded-xl border-2 border-indigo-300 flex flex-col justify-between space-y-3">
+        <div class="bg-[#F8F5EC] p-5 rounded-xl border border-[#DFD7C1] flex flex-col justify-between space-y-4">
           <div>
-            <h3 class="font-bold text-indigo-800">Join Existing Room</h3>
-            <p class="text-xs text-slate-600 mt-1">Enter the 6-character code from your host.</p>
+            <h3 class="font-serif font-bold text-lg text-[#082B21]">Join Existing Room</h3>
+            <p class="text-xs text-[#6B7470] mt-0.5">Enter the 6-character code shared by the room host.</p>
             <input id="inputJoinCode" type="text" maxlength="6" placeholder="ABC123"
-              class="w-full mt-3 px-3 py-2 rounded-lg bg-white border-2 border-indigo-300 text-indigo-950 uppercase font-mono text-center tracking-widest text-lg focus:outline-none focus:border-blue-600" />
+              class="w-full mt-4 px-3 py-2.5 rounded-lg bg-white border border-[#D4CCB5] text-[#082B21] uppercase font-mono text-center tracking-[0.25em] text-lg font-bold focus:outline-none focus:border-[#082B21]" />
           </div>
           <button id="joinRoomBtn"
-            class="w-full py-2.5 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold shadow-md transition">
+            class="w-full py-2.5 rounded-lg bg-[#082B21] hover:bg-[#114233] text-white font-semibold text-sm transition">
             Join Room
           </button>
         </div>
       </div>
 
-      <p id="homeError" class="text-rose-600 font-semibold text-sm text-center hidden"></p>
+      <p id="homeError" class="text-[#991B1B] bg-[#FEE2E2] border border-[#FECACA] rounded-lg px-3 py-2 text-xs font-semibold text-center hidden"></p>
     </section>
 
     <!-- 2. WAITING LOBBY -->
-    <section id="screenLobby" class="hidden max-w-2xl mx-auto mt-6 bg-white border-2 border-indigo-200 rounded-2xl p-6 shadow-xl space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-indigo-100 pb-4">
+    <section id="screenLobby" class="hidden max-w-2xl mx-auto mt-4 card-almanac rounded-xl p-6 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5DEC9] pb-4">
         <div>
-          <h2 class="text-xl font-extrabold text-indigo-950">Auction Lobby</h2>
-          <p id="lobbyRulesText" class="text-xs text-slate-600 mt-1"></p>
+          <div class="text-[11px] font-bold uppercase tracking-[0.1em] text-[#9C6316]">Waiting Lobby</div>
+          <h2 class="font-serif text-2xl font-bold text-[#082B21]">Franchise Check-In</h2>
+          <p id="lobbyRulesText" class="text-xs text-[#5C6662] mt-1 tabnum"></p>
         </div>
-        <div class="text-right bg-indigo-50 px-3 py-1.5 rounded-xl border border-indigo-200">
-          <div class="text-xs text-indigo-600 font-bold">ROOM CODE</div>
-          <div id="lobbyCodeBig" class="text-2xl font-mono font-black text-indigo-800 tracking-widest"></div>
+        <div class="text-right bg-[#F4EFE3] px-4 py-2 rounded-lg border border-[#DED5BE]">
+          <div class="text-[10px] text-[#6B7470] font-bold uppercase tracking-[0.1em]">Room Code</div>
+          <div id="lobbyCodeBig" class="text-2xl font-mono font-bold text-[#082B21] tracking-[0.18em]"></div>
         </div>
       </div>
 
       <div>
-        <h3 class="text-sm font-bold text-slate-700 mb-2">Joined Franchises (<span id="lobbyCount">0</span>)</h3>
-        <div id="lobbyTeamsList" class="grid sm:grid-cols-2 gap-2"></div>
+        <h3 class="text-xs font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-2.5">
+          Registered Franchises (<span id="lobbyCount" class="tabnum">0</span>)
+        </h3>
+        <div id="lobbyTeamsList" class="grid sm:grid-cols-2 gap-2.5"></div>
       </div>
 
       <div id="hostLobbyControls" class="hidden pt-2">
         <button id="startAuctionBtn"
-          class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-lg shadow-lg transition">
-          Start Mega Auction 🚀
+          class="w-full py-3 rounded-lg bg-[#082B21] hover:bg-[#124536] text-white font-semibold text-sm tracking-wide transition">
+          Start Mega Auction
         </button>
       </div>
-      <p id="guestLobbyWait" class="text-center text-sm text-indigo-700 font-medium">
+      <p id="guestLobbyWait" class="text-center text-xs text-[#5C6662] font-medium py-2">
         Waiting for the host to start the auction...
       </p>
     </section>
 
     <!-- 3. LIVE AUCTION STAGE -->
-    <section id="screenLive" class="hidden grid lg:grid-cols-3 gap-5 mt-2">
-      <div class="lg:col-span-2 space-y-4">
-        <div class="bg-white border-2 border-indigo-200 rounded-2xl p-5 shadow-xl relative overflow-hidden">
-          <div class="w-full h-2.5 bg-indigo-100 rounded-full overflow-hidden mb-4">
-            <div id="timerBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-200" style="width: 100%"></div>
+    <section id="screenLive" class="hidden grid lg:grid-cols-12 gap-5">
+      <!-- LEFT: LIVE BIDDING STAGE & LEDGER -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="card-almanac rounded-xl p-5 space-y-4">
+          <!-- TIMER PROGRESS -->
+          <div class="w-full h-1.5 bg-[#EAE3D2] rounded-full overflow-hidden">
+            <div id="timerBar" class="h-full bg-[#146C43] transition-all duration-200" style="width: 100%"></div>
           </div>
 
-          <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 text-white rounded-xl p-4 shadow-md flex flex-wrap items-center justify-between gap-4">
+          <!-- PLAYER PROFILE HEADER -->
+          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#EAE3D2]">
             <div class="flex items-center gap-4">
               <div id="playerPhotoBox" data-pid=""
-                class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-2xl border-2 border-amber-300 bg-gradient-to-br from-amber-400 to-orange-500 shadow-lg overflow-hidden shrink-0 flex items-center justify-center">
-                <span id="playerInitials" class="text-2xl sm:text-3xl font-black text-slate-950 select-none">VK</span>
-                <img id="playerImg" alt="Player photo" referrerpolicy="no-referrer"
+                class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl border border-[#D4CCB5] bg-[#082B21] overflow-hidden shrink-0 flex items-center justify-center">
+                <span id="playerInitials" class="font-serif text-2xl sm:text-3xl font-bold text-[#E5C27A] select-none">VK</span>
+                <img id="playerImg" alt="Player portrait" referrerpolicy="no-referrer"
                   class="hidden absolute inset-0 w-full h-full object-cover object-top bg-white" />
               </div>
 
               <div>
-                <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold mb-1">
-                  <span id="lotBadge" class="px-2 py-0.5 rounded bg-white/20 text-white">LOT #1</span>
-                  <span id="roleBadge" class="px-2 py-0.5 rounded bg-amber-400 text-slate-950">BATTER</span>
-                  <span id="countryBadge" class="px-2 py-0.5 rounded bg-white/20 text-white">🇮🇳 IND</span>
+                <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.06em] mb-1.5">
+                  <span id="lotBadge" class="px-2 py-0.5 rounded bg-[#EFE9DA] text-[#4E5955] tabnum">LOT 1</span>
+                  <span id="tierBadge" class="px-2 py-0.5 rounded bg-[#F5EBD6] text-[#8F5810] border border-[#E6D0A7]">MARQUEE</span>
+                  <span id="roleBadge" class="px-2 py-0.5 rounded bg-[#082B21] text-white">BATTER</span>
+                  <span id="countryBadge" class="px-2 py-0.5 rounded bg-[#EAF3EE] text-[#146C43] border border-[#C6DFD1]">IND</span>
                 </div>
-                <h2 id="playerName" class="text-xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight">Player Name</h2>
-                <p class="text-xs sm:text-sm text-indigo-100 mt-1">
-                  Base: <span id="playerBase" class="text-white font-bold"></span> •
-                  Rating: <span id="playerRating" class="text-amber-300 font-extrabold"></span>/100
+                <h2 id="playerName" class="font-serif text-2xl sm:text-3xl font-bold text-[#082B21] leading-tight">Player Name</h2>
+                <p class="text-xs text-[#5C6662] mt-1 tabnum">
+                  Base Price: <strong id="playerBase" class="text-[#1A2421]"></strong>
+                  <span class="mx-1.5 text-[#C7BFA9]">•</span>
+                  Rating: <strong id="playerRating" class="text-[#9C6316]"></strong>/100
                 </p>
               </div>
             </div>
 
-            <div class="text-right bg-black/25 px-3 py-2 rounded-xl border border-white/15 ml-auto">
-              <div class="text-[10px] uppercase tracking-wider text-indigo-200 font-bold">Time Left</div>
-              <div id="timerText" class="text-3xl sm:text-4xl font-mono font-black text-amber-300">12s</div>
+            <div class="text-right bg-[#F4EFE3] px-3.5 py-2 rounded-lg border border-[#E0D8C3] ml-auto">
+              <div class="text-[10px] uppercase tracking-[0.1em] text-[#6B7470] font-bold">Time Left</div>
+              <div id="timerText" class="text-3xl font-mono font-bold text-[#082B21] tabnum">12s</div>
             </div>
           </div>
 
-          <div class="mt-4 grid sm:grid-cols-2 gap-4 bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-300 rounded-xl p-4">
-            <div>
-              <div class="text-xs uppercase font-bold text-emerald-800">Current Bid</div>
-              <div id="currentBidText" class="text-3xl font-black text-emerald-700 mt-0.5">₹2.00 Cr</div>
+          <!-- BID TELEMETRY STRIP -->
+          <div class="grid grid-cols-12 gap-3 bg-[#F6F2E7] border border-[#E5DEC9] rounded-lg p-4 items-center">
+            <div class="col-span-5">
+              <div class="text-[10px] uppercase tracking-[0.08em] font-bold text-[#6B7470]">Current Bid</div>
+              <div id="currentBidText" class="text-2xl sm:text-3xl font-bold text-[#146C43] mt-0.5 tabnum">₹2.00 Cr</div>
             </div>
-            <div>
-              <div class="text-xs uppercase font-bold text-indigo-800">Highest Bidder</div>
-              <div id="highestBidderText" class="text-xl font-extrabold text-indigo-950 mt-1">No bids yet</div>
+            <div class="col-span-4 border-l border-[#E5DEC9] pl-3">
+              <div class="text-[10px] uppercase tracking-[0.08em] font-bold text-[#6B7470]">Highest Bidder</div>
+              <div id="highestBidderText" class="text-base sm:text-lg font-bold text-[#082B21] mt-1 truncate">No bids</div>
+            </div>
+            <div class="col-span-3 border-l border-[#E5DEC9] pl-3 text-right">
+              <div class="text-[10px] uppercase tracking-[0.08em] font-bold text-[#6B7470]">Increment</div>
+              <div id="nextSlabText" class="text-sm font-mono font-bold text-[#9C6316] mt-1 tabnum">Base</div>
             </div>
           </div>
 
-          <div class="mt-4 space-y-2">
+          <!-- PRIMARY BID BUTTON -->
+          <div class="space-y-1.5">
             <button id="placeBidBtn"
-              class="w-full py-4 rounded-xl bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 hover:from-amber-300 hover:to-orange-400 disabled:from-slate-200 disabled:to-slate-200 disabled:text-slate-400 text-slate-950 font-black text-xl transition shadow-lg">
-              BID ₹2.00 Cr
+              class="w-full py-3.5 rounded-lg bg-[#B86E14] hover:bg-[#9C5C0E] disabled:bg-[#E7E1D3] disabled:text-[#969083] text-white font-bold text-base tracking-wide transition tabnum">
+              Place Bid — ₹2.00 Cr
             </button>
-            <p id="bidBlockReason" class="text-xs font-semibold text-center text-rose-600 min-h-[16px]"></p>
+            <p id="bidBlockReason" class="text-xs font-medium text-center text-[#991B1B] min-h-[16px]"></p>
           </div>
 
-          <div id="hostLiveControls" class="hidden mt-4 pt-4 border-t border-indigo-100 flex flex-wrap gap-2">
-            <button id="pauseBtn" class="px-3 py-1.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-900 text-xs font-bold">
-              ⏸ Pause Timer
+          <!-- HOST CONTROLS -->
+          <div id="hostLiveControls" class="hidden pt-3 border-t border-[#EAE3D2] flex flex-wrap gap-2">
+            <button id="pauseBtn" class="px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#1A2421] text-xs font-semibold transition">
+              Pause Timer
             </button>
-            <button id="forceNextBtn" class="px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">
-              🔨 Hammer Now
+            <button id="forceNextBtn" class="px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#1A2421] text-xs font-semibold transition">
+              Hammer Now
             </button>
-            <button id="endAuctionBtn" class="ml-auto px-3 py-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-bold">
+            <button id="endAuctionBtn" class="ml-auto px-3 py-1.5 rounded-md bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] text-xs font-semibold transition">
               End Auction
             </button>
           </div>
         </div>
 
-        <div class="bg-white border-2 border-indigo-200 rounded-xl p-4 shadow space-y-2">
-          <div class="flex items-center justify-between gap-2 text-sm">
-            <span class="text-slate-500 font-semibold shrink-0">Latest:</span>
-            <span id="lastEventText" class="font-bold text-indigo-700 text-right">Waiting for first bid...</span>
+        <!-- AUCTION LEDGER (ACTIVITY / SOLD / UNSOLD) -->
+        <div class="card-surface rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFE9DA] pb-2.5">
+            <div class="flex items-center gap-1.5 text-xs">
+              <button data-ledgertab="recent" class="ledger-tab-btn px-2.5 py-1 rounded font-semibold bg-[#082B21] text-white">Activity</button>
+              <button data-ledgertab="sold" class="ledger-tab-btn px-2.5 py-1 rounded font-medium text-[#5C6662] hover:bg-[#F4EFE3]">
+                Sold (<span id="soldCountBadge" class="tabnum">0</span>)
+              </button>
+              <button data-ledgertab="unsold" class="ledger-tab-btn px-2.5 py-1 rounded font-medium text-[#5C6662] hover:bg-[#F4EFE3]">
+                Unsold (<span id="unsoldCountBadge" class="tabnum">0</span>)
+              </button>
+            </div>
+            <span id="lastEventText" class="text-xs font-semibold text-[#082B21] truncate max-w-full sm:max-w-[260px]">
+              Waiting for opening bid
+            </span>
           </div>
-          <div id="recentLogWrap" class="hidden pt-2 border-t border-indigo-100">
-            <div class="text-xs font-bold uppercase text-indigo-500 mb-1">Recent Sold / Unsold</div>
-            <ul id="recentLogList" class="space-y-1 text-xs text-slate-700 font-medium"></ul>
-          </div>
+
+          <div id="ledgerBody" class="max-h-48 overflow-y-auto text-xs space-y-1.5 tabnum"></div>
         </div>
       </div>
 
-      <div class="bg-white border-2 border-indigo-200 rounded-2xl p-4 shadow-xl space-y-3 h-fit">
-        <div class="flex items-center justify-between border-b border-indigo-100 pb-2">
-          <h3 class="font-extrabold text-sm uppercase tracking-wider text-indigo-900">Franchises & Taken Players</h3>
+      <!-- RIGHT PANEL: FRANCHISES & SQUADS -->
+      <div class="lg:col-span-5 card-surface rounded-xl p-4 space-y-3 h-fit">
+        <div class="flex items-center justify-between border-b border-[#EFE9DA] pb-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-[0.1em] text-[#082B21]">Franchises &amp; Squads</h3>
+          <span class="text-[11px] text-[#6B7470]">Remaining Purse</span>
         </div>
         <div id="liveTeamsList" class="space-y-2.5 max-h-[75vh] overflow-y-auto pr-1"></div>
       </div>
     </section>
 
     <!-- 4. FINISHED / RESULTS SCREEN -->
-    <section id="screenFinished" class="hidden mt-6 space-y-6">
-      <div class="bg-gradient-to-r from-blue-700 via-indigo-700 to-purple-700 border-4 border-amber-400 rounded-2xl p-6 text-center text-white shadow-xl space-y-3">
-        <h2 class="text-3xl font-black text-amber-300">🏆 AUCTION COMPLETE!</h2>
-        <p id="winnerBanner" class="text-lg text-white font-semibold"></p>
-        <button id="playAuctionTournamentBtn"
-          class="px-6 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-base shadow-lg transition">
-          🏏 Play Match With Bought Squads →
-        </button>
+    <section id="screenFinished" class="hidden space-y-6">
+      <div class="card-almanac rounded-xl p-6 text-center space-y-2">
+        <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#9C6316]">Final Summary</div>
+        <h2 class="font-serif text-3xl font-bold text-[#082B21]">Auction Complete</h2>
+        <p id="winnerBanner" class="text-sm text-[#4E5955] font-medium"></p>
       </div>
       <div id="finalSquadsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
-    </section>
-
-    <!-- ===================================================== -->
-    <!-- PART B: CRIKKY-STYLE MATCH SIMULATOR                  -->
-    <!-- ===================================================== -->
-    <section id="screenSim" class="hidden space-y-4 mt-1">
-
-      <div class="bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 text-white rounded-2xl p-4 shadow-lg border-2 border-emerald-700 flex flex-wrap items-center justify-between gap-3">
-        <div class="flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-center text-2xl shadow">🏏</div>
-          <div>
-            <h2 class="text-xl font-black tracking-tight text-white">Cricket Sixes</h2>
-            <p class="text-[11px] uppercase tracking-widest text-amber-300 font-bold">Roll. Swing. Win. • Single Match or Full Tournament</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 text-xs">
-          <span id="simSourceBadge" class="px-3 py-1.5 rounded-lg bg-white/15 border border-white/20 font-bold text-amber-200">
-            IPL 10 Franchises
-          </span>
-          <button id="simResetAllBtn" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold transition">
-            🔄 Change Team / Reset
-          </button>
-        </div>
-      </div>
-
-      <!-- STEP 1: CHOOSE YOUR TEAM -->
-      <div id="simStepTeam" class="max-w-lg mx-auto bg-[#fdfbf7] border-t-4 border-amber-500 border-x border-b border-amber-200 rounded-2xl p-6 shadow-xl text-center space-y-4">
-        <div>
-          <h3 class="text-2xl font-serif font-extrabold text-emerald-950">Choose your team</h3>
-          <p class="text-xs text-slate-500 mt-1">Pick a franchise to bat & bowl with</p>
-        </div>
-        <div id="simTeamGrid" class="grid grid-cols-3 gap-2.5"></div>
-      </div>
-
-      <!-- STEP 2: CHOOSE GAME MODE -->
-      <div id="simStepMode" class="hidden max-w-lg mx-auto bg-[#fdfbf7] border-t-4 border-amber-500 border-x border-b border-amber-200 rounded-2xl p-6 shadow-xl text-center space-y-5">
-        <div class="flex items-center justify-center gap-2">
-          <span class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold text-xs">🏏</span>
-          <span id="simPickedTeamBadge" class="px-3 py-1 rounded-lg border-2 border-emerald-800 text-emerald-900 font-extrabold text-sm">CSK</span>
-        </div>
-        <p class="text-xs text-slate-500">Choose your game mode</p>
-        <div class="space-y-3">
-          <button id="simModeSingleBtn"
-            class="w-full py-4 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-md transition">
-            <div class="font-black text-base tracking-wide">🎮 SINGLE MATCH</div>
-            <div class="text-xs font-medium text-slate-900/80 mt-0.5">Play one match against any opponent</div>
-          </button>
-          <button id="simModeTourneyBtn"
-            class="w-full py-4 px-4 rounded-xl bg-rose-700 hover:bg-rose-600 text-white shadow-md transition">
-            <div class="font-black text-base tracking-wide">🏆 TOURNAMENT</div>
-            <div class="text-xs font-medium text-rose-100 mt-0.5">Round robin + playoffs like IPL</div>
-          </button>
-        </div>
-        <button id="simBackToTeamBtn" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline">
-          ← Choose different team
-        </button>
-      </div>
-
-      <!-- STEP 2B: PICK OPPONENT -->
-      <div id="simStepOpponent" class="hidden max-w-lg mx-auto bg-[#fdfbf7] border-t-4 border-amber-500 border-x border-b border-amber-200 rounded-2xl p-6 shadow-xl text-center space-y-4">
-        <div>
-          <h3 class="text-2xl font-serif font-extrabold text-emerald-950">Choose Opponent</h3>
-          <p class="text-xs text-slate-500 mt-1">Who will <strong id="simOppYourTeam">CSK</strong> face?</p>
-        </div>
-        <div id="simOpponentGrid" class="grid grid-cols-3 gap-2.5"></div>
-        <button id="simBackToModeBtn" class="text-xs font-bold text-slate-500 hover:text-slate-800 underline">
-          ← Back to game mode
-        </button>
-      </div>
-
-      <!-- STEP 3 & 4: ACTIVE MATCH / LEAGUE SHELL -->
-      <div id="simShell" class="hidden space-y-4">
-
-        <!-- TOSS SCREEN -->
-        <div id="simStepToss" class="hidden max-w-xl mx-auto bg-[#fdfbf7] border-t-4 border-amber-500 border-x border-b border-amber-200 rounded-2xl p-6 shadow-xl space-y-5">
-          <div class="flex items-center gap-3">
-            <span class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-xl">🏏</span>
-            <div>
-              <h3 id="simTossTitle" class="font-extrabold text-emerald-950 text-base">League Match 1</h3>
-              <p id="simTossSubtitle" class="text-xs text-slate-500">Match 1 • Season opener</p>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-11 items-center gap-2 text-center">
-            <div class="col-span-5 p-4 rounded-xl bg-emerald-50 border-2 border-emerald-300">
-              <div id="simTossYouShort" class="inline-block px-3 py-1 rounded-lg border border-emerald-700 font-black text-emerald-900 bg-white mb-2">CSK</div>
-              <div id="simTossYouName" class="font-bold text-sm text-slate-900">Chennai Super Kings</div>
-              <div class="text-[10px] font-bold uppercase text-emerald-700 mt-1">YOU</div>
-            </div>
-            <div class="col-span-1 text-xs font-black italic text-slate-400">VS</div>
-            <div class="col-span-5 p-4 rounded-xl bg-amber-50/70 border border-amber-200">
-              <div id="simTossOppShort" class="inline-block px-3 py-1 rounded-lg border border-amber-300 font-black text-slate-800 bg-white mb-2">DC</div>
-              <div id="simTossOppName" class="font-bold text-sm text-slate-900">Delhi Capitals</div>
-              <div class="text-[10px] font-bold uppercase text-slate-500 mt-1">OPPONENT</div>
-            </div>
-          </div>
-
-          <div class="p-4 rounded-xl border border-amber-200 bg-white space-y-3">
-            <div class="flex justify-between items-center text-xs">
-              <span class="font-bold uppercase text-slate-500">🪙 TOSS</span>
-              <span id="simTossMessage" class="font-extrabold text-emerald-900">You won the toss — bat or bowl?</span>
-            </div>
-            <div id="simTossUserBtns" class="grid grid-cols-2 gap-3">
-              <button id="simBatFirstBtn" class="py-3 rounded-xl border-2 border-slate-200 hover:border-emerald-600 hover:bg-emerald-50 font-extrabold text-xs text-slate-900 transition">
-                BAT FIRST
-              </button>
-              <button id="simBowlFirstBtn" class="py-3 rounded-xl border-2 border-slate-200 hover:border-emerald-600 hover:bg-emerald-50 font-extrabold text-xs text-slate-900 transition">
-                BOWL FIRST
-              </button>
-            </div>
-            <button id="simTossStartBtn" class="hidden w-full py-3 rounded-xl bg-emerald-800 hover:bg-emerald-700 text-white font-extrabold text-sm transition">
-              START MATCH ▶
-            </button>
-          </div>
-
-          <button id="simExitBtn" class="w-full py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-bold text-slate-700">
-            🚪 Exit
-          </button>
-        </div>
-
-        <!-- TAB 1: LIVE MATCH -->
-        <div id="simTabMatch" class="hidden grid lg:grid-cols-12 gap-4">
-          <div class="lg:col-span-5 bg-[#fdfbf7] border-t-4 border-amber-500 border-x border-b border-amber-200 rounded-2xl shadow-xl overflow-hidden flex flex-col">
-            <div class="grid grid-cols-2 text-center border-b border-amber-200">
-              <div class="p-3 bg-amber-50/70">
-                <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">CRR</div>
-                <div id="simCrr" class="text-xl font-black text-slate-900">0</div>
-              </div>
-              <div class="p-3 bg-emerald-50/80 border-l border-amber-200">
-                <div id="simProjLabel" class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">PROJECTED</div>
-                <div id="simProjVal" class="text-xl font-black text-emerald-900">0</div>
-              </div>
-            </div>
-
-            <div class="p-5 flex items-center justify-between gap-4 border-b border-amber-100">
-              <div>
-                <div id="simInningsTitle" class="text-xs font-extrabold uppercase tracking-wider text-slate-500">CSK • 1ST INNINGS</div>
-                <div id="simMainScore" class="text-5xl font-black text-slate-900 tracking-tight my-1">
-                  0<span class="text-2xl text-slate-500 font-bold">/0</span>
-                </div>
-                <span id="simOversBadge" class="inline-block px-3 py-1 rounded-full bg-slate-900 text-white text-xs font-mono font-bold">
-                  OVERS 0.0
-                </span>
-              </div>
-
-              <div class="flex flex-col items-center">
-                <div id="simBallCircle"
-                  class="w-20 h-20 rounded-full border-4 border-amber-200 bg-white shadow-inner flex items-center justify-center text-2xl font-black text-slate-700">
-                  -
-                </div>
-                <span id="simLastBallText" class="text-[11px] text-slate-500 font-semibold mt-1.5 text-center max-w-[120px]">Ready</span>
-              </div>
-            </div>
-
-            <div id="simChaseBanner" class="hidden bg-amber-100 border-b border-amber-300 px-4 py-2 text-xs font-extrabold text-amber-950 text-center"></div>
-            <div id="simResultBanner" class="hidden bg-emerald-800 text-amber-300 px-4 py-3 text-sm font-black text-center"></div>
-
-            <div class="p-4 space-y-3 flex-1">
-              <div class="flex justify-between items-center text-xs font-extrabold uppercase text-amber-800">
-                <span id="simMatchTitle">LEAGUE MATCH 1</span>
-                <span id="simFixtureTeams">CSK vs DC</span>
-              </div>
-
-              <div class="rounded-xl border border-amber-200 overflow-hidden bg-white text-xs">
-                <div class="grid grid-cols-12 bg-amber-50/90 px-3 py-1.5 font-bold text-slate-600">
-                  <div class="col-span-6">Batter</div>
-                  <div class="col-span-2 text-right">R</div>
-                  <div class="col-span-2 text-right">B</div>
-                  <div class="col-span-2 text-right">SR</div>
-                </div>
-                <div id="simCreaseBatters" class="divide-y divide-amber-100"></div>
-
-                <div class="grid grid-cols-12 bg-amber-50/90 px-3 py-1.5 font-bold text-slate-600 border-t border-amber-200">
-                  <div class="col-span-6">Bowler</div>
-                  <div class="col-span-2 text-right">O</div>
-                  <div class="col-span-2 text-right">R</div>
-                  <div class="col-span-2 text-right">W</div>
-                </div>
-                <div id="simCreaseBowler" class="px-3 py-2 grid grid-cols-12 items-center font-medium text-slate-800"></div>
-              </div>
-
-              <div class="flex justify-between items-center text-xs text-slate-600 px-1">
-                <span>Partnership: <strong id="simPartnership" class="text-slate-900">0 (0)</strong></span>
-                <span id="simOverBalls" class="font-mono text-[11px] text-slate-500"></span>
-              </div>
-
-              <div id="simPickerBox" class="hidden space-y-2 pt-1">
-                <div id="simPickerTitle" class="text-center text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                  SELECT STRIKER
-                </div>
-                <div id="simPickerGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-1.5"></div>
-              </div>
-
-              <div id="simTacticsBox" class="hidden grid grid-cols-2 gap-3 pt-1">
-                <button id="simSafeBtn"
-                  class="py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 active:scale-[0.98] text-white font-black tracking-wide shadow-md transition">
-                  SAFE
-                </button>
-                <button id="simAggBtn"
-                  class="py-3.5 rounded-xl bg-rose-700 hover:bg-rose-600 active:scale-[0.98] text-white font-black tracking-wide shadow-md transition">
-                  AGGRESSIVE
-                </button>
-              </div>
-
-              <button id="simInningsBtn"
-                class="w-full py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-300 text-amber-950 font-extrabold text-xs tracking-wide transition">
-                ⏩ SIMULATE INNINGS
-              </button>
-
-              <button id="simNextMatchBtn"
-                class="hidden w-full py-3 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white font-black text-sm shadow-md transition">
-                ▶ Play Next Match
-              </button>
-            </div>
-          </div>
-
-          <div class="lg:col-span-7 bg-[#fdfbf7] border border-amber-200 rounded-2xl shadow-xl overflow-hidden flex flex-col">
-            <div class="overflow-x-auto flex-1">
-              <table class="w-full text-xs">
-                <thead class="bg-amber-50/70 text-slate-500 border-b border-amber-100">
-                  <tr>
-                    <th class="text-left px-3 py-2.5 font-bold">Batter</th>
-                    <th class="text-right px-2 py-2.5 font-bold">R</th>
-                    <th class="text-right px-2 py-2.5 font-bold">B</th>
-                    <th class="text-right px-2 py-2.5 font-bold">4</th>
-                    <th class="text-right px-2 py-2.5 font-bold">6</th>
-                    <th class="text-right px-3 py-2.5 font-bold">SR</th>
-                  </tr>
-                </thead>
-                <tbody id="simFullBatTable" class="divide-y divide-slate-100 bg-white"></tbody>
-              </table>
-
-              <div class="border-t border-emerald-200 bg-emerald-50/40">
-                <table class="w-full text-xs">
-                  <thead class="text-slate-500 border-b border-emerald-100">
-                    <tr>
-                      <th class="text-left px-3 py-2 font-bold">Bowler</th>
-                      <th class="text-right px-2 py-2 font-bold">O</th>
-                      <th class="text-right px-2 py-2 font-bold">R</th>
-                      <th class="text-right px-2 py-2 font-bold">W</th>
-                      <th class="text-right px-3 py-2 font-bold">ECO</th>
-                    </tr>
-                  </thead>
-                  <tbody id="simFullBowlTable" class="divide-y divide-emerald-100 bg-white"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- TAB 2: MATCHES / FIXTURES -->
-        <div id="simTabMatches" class="hidden bg-white border border-amber-200 rounded-2xl p-5 shadow-xl space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-100 pb-3">
-            <h3 class="text-lg font-extrabold text-emerald-950">Fixtures & Playoffs</h3>
-            <button id="simAutoAllBtn" class="px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-bold shadow">
-              ⚡ Simulate Remaining League Matches
-            </button>
-          </div>
-          <div id="simFixturesGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-        </div>
-
-        <!-- TAB 3: POINTS TABLE -->
-        <div id="simTabTable" class="hidden bg-white border border-amber-200 rounded-2xl p-5 shadow-xl space-y-4">
-          <h3 class="text-lg font-extrabold text-emerald-950 border-b border-amber-100 pb-2">Points Table (Top 4 Qualify)</h3>
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead class="bg-emerald-900 text-amber-300 text-xs uppercase">
-                <tr>
-                  <th class="text-left px-3 py-2.5 rounded-tl-lg"># Team</th>
-                  <th class="text-center px-2 py-2.5">P</th>
-                  <th class="text-center px-2 py-2.5">W</th>
-                  <th class="text-center px-2 py-2.5">L</th>
-                  <th class="text-center px-2 py-2.5">T</th>
-                  <th class="text-center px-2 py-2.5">Pts</th>
-                  <th class="text-right px-3 py-2.5 rounded-tr-lg">NRR</th>
-                </tr>
-              </thead>
-              <tbody id="simPointsBody" class="divide-y divide-slate-200"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- TAB 4: STATS (ORANGE & PURPLE CAPS) -->
-        <div id="simTabStats" class="hidden grid md:grid-cols-2 gap-5">
-          <div class="bg-white border-2 border-orange-300 rounded-2xl p-5 shadow-xl space-y-3">
-            <h3 class="text-lg font-extrabold text-orange-700 border-b border-orange-100 pb-2">🧡 Orange Cap (Most Runs)</h3>
-            <div id="simOrangeList" class="space-y-2 text-sm"></div>
-          </div>
-          <div class="bg-white border-2 border-purple-300 rounded-2xl p-5 shadow-xl space-y-3">
-            <h3 class="text-lg font-extrabold text-purple-700 border-b border-purple-100 pb-2">💜 Purple Cap (Most Wickets)</h3>
-            <div id="simPurpleList" class="space-y-2 text-sm"></div>
-          </div>
-        </div>
-
-        <!-- BOTTOM NAVIGATION BAR -->
-        <div id="simBottomBar" class="bg-white border border-amber-200 rounded-2xl p-1.5 shadow-lg grid grid-cols-4 gap-1.5 sticky bottom-2 z-10">
-          <button data-simtab="match" class="sim-tab-btn py-2.5 rounded-xl text-xs font-bold flex flex-col items-center gap-0.5 bg-emerald-50 text-emerald-900 border border-emerald-200">
-            <span>🏠</span><span>Home</span>
-          </button>
-          <button data-simtab="matches" class="sim-tab-btn py-2.5 rounded-xl text-xs font-bold flex flex-col items-center gap-0.5 text-slate-600 hover:bg-slate-50">
-            <span>📋</span><span>Matches</span>
-          </button>
-          <button data-simtab="table" class="sim-tab-btn py-2.5 rounded-xl text-xs font-bold flex flex-col items-center gap-0.5 text-slate-600 hover:bg-slate-50">
-            <span>📊</span><span>Table</span>
-          </button>
-          <button data-simtab="stats" class="sim-tab-btn py-2.5 rounded-xl text-xs font-bold flex flex-col items-center gap-0.5 text-slate-600 hover:bg-slate-50">
-            <span>📈</span><span>Stats</span>
-          </button>
-        </div>
-      </div>
-
     </section>
 
   </main>
@@ -857,9 +621,6 @@
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-    // =========================================================
-    // PART A: MULTIPLAYER AUCTION LOGIC
-    // =========================================================
     let myId = localStorage.getItem("cricket_auction_uid");
     if (!myId) {
       myId = "u_" + Math.random().toString(36).slice(2, 10);
@@ -877,7 +638,7 @@
     let currentRoomData = null;
     let timerInterval = null;
     let isResolvingLot = false;
-    let activeAppMode = "auction";
+    let activeLedgerTab = "recent";
     const openSquads = new Set([myId]);
     const photoCache = new Map();
 
@@ -944,13 +705,27 @@
       return `₹${lakhs} L`;
     }
 
+    function calcIncrement(cur) {
+      if (cur < 200) return 20;
+      if (cur < 500) return 25;
+      if (cur < 1000) return 50;
+      return 100;
+    }
+
     function calcNextBid(auction, basePrice) {
       if (!auction.highestBidderId) return basePrice;
-      const cur = auction.currentBid;
-      if (cur < 200) return cur + 20;
-      if (cur < 500) return cur + 25;
-      if (cur < 1000) return cur + 50;
-      return cur + 100;
+      return auction.currentBid + calcIncrement(auction.currentBid);
+    }
+
+    function getRoleCounts(squad) {
+      const c = { BAT: 0, BOWL: 0, AR: 0, WK: 0 };
+      for (const p of squad) {
+        if (p.role === "BATTER") c.BAT++;
+        else if (p.role === "BOWLER") c.BOWL++;
+        else if (p.role === "ALL-ROUNDER") c.AR++;
+        else c.WK++;
+      }
+      return c;
     }
 
     function buildPool(lotCount) {
@@ -998,33 +773,11 @@
     }
 
     function showScreen(name) {
-      ["screenHome", "screenLobby", "screenLive", "screenFinished", "screenSim"].forEach(id => {
+      ["screenHome", "screenLobby", "screenLive", "screenFinished"].forEach(id => {
         $(id).classList.toggle("hidden", id !== name);
       });
-      $("headerInfo").classList.toggle("hidden", name === "screenHome" || name === "screenSim");
+      $("headerInfo").classList.toggle("hidden", name === "screenHome");
     }
-
-    function switchMode(mode) {
-      activeAppMode = mode;
-      $("navAuctionBtn").className = mode === "auction"
-        ? "px-3 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 transition"
-        : "px-3 py-1.5 rounded-lg font-bold text-white/85 hover:bg-white/10 transition";
-      $("navSimBtn").className = mode === "sim"
-        ? "px-3 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 transition"
-        : "px-3 py-1.5 rounded-lg font-bold text-white/85 hover:bg-white/10 transition";
-
-      if (mode === "sim") {
-        showScreen("screenSim");
-        if (!sim.teamsMap) initDefaultSimTeams();
-        renderSim();
-      } else {
-        if (currentRoomData) renderRoom(currentRoomData);
-        else showScreen("screenHome");
-      }
-    }
-
-    $("navAuctionBtn").onclick = () => switchMode("auction");
-    $("navSimBtn").onclick = () => switchMode("sim");
 
     function showHomeError(msg) {
       const el = $("homeError");
@@ -1034,6 +787,18 @@
 
     const urlRoom = new URLSearchParams(window.location.search).get("room");
     if (urlRoom) $("inputJoinCode").value = urlRoom.toUpperCase().slice(0, 6);
+
+    $("quickTeamChips").onclick = (e) => {
+      const btn = e.target.closest("[data-qteam]");
+      if (btn) $("inputTeam").value = btn.dataset.qteam;
+    };
+
+    document.querySelectorAll(".ledger-tab-btn").forEach(btn => {
+      btn.onclick = () => {
+        activeLedgerTab = btn.dataset.ledgertab;
+        if (currentRoomData) renderRoom(currentRoomData);
+      };
+    });
 
     $("liveTeamsList").onclick = (e) => {
       const btn = e.target.closest("[data-toggle-uid]");
@@ -1047,7 +812,7 @@
     $("createRoomBtn").onclick = async () => {
       const owner = $("inputOwner").value.trim();
       const teamName = $("inputTeam").value.trim().toUpperCase();
-      if (!owner || !teamName) return showHomeError("Please enter your name and team name.");
+      if (!owner || !teamName) return showHomeError("Please enter your name and franchise code.");
 
       const btn = $("createRoomBtn");
       btn.disabled = true;
@@ -1088,7 +853,7 @@
         showHomeError("Error: " + (err?.message || "Could not create room."));
       } finally {
         btn.disabled = false;
-        btn.textContent = "Create Room";
+        btn.textContent = "Create Auction Room";
       }
     };
 
@@ -1097,7 +862,7 @@
       const teamName = $("inputTeam").value.trim().toUpperCase();
       const code = $("inputJoinCode").value.trim().toUpperCase();
       if (!owner || !teamName || code.length < 4) {
-        return showHomeError("Enter your name, team name, and valid room code.");
+        return showHomeError("Enter your name, franchise code, and valid 6-character room code.");
       }
 
       const btn = $("joinRoomBtn");
@@ -1105,11 +870,11 @@
       btn.textContent = "Joining...";
       try {
         const snap = await get(ref(db, `rooms/${code}`));
-        if (!snap.exists()) return showHomeError("Room not found. Check the code.");
+        if (!snap.exists()) return showHomeError("Room not found. Verify the room code.");
         const room = snap.val();
 
         if (!room.teams?.[myId]) {
-          if (room.status !== "lobby") return showHomeError("Auction already started!");
+          if (room.status !== "lobby") return showHomeError("Auction has already started.");
           await set(ref(db, `rooms/${code}/teams/${myId}`), {
             name: teamName,
             owner,
@@ -1138,7 +903,7 @@
       const link = `${location.origin}${location.pathname}?room=${currentRoomCode}`;
       try {
         await navigator.clipboard.writeText(link);
-        $("copyLinkBtn").textContent = "Copied!";
+        $("copyLinkBtn").textContent = "Copied";
         setTimeout(() => ($("copyLinkBtn").textContent = "Copy Invite"), 1500);
       } catch {
         prompt("Copy this invite link:", link);
@@ -1149,9 +914,6 @@
       currentRoomCode = code;
       $("hdrRoomCode").textContent = code;
       $("homeError").classList.add("hidden");
-      activeAppMode = "auction";
-      $("navAuctionBtn").className = "px-3 py-1.5 rounded-lg font-bold bg-amber-400 text-slate-950 transition";
-      $("navSimBtn").className = "px-3 py-1.5 rounded-lg font-bold text-white/85 hover:bg-white/10 transition";
 
       if (roomUnsub) roomUnsub();
       roomUnsub = onValue(ref(db, `rooms/${code}`), (snap) => {
@@ -1166,7 +928,7 @@
         if (prevIndex !== undefined && prevIndex !== currentRoomData.auction?.index) {
           playSound("hammer");
         }
-        if (activeAppMode === "auction") renderRoom(currentRoomData);
+        renderRoom(currentRoomData);
       });
 
       if (timerInterval) clearInterval(timerInterval);
@@ -1181,17 +943,20 @@
         showScreen("screenLobby");
         $("lobbyCodeBig").textContent = currentRoomCode;
         $("lobbyRulesText").textContent =
-          `Purse: ${formatMoney(room.settings.purseLakhs)} • Lots: ${(room.pool || []).length} • Max Squad: ${room.settings.maxSquad} • Max OS: ${room.settings.maxOverseas} • Timer: ${room.settings.timerSec}s`;
+          `Purse ${formatMoney(room.settings.purseLakhs)} • Pool ${(room.pool || []).length} Lots • Max Squad ${room.settings.maxSquad} • Overseas ${room.settings.maxOverseas} • ${room.settings.timerSec}s Timer`;
 
         const entries = Object.entries(teams);
         $("lobbyCount").textContent = entries.length;
         $("lobbyTeamsList").innerHTML = entries.map(([uid, t]) => `
-          <div class="p-3 rounded-xl ${uid === myId ? 'bg-amber-50 border-2 border-amber-400' : 'bg-sky-50 border border-indigo-200'} flex justify-between items-center">
+          <div class="p-3.5 rounded-lg ${uid === myId ? 'bg-[#FBF4E4] border border-[#B86E14]' : 'bg-[#F8F5EC] border border-[#DFD7C1]'} flex justify-between items-center">
             <div>
-              <div class="font-bold text-slate-900">${esc(t.name)} ${uid === room.hostId ? '👑' : ''}</div>
-              <div class="text-xs text-slate-600">${esc(t.owner)}</div>
+              <div class="font-bold text-sm text-[#082B21] flex items-center gap-2">
+                <span>${esc(t.name)}</span>
+                ${uid === room.hostId ? '<span class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider rounded bg-[#082B21] text-white">Host</span>' : ''}
+              </div>
+              <div class="text-xs text-[#5C6662] mt-0.5">${esc(t.owner)}</div>
             </div>
-            <span class="text-xs font-mono font-bold text-emerald-700">${formatMoney(t.purse)}</span>
+            <span class="text-xs font-mono font-bold text-[#146C43] tabnum">${formatMoney(t.purse)}</span>
           </div>
         `).join("");
 
@@ -1207,22 +972,66 @@
 
         updatePlayerPhoto(player, pool[a.index + 1]);
 
-        $("lotBadge").textContent = `LOT #${a.index + 1} / ${pool.length}`;
+        $("lotBadge").textContent = `LOT ${a.index + 1} / ${pool.length}`;
+        $("tierBadge").textContent = player.base >= 200 ? "MARQUEE" : player.base >= 75 ? "CAPPED" : "VALUE";
         $("roleBadge").textContent = player.role;
-        $("countryBadge").textContent = player.overseas ? `✈️ ${player.country} (OS)` : `🇮🇳 IND`;
+        $("countryBadge").textContent = player.overseas ? `${player.country} · OS` : `IND`;
         $("playerName").textContent = player.name;
         $("playerBase").textContent = formatMoney(player.base);
         $("playerRating").textContent = player.rating;
         $("currentBidText").textContent = formatMoney(a.currentBid);
-        $("highestBidderText").textContent = a.highestBidderTeam
-          ? `${a.highestBidderTeam} 🔥`
-          : "No bids yet";
+        $("highestBidderText").innerHTML = a.highestBidderTeam
+          ? `<span class="inline-flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#146C43]"></span>${esc(a.highestBidderTeam)}</span>`
+          : `<span class="text-[#7A7467] font-medium">No bids yet</span>`;
+        $("nextSlabText").textContent = a.highestBidderId ? `+${formatMoney(calcIncrement(a.currentBid))}` : "Base";
         $("lastEventText").textContent = a.lastEvent || "";
 
+        // LEDGER TABS & CONTENT
+        const allSold = [];
+        for (const t of Object.values(teams)) {
+          for (const p of (t.squad || [])) {
+            allSold.push({ ...p, teamName: t.name });
+          }
+        }
+        allSold.sort((x, y) => y.price - x.price);
+        const unsoldList = room.unsold || [];
         const logs = room.recentLog || [];
-        $("recentLogWrap").classList.toggle("hidden", logs.length === 0);
-        $("recentLogList").innerHTML = logs.map(item => `<li>${esc(item)}</li>`).join("");
 
+        $("soldCountBadge").textContent = allSold.length;
+        $("unsoldCountBadge").textContent = unsoldList.length;
+
+        document.querySelectorAll(".ledger-tab-btn").forEach(btn => {
+          const act = btn.dataset.ledgertab === activeLedgerTab;
+          btn.className = act
+            ? "ledger-tab-btn px-2.5 py-1 rounded font-semibold bg-[#082B21] text-white"
+            : "ledger-tab-btn px-2.5 py-1 rounded font-medium text-[#5C6662] hover:bg-[#F4EFE3]";
+        });
+
+        if (activeLedgerTab === "recent") {
+          $("ledgerBody").innerHTML = logs.length
+            ? logs.map(item => `<div class="py-1 border-b border-[#F4EFE3] text-[#4E5955]">${esc(item)}</div>`).join("")
+            : `<div class="text-[#7A7467] italic py-2">No auction activity yet.</div>`;
+        } else if (activeLedgerTab === "sold") {
+          $("ledgerBody").innerHTML = allSold.length
+            ? allSold.map(p => `
+              <div class="flex justify-between items-center py-1 border-b border-[#F4EFE3]">
+                <span><strong class="text-[#082B21]">${esc(p.name)}</strong> <span class="text-[#6B7470]">→ ${esc(p.teamName)}</span></span>
+                <span class="font-mono font-bold text-[#146C43]">${formatMoney(p.price)}</span>
+              </div>
+            `).join("")
+            : `<div class="text-[#7A7467] italic py-2">No players sold yet.</div>`;
+        } else {
+          $("ledgerBody").innerHTML = unsoldList.length
+            ? unsoldList.map(p => `
+              <div class="flex justify-between items-center py-1 border-b border-[#F4EFE3]">
+                <span class="text-[#4E5955]">${esc(p.name)} <span class="text-[10px] text-[#7A7467]">(${p.role})</span></span>
+                <span class="font-mono text-[#7A7467]">Base ${formatMoney(p.base)}</span>
+              </div>
+            `).join("")
+            : `<div class="text-[#7A7467] italic py-2">No unsold players.</div>`;
+        }
+
+        // BID VALIDATION
         const myTeam = teams[myId];
         const nextBid = calcNextBid(a, player.base);
         const bidBtn = $("placeBidBtn");
@@ -1230,61 +1039,68 @@
         let blockReason = "";
 
         if (!myTeam) {
-          blockReason = "Spectator mode (you are not in a team).";
+          blockReason = "Spectator mode — you are not registered as a franchise.";
         } else {
           const mySquad = myTeam.squad || [];
           const remainingAfterThis = Math.max(0, room.settings.maxSquad - (mySquad.length + 1));
           const maxAllowed = myTeam.purse - (remainingAfterThis * MIN_BASE_RESERVE);
 
-          if (a.isPaused) blockReason = "Auction is paused by host.";
-          else if (a.highestBidderId === myId) blockReason = "You already hold the highest bid!";
-          else if (mySquad.length >= room.settings.maxSquad) blockReason = "Your squad is full!";
-          else if (player.overseas && (myTeam.overseasCount || 0) >= room.settings.maxOverseas) blockReason = "Overseas player limit reached!";
-          else if (nextBid > myTeam.purse) blockReason = "Not enough purse remaining!";
-          else if (nextBid > maxAllowed) blockReason = `Must keep ${formatMoney(remainingAfterThis * MIN_BASE_RESERVE)} reserved for remaining slots.`;
+          if (a.isPaused) blockReason = "Auction paused by host.";
+          else if (a.highestBidderId === myId) blockReason = "You hold the current highest bid.";
+          else if (mySquad.length >= room.settings.maxSquad) blockReason = "Squad limit reached.";
+          else if (player.overseas && (myTeam.overseasCount || 0) >= room.settings.maxOverseas) blockReason = "Overseas limit reached.";
+          else if (nextBid > myTeam.purse) blockReason = "Insufficient purse remaining.";
+          else if (nextBid > maxAllowed) blockReason = `Minimum ${formatMoney(remainingAfterThis * MIN_BASE_RESERVE)} must be reserved for remaining slots.`;
         }
 
-        bidBtn.textContent = a.highestBidderId ? `BID ${formatMoney(nextBid)}` : `OPEN BID ${formatMoney(nextBid)}`;
+        bidBtn.textContent = a.highestBidderId ? `Place Bid — ${formatMoney(nextBid)}` : `Open Bid — ${formatMoney(nextBid)}`;
         bidBtn.disabled = Boolean(blockReason);
         reasonEl.textContent = blockReason;
 
         $("hostLiveControls").classList.toggle("hidden", !isHost);
-        $("pauseBtn").textContent = a.isPaused ? "▶ Resume Timer" : "⏸ Pause Timer";
+        $("pauseBtn").textContent = a.isPaused ? "Resume Timer" : "Pause Timer";
 
+        // TEAMS PANEL
         $("liveTeamsList").innerHTML = Object.entries(teams).map(([uid, t]) => {
           const sq = t.squad || [];
+          const rc = getRoleCounts(sq);
           const isLeader = uid === a.highestBidderId;
           const isOpen = openSquads.has(uid);
           const cardStyle = isLeader
-            ? "bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-500"
+            ? "bg-[#EAF3EE] border border-[#146C43]"
             : uid === myId
-              ? "bg-amber-50/70 border-2 border-amber-400"
-              : "bg-slate-50 border border-indigo-200";
+              ? "bg-[#FBF6EA] border border-[#B86E14]"
+              : "bg-[#F9F7F1] border border-[#E2DAC6]";
           return `
-            <div class="p-3 rounded-xl ${cardStyle}">
+            <div class="p-3 rounded-lg ${cardStyle}">
               <div class="flex justify-between items-center">
-                <span class="font-extrabold text-sm ${uid === myId ? 'text-indigo-900' : 'text-slate-900'}">
-                  ${esc(t.name)} ${uid === myId ? '(You)' : ''} ${isLeader ? '🔥' : ''}
+                <span class="font-bold text-sm text-[#082B21] flex items-center gap-1.5">
+                  ${isLeader ? '<span class="w-2 h-2 rounded-full bg-[#146C43]"></span>' : ''}
+                  <span>${esc(t.name)}</span>
+                  ${uid === myId ? '<span class="text-[10px] font-semibold text-[#9C6316]">(You)</span>' : ''}
                 </span>
-                <span class="font-mono text-xs text-emerald-700 font-bold">${formatMoney(t.purse)}</span>
+                <span class="font-mono text-xs text-[#146C43] font-bold tabnum">${formatMoney(t.purse)}</span>
               </div>
-              <div class="flex justify-between items-center text-xs text-slate-600 mt-1">
+              <div class="flex justify-between items-center text-[11px] text-[#5C6662] mt-1 tabnum">
                 <span>${esc(t.owner)}</span>
-                <span>Squad: ${sq.length}/${room.settings.maxSquad} • OS: ${t.overseasCount || 0}/${room.settings.maxOverseas}</span>
+                <span>Squad ${sq.length}/${room.settings.maxSquad} • OS ${t.overseasCount || 0}/${room.settings.maxOverseas}</span>
+              </div>
+              <div class="text-[10px] text-[#6B7470] font-mono mt-1.5 tabnum">
+                BAT ${rc.BAT} · BOWL ${rc.BOWL} · AR ${rc.AR} · WK ${rc.WK}
               </div>
               <button data-toggle-uid="${esc(uid)}"
-                class="mt-2 w-full text-left text-xs px-2.5 py-1.5 rounded-lg bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-semibold flex justify-between items-center">
-                <span>Taken Players (${sq.length})</span>
-                <span>${isOpen ? '▲' : '▼'}</span>
+                class="mt-2 w-full text-left text-[11px] px-2.5 py-1.5 rounded bg-white border border-[#DFD7C1] hover:border-[#B8AD90] text-[#082B21] font-semibold flex justify-between items-center transition">
+                <span>Signed Roster (${sq.length})</span>
+                <span class="text-[10px] text-[#6B7470]">${isOpen ? 'Hide' : 'Show'}</span>
               </button>
               ${isOpen ? `
-                <ul class="mt-2 space-y-1 text-xs border-t border-indigo-200 pt-2">
+                <ul class="mt-2 space-y-1 text-xs border-t border-[#E2DAC6] pt-2 tabnum">
                   ${sq.length ? sq.map(p => `
-                    <li class="flex justify-between items-center text-slate-800">
-                      <span>${esc(p.name)} <span class="text-slate-500">(${p.role.slice(0,3)}${p.overseas ? ' ✈️' : ''})</span></span>
-                      <span class="font-mono font-bold text-emerald-700">${formatMoney(p.price)}</span>
+                    <li class="flex justify-between items-center text-[#1A2421]">
+                      <span>${esc(p.name)} <span class="text-[10px] text-[#6B7470]">(${p.role.slice(0,3)}${p.overseas ? ' · OS' : ''})</span></span>
+                      <span class="font-mono font-semibold text-[#146C43]">${formatMoney(p.price)}</span>
                     </li>
-                  `).join("") : `<li class="text-slate-500 italic">No players taken yet</li>`}
+                  `).join("") : `<li class="text-[#7A7467] italic text-[11px]">No players signed yet</li>`}
                 </ul>
               ` : ''}
             </div>
@@ -1296,29 +1112,32 @@
         const ranked = Object.values(teams).map(t => {
           const sq = t.squad || [];
           const score = sq.reduce((sum, p) => sum + p.rating, 0);
-          return { ...t, sq, score };
+          return { ...t, sq, score, rc: getRoleCounts(sq) };
         }).sort((a, b) => b.score - a.score);
 
         $("winnerBanner").textContent = ranked[0]
-          ? `Top Rated Franchise: ${ranked[0].name} (${ranked[0].owner}) — Squad Power: ${ranked[0].score}`
-          : "Auction Ended";
+          ? `Highest Rated Squad: ${ranked[0].name} (${ranked[0].owner}) — Combined Rating ${ranked[0].score}`
+          : "Auction concluded.";
 
         $("finalSquadsGrid").innerHTML = ranked.map((t, idx) => `
-          <div class="bg-white border-2 ${idx === 0 ? 'border-amber-400 shadow-xl' : 'border-indigo-200 shadow-md'} rounded-2xl p-4 space-y-3">
-            <div class="flex justify-between items-center border-b border-indigo-100 pb-2">
+          <div class="card-surface rounded-xl p-4 space-y-3 ${idx === 0 ? 'border-t-[3px] border-t-[#B86E14]' : ''}">
+            <div class="flex justify-between items-center border-b border-[#EFE9DA] pb-2.5">
               <div>
-                <div class="font-extrabold text-lg text-indigo-950">#${idx + 1} ${esc(t.name)}</div>
-                <div class="text-xs text-slate-600">${esc(t.owner)} • Power Score: <strong class="text-amber-600">${t.score}</strong></div>
+                <div class="font-serif font-bold text-lg text-[#082B21]">#${idx + 1} ${esc(t.name)}</div>
+                <div class="text-xs text-[#5C6662]">${esc(t.owner)} • Rating <strong class="text-[#9C6316] tabnum">${t.score}</strong></div>
               </div>
-              <div class="text-right text-xs font-mono font-bold text-emerald-700">Left: ${formatMoney(t.purse)}</div>
+              <div class="text-right text-xs font-mono font-bold text-[#146C43] tabnum">Purse: ${formatMoney(t.purse)}</div>
             </div>
-            <ul class="space-y-1 text-xs max-h-60 overflow-y-auto">
+            <div class="text-[10px] font-mono text-[#6B7470] tabnum">
+              BAT ${t.rc.BAT} · BOWL ${t.rc.BOWL} · AR ${t.rc.AR} · WK ${t.rc.WK}
+            </div>
+            <ul class="space-y-1 text-xs max-h-60 overflow-y-auto tabnum">
               ${t.sq.length ? t.sq.map(p => `
-                <li class="flex justify-between py-1 border-b border-indigo-50 text-slate-800">
-                  <span>${esc(p.name)} <span class="text-slate-500">(${p.role.slice(0,3)}${p.overseas ? ' ✈️' : ''})</span></span>
-                  <span class="font-mono font-bold text-emerald-700">${formatMoney(p.price)}</span>
+                <li class="flex justify-between py-1 border-b border-[#F4EFE3] text-[#1A2421]">
+                  <span>${esc(p.name)} <span class="text-[10px] text-[#6B7470]">(${p.role.slice(0,3)}${p.overseas ? ' · OS' : ''})</span></span>
+                  <span class="font-mono font-semibold text-[#146C43]">${formatMoney(p.price)}</span>
                 </li>
-              `).join("") : `<li class="text-slate-500 italic">No players bought</li>`}
+              `).join("") : `<li class="text-[#7A7467] italic">No players signed</li>`}
             </ul>
           </div>
         `).join("");
@@ -1332,7 +1151,7 @@
         status: "live",
         "auction/endsAt": serverNow() + timerMs,
         "auction/isPaused": false,
-        "auction/lastEvent": "Auction started! Bidding open."
+        "auction/lastEvent": "Auction started — bidding is open."
       });
     };
 
@@ -1382,7 +1201,7 @@
       $("timerText").textContent = a.isPaused ? "PAUSED" : `${sec}s`;
       const pct = Math.max(0, Math.min(100, (remMs / totalMs) * 100));
       $("timerBar").style.width = `${pct}%`;
-      $("timerBar").className = `h-full transition-all duration-200 ${sec <= 3 ? "bg-rose-500" : "bg-gradient-to-r from-emerald-500 to-teal-500"}`;
+      $("timerBar").className = `h-full transition-all duration-200 ${sec <= 3 ? "bg-[#991B1B]" : "bg-[#146C43]"}`;
 
       const overdue = !a.isPaused && a.endsAt > 0 && (serverNow() - a.endsAt);
       const shouldResolve = (room.hostId === myId && overdue > 800) || (overdue > 3000);
@@ -1410,14 +1229,17 @@
             winTeam.squad = squad;
             winTeam.purse -= a.currentBid;
             if (player.overseas) winTeam.overseasCount = (winTeam.overseasCount || 0) + 1;
-            eventMsg = `🔨 SOLD! ${player.name} → ${winTeam.name} (${formatMoney(a.currentBid)})`;
+            eventMsg = `SOLD: ${player.name} to ${winTeam.name} (${formatMoney(a.currentBid)})`;
           } else {
-            eventMsg = `❌ UNSOLD: ${player.name}`;
+            eventMsg = `UNSOLD: ${player.name}`;
+            const unsold = room.unsold || [];
+            unsold.unshift({ id: player.id, name: player.name, role: player.role, base: player.base });
+            room.unsold = unsold;
           }
 
           const log = room.recentLog || [];
           log.unshift(eventMsg);
-          room.recentLog = log.slice(0, 6);
+          room.recentLog = log.slice(0, 8);
 
           const nextIdx = a.index + 1;
           if (nextIdx >= room.pool.length) {
@@ -1464,921 +1286,6 @@
     $("endAuctionBtn").onclick = async () => {
       if (!currentRoomData || currentRoomData.hostId !== myId) return;
       await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" });
-    };
-
-    // =========================================================
-    // PART B: CRIKKY SIXES MATCH & TOURNAMENT SIMULATOR
-    // =========================================================
-    const MAX_BALLS = 120;
-    const MAX_BOWLER_BALLS = 24;
-
-    const FULL_NAMES = {
-      CSK: "Chennai Super Kings", DC: "Delhi Capitals", GT: "Gujarat Titans",
-      KKR: "Kolkata Knight Riders", LSG: "Lucknow Super Giants", MI: "Mumbai Indians",
-      PBKS: "Punjab Kings", RCB: "Royal Challengers Bengaluru", RR: "Rajasthan Royals",
-      SRH: "Sunrisers Hyderabad"
-    };
-
-    const DEFAULT_PRESETS = {
-      CSK: [11, 32, 78, 61, 12, 38, 113, 50, 49, 57, 100],
-      DC: [10, 71, 44, 70, 120, 13, 118, 22, 14, 54, 55],
-      GT: [7, 20, 67, 89, 111, 60, 18, 24, 30, 102, 104],
-      KKR: [26, 42, 66, 62, 34, 25, 99, 114, 36, 92, 107],
-      LSG: [6, 46, 21, 43, 110, 112, 101, 59, 93, 56, 117],
-      MI: [3, 48, 4, 33, 5, 119, 90, 72, 2, 23, 75],
-      PBKS: [9, 96, 115, 109, 45, 97, 74, 27, 15, 37, 77],
-      RCB: [1, 41, 68, 95, 40, 88, 63, 28, 53, 105, 108],
-      RR: [8, 116, 64, 69, 94, 85, 79, 80, 51, 106, 83],
-      SRH: [17, 35, 31, 19, 91, 98, 16, 29, 58, 76, 87]
-    };
-
-    const sim = {
-      sourceLabel: "IPL 10 Franchises",
-      teamsMap: null,
-      step: "pick_team",
-      tab: "match",
-      mode: "tournament",
-      userTeam: null,
-      oppTeam: null,
-      fixtures: [],
-      table: {},
-      playerStats: {},
-      playoffStage: 0,
-      champion: "",
-      tossWinner: null,
-      tossDecisionText: "",
-      currentMatch: null
-    };
-
-    function buildPlayingXI(teamName, rawSquad) {
-      const list = [...(rawSquad || [])];
-      const usedIds = new Set(list.map(p => p.id));
-      let reserveCounter = 1;
-      for (const p of BASE_PLAYERS) {
-        if (list.length >= 11) break;
-        if (!usedIds.has(p.id)) {
-          list.push({ ...p, rating: Math.min(82, p.rating) });
-          usedIds.add(p.id);
-        }
-      }
-      while (list.length < 11) {
-        list.push({ id: 900 + reserveCounter, name: `${teamName} Player ${reserveCounter++}`, role: "ALL-ROUNDER", rating: 78 });
-      }
-      const orderRank = (r) => r === "BATTER" ? 1 : r === "WK-BATTER" ? 2 : r === "ALL-ROUNDER" ? 3 : 4;
-      return list.slice(0, 11).sort((a, b) => orderRank(a.role) - orderRank(b.role) || b.rating - a.rating);
-    }
-
-    function initDefaultSimTeams() {
-      const byId = Object.fromEntries(BASE_PLAYERS.map(p => [p.id, p]));
-      const map = {};
-      for (const [tName, ids] of Object.entries(DEFAULT_PRESETS)) {
-        map[tName] = buildPlayingXI(tName, ids.map(id => byId[id]).filter(Boolean));
-      }
-      sim.teamsMap = map;
-      sim.sourceLabel = "IPL 10 Franchises";
-      sim.step = "pick_team";
-    }
-
-    function loadAuctionSimTeams(teamsObj, sourceLabel) {
-      const map = {};
-      for (const [name, sq] of Object.entries(teamsObj)) {
-        map[name] = buildPlayingXI(name, sq);
-      }
-      sim.teamsMap = map;
-      sim.sourceLabel = sourceLabel;
-      sim.step = "pick_team";
-    }
-
-    function buildRoundRobinFixtures(names) {
-      const arr = [...names];
-      if (arr.length % 2 === 1) arr.push(null);
-      const n = arr.length;
-      const fixtures = [];
-      let mNum = 1;
-      for (let r = 0; r < n - 1; r++) {
-        for (let i = 0; i < n / 2; i++) {
-          const t1 = arr[i];
-          const t2 = arr[n - 1 - i];
-          if (t1 && t2) {
-            fixtures.push({ id: mNum++, label: `League Match ${mNum - 1}`, home: t1, away: t2, done: false, result: "", winner: null });
-          }
-        }
-        arr.splice(1, 0, arr.pop());
-      }
-      return fixtures;
-    }
-
-    function startTournamentSetup() {
-      sim.mode = "tournament";
-      sim.table = {};
-      sim.playerStats = {};
-      sim.playoffStage = 0;
-      sim.champion = "";
-      for (const name of Object.keys(sim.teamsMap)) {
-        sim.table[name] = { name, p: 0, w: 0, l: 0, t: 0, pts: 0, rf: 0, bf: 0, ra: 0, ba: 0 };
-      }
-      sim.fixtures = buildRoundRobinFixtures(Object.keys(sim.teamsMap));
-      advanceToNextUserFixture();
-    }
-
-    function startSingleMatchSetup(oppName) {
-      sim.mode = "single";
-      sim.oppTeam = oppName;
-      sim.table = {};
-      sim.playerStats = {};
-      sim.playoffStage = 0;
-      sim.champion = "";
-      [sim.userTeam, oppName].forEach(name => {
-        sim.table[name] = { name, p: 0, w: 0, l: 0, t: 0, pts: 0, rf: 0, bf: 0, ra: 0, ba: 0 };
-      });
-      sim.fixtures = [{ id: 1, label: "Single Match", home: sim.userTeam, away: oppName, done: false, result: "", winner: null }];
-      prepareTossForFixture(0);
-    }
-
-    function autoSimAIOnlyMatch(fxIdx) {
-      const fx = sim.fixtures[fxIdx];
-      if (!fx || fx.done) return;
-      const batFirst = Math.random() < 0.5 ? fx.home : fx.away;
-      const bowlFirst = batFirst === fx.home ? fx.away : fx.home;
-      sim.currentMatch = {
-        fixtureIdx: fxIdx,
-        inningsNum: 1,
-        inn1: createInningsState(batFirst, bowlFirst, null, true),
-        inn2: null,
-        finished: false,
-        resultText: ""
-      };
-      while (!sim.currentMatch.finished) {
-        stepBall(Math.random() < 0.42 ? "AGGRESSIVE" : "SAFE", true);
-      }
-    }
-
-    function checkAndGeneratePlayoffs() {
-      if (sim.mode !== "tournament") return;
-      const allDone = sim.fixtures.every(f => f.done);
-      if (!allDone) return;
-
-      const sorted = getSortedTable();
-      const n = sorted.length;
-
-      if (sim.playoffStage === 0) {
-        if (n >= 4) {
-          sim.playoffStage = 1;
-          const nextId = sim.fixtures.length + 1;
-          sim.fixtures.push({ id: nextId, label: "Qualifier 1", home: sorted[0].name, away: sorted[1].name, done: false, result: "", winner: null, loser: null });
-          sim.fixtures.push({ id: nextId + 1, label: "Eliminator", home: sorted[2].name, away: sorted[3].name, done: false, result: "", winner: null, loser: null });
-        } else if (n >= 2) {
-          sim.playoffStage = 3;
-          const nextId = sim.fixtures.length + 1;
-          sim.fixtures.push({ id: nextId, label: "THE FINAL 🏆", home: sorted[0].name, away: sorted[1].name, done: false, result: "", winner: null, loser: null });
-        }
-      } else if (sim.playoffStage === 1) {
-        const q1 = sim.fixtures.find(f => f.label === "Qualifier 1");
-        const el = sim.fixtures.find(f => f.label === "Eliminator");
-        if (q1?.done && el?.done) {
-          sim.playoffStage = 2;
-          sim.fixtures.push({
-            id: sim.fixtures.length + 1,
-            label: "Qualifier 2",
-            home: q1.loser || q1.away,
-            away: el.winner || el.home,
-            done: false, result: "", winner: null, loser: null
-          });
-        }
-      } else if (sim.playoffStage === 2) {
-        const q1 = sim.fixtures.find(f => f.label === "Qualifier 1");
-        const q2 = sim.fixtures.find(f => f.label === "Qualifier 2");
-        if (q1?.done && q2?.done) {
-          sim.playoffStage = 3;
-          sim.fixtures.push({
-            id: sim.fixtures.length + 1,
-            label: "THE FINAL 🏆",
-            home: q1.winner || q1.home,
-            away: q2.winner || q2.home,
-            done: false, result: "", winner: null, loser: null
-          });
-        }
-      } else if (sim.playoffStage === 3) {
-        const fin = sim.fixtures.find(f => f.label.includes("FINAL"));
-        if (fin?.done) {
-          sim.playoffStage = 4;
-          sim.champion = fin.winner;
-        }
-      }
-    }
-
-    function advanceToNextUserFixture() {
-      while (true) {
-        checkAndGeneratePlayoffs();
-        const nextIdx = sim.fixtures.findIndex(f => !f.done);
-        if (nextIdx === -1) {
-          sim.tab = "table";
-          sim.step = "play";
-          renderSim();
-          return;
-        }
-        const fx = sim.fixtures[nextIdx];
-        if (fx.home === sim.userTeam || fx.away === sim.userTeam) {
-          prepareTossForFixture(nextIdx);
-          return;
-        }
-        autoSimAIOnlyMatch(nextIdx);
-      }
-    }
-
-    function prepareTossForFixture(fxIdx) {
-      const fx = sim.fixtures[fxIdx];
-      const opp = fx.home === sim.userTeam ? fx.away : fx.home;
-      sim.oppTeam = opp;
-      sim.currentMatch = { fixtureIdx: fxIdx };
-      sim.tossWinner = Math.random() < 0.5 ? sim.userTeam : opp;
-      const aiBat = Math.random() < 0.5;
-      sim.tossDecisionText = sim.tossWinner === sim.userTeam
-        ? "You won the toss — bat or bowl?"
-        : `${opp} won the toss and chose to ${aiBat ? "BAT" : "BOWL"} first`;
-      sim.aiBatFirstIfWon = aiBat;
-      sim.step = "toss";
-      sim.tab = "match";
-      renderSim();
-    }
-
-    function createInningsState(batTeamName, bowlTeamName, target = null, autoPick = false) {
-      const batXI = sim.teamsMap[batTeamName];
-      const bowlXI = sim.teamsMap[bowlTeamName];
-      const batters = batXI.map(p => ({
-        name: p.name, role: p.role, rating: p.rating,
-        runs: 0, balls: 0, fours: 0, sixes: 0, out: false, howOut: ""
-      }));
-      const bowlCandidates = [...bowlXI].sort((a, b) => {
-        const w = (r) => r === "BOWLER" ? 1 : r === "ALL-ROUNDER" ? 2 : 3;
-        return w(a.role) - w(b.role) || b.rating - a.rating;
-      }).slice(0, 6);
-      const bowlers = bowlCandidates.map(p => ({
-        name: p.name, role: p.role, rating: p.rating,
-        balls: 0, runs: 0, wickets: 0
-      }));
-
-      const userBats = !autoPick && batTeamName === sim.userTeam;
-      const userBowls = !autoPick && bowlTeamName === sim.userTeam;
-
-      return {
-        batTeam: batTeamName,
-        bowlTeam: bowlTeamName,
-        target,
-        runs: 0,
-        wickets: 0,
-        balls: 0,
-        batters,
-        bowlers,
-        strikerIdx: userBats ? null : 0,
-        nonStrikerIdx: userBats ? null : 1,
-        bowlerIdx: userBowls ? null : 0,
-        lastBowlerIdx: null,
-        partnership: { runs: 0, balls: 0 },
-        overLog: [],
-        lastBall: "-",
-        lastBallDesc: "Ready to bowl",
-        done: false
-      };
-    }
-
-    function launchMatchFromToss(userBatsFirst) {
-      const fxIdx = sim.currentMatch.fixtureIdx;
-      const batFirst = userBatsFirst ? sim.userTeam : sim.oppTeam;
-      const bowlFirst = userBatsFirst ? sim.oppTeam : sim.userTeam;
-      sim.currentMatch = {
-        fixtureIdx: fxIdx,
-        inningsNum: 1,
-        inn1: createInningsState(batFirst, bowlFirst, null, false),
-        inn2: null,
-        finished: false,
-        resultText: ""
-      };
-      sim.step = "play";
-      sim.tab = "match";
-      renderSim();
-    }
-
-    function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
-    function oversStr(balls) { return `${Math.floor(balls / 6)}.${balls % 6}`; }
-
-    function autoFillMissingPlayers(inn) {
-      if (inn.strikerIdx === null) {
-        const i = inn.batters.findIndex((b, idx) => !b.out && idx !== inn.nonStrikerIdx);
-        if (i !== -1) inn.strikerIdx = i;
-      }
-      if (inn.nonStrikerIdx === null) {
-        const i = inn.batters.findIndex((b, idx) => !b.out && idx !== inn.strikerIdx);
-        if (i !== -1) inn.nonStrikerIdx = i;
-      }
-      if (inn.bowlerIdx === null) {
-        inn.bowlerIdx = pickNextBowler(inn);
-      }
-    }
-
-    function pickNextBowler(inn) {
-      const options = inn.bowlers
-        .map((b, idx) => ({ b, idx }))
-        .filter(x => x.idx !== inn.lastBowlerIdx && x.b.balls < MAX_BOWLER_BALLS)
-        .sort((a, b) => a.b.balls - b.b.balls || b.b.rating - a.b.rating);
-      return options.length ? options[0].idx : 0;
-    }
-
-    function stepBall(tactic, autoMode = false) {
-      const m = sim.currentMatch;
-      if (!m || m.finished) return;
-      const inn = m.inningsNum === 1 ? m.inn1 : m.inn2;
-      if (inn.done) return;
-
-      if (autoMode) autoFillMissingPlayers(inn);
-      if (inn.strikerIdx === null || inn.nonStrikerIdx === null || inn.bowlerIdx === null) return;
-
-      const bat = inn.batters[inn.strikerIdx];
-      const bowl = inn.bowlers[inn.bowlerIdx];
-      const diff = clamp((bat.rating - bowl.rating) / 100, -0.15, 0.15);
-
-      const pW = tactic === "AGGRESSIVE"
-        ? clamp(0.085 - diff * 0.12, 0.045, 0.14)
-        : clamp(0.032 - diff * 0.08, 0.015, 0.07);
-      const p6 = tactic === "AGGRESSIVE"
-        ? clamp(0.14 + diff * 0.15, 0.06, 0.24)
-        : clamp(0.045 + diff * 0.08, 0.015, 0.09);
-      const p4 = tactic === "AGGRESSIVE"
-        ? clamp(0.18 + diff * 0.12, 0.10, 0.26)
-        : clamp(0.11 + diff * 0.12, 0.06, 0.18);
-      const p2 = tactic === "AGGRESSIVE" ? 0.08 : 0.09;
-      const p1 = tactic === "AGGRESSIVE" ? 0.30 : 0.42;
-
-      const r = Math.random();
-      let outcome = "0";
-      if (r < pW) outcome = "W";
-      else if (r < pW + p6) outcome = "6";
-      else if (r < pW + p6 + p4) outcome = "4";
-      else if (r < pW + p6 + p4 + p2) outcome = "2";
-      else if (r < pW + p6 + p4 + p2 + p1) outcome = "1";
-
-      inn.balls += 1;
-      bat.balls += 1;
-      bowl.balls += 1;
-      inn.partnership.balls += 1;
-      if (inn.balls % 6 === 1) inn.overLog = [];
-
-      if (outcome === "W") {
-        inn.wickets += 1;
-        bowl.wickets += 1;
-        bat.out = true;
-        bat.howOut = `b ${bowl.name.split(" ").pop()}`;
-        inn.lastBall = "W";
-        inn.lastBallDesc = `OUT! ${bat.name} (${bat.runs})`;
-        inn.overLog.push("W");
-        inn.partnership = { runs: 0, balls: 0 };
-
-        if (inn.wickets >= 10) {
-          inn.done = true;
-        } else if (!autoMode && inn.batTeam === sim.userTeam) {
-          inn.strikerIdx = null;
-        } else {
-          const nxt = inn.batters.findIndex((b, idx) => !b.out && idx !== inn.nonStrikerIdx);
-          if (nxt === -1) inn.done = true;
-          else inn.strikerIdx = nxt;
-        }
-      } else {
-        const runs = Number(outcome);
-        inn.runs += runs;
-        bat.runs += runs;
-        bowl.runs += runs;
-        inn.partnership.runs += runs;
-        if (runs === 4) bat.fours += 1;
-        if (runs === 6) bat.sixes += 1;
-        inn.lastBall = runs === 0 ? "•" : String(runs);
-        inn.lastBallDesc = runs === 6 ? `SIX! ${bat.name}` : runs === 4 ? `FOUR! ${bat.name}` : `${runs} run${runs === 1 ? "" : "s"}`;
-        inn.overLog.push(inn.lastBall);
-
-        if (runs % 2 === 1 && inn.strikerIdx !== null && inn.nonStrikerIdx !== null) {
-          [inn.strikerIdx, inn.nonStrikerIdx] = [inn.nonStrikerIdx, inn.strikerIdx];
-        }
-      }
-
-      if (inn.target !== null && inn.runs >= inn.target) inn.done = true;
-      else if (inn.balls >= MAX_BALLS) inn.done = true;
-
-      if (!inn.done && inn.balls % 6 === 0) {
-        if (inn.strikerIdx !== null && inn.nonStrikerIdx !== null) {
-          [inn.strikerIdx, inn.nonStrikerIdx] = [inn.nonStrikerIdx, inn.strikerIdx];
-        }
-        inn.lastBowlerIdx = inn.bowlerIdx;
-        if (!autoMode && inn.bowlTeam === sim.userTeam) {
-          inn.bowlerIdx = null;
-        } else {
-          inn.bowlerIdx = pickNextBowler(inn);
-        }
-      }
-
-      if (inn.done) {
-        if (m.inningsNum === 1) {
-          m.inningsNum = 2;
-          m.inn2 = createInningsState(m.inn1.bowlTeam, m.inn1.batTeam, m.inn1.runs + 1, autoMode);
-        } else {
-          finalizeSimMatch();
-        }
-      }
-    }
-
-    function finalizeSimMatch() {
-      const m = sim.currentMatch;
-      if (!m || m.finished) return;
-      m.finished = true;
-      const i1 = m.inn1;
-      const i2 = m.inn2;
-      let winner = null;
-      let loser = null;
-
-      if (i2.runs >= i1.runs + 1) {
-        winner = i2.batTeam; loser = i1.batTeam;
-        m.resultText = `${winner} won by ${10 - i2.wickets} wickets!`;
-      } else if (i1.runs > i2.runs) {
-        winner = i1.batTeam; loser = i2.batTeam;
-        m.resultText = `${winner} won by ${i1.runs - i2.runs} runs!`;
-      } else {
-        winner = i1.batTeam; loser = i2.batTeam;
-        m.resultText = `Match Tied!`;
-      }
-
-      const fx = sim.fixtures[m.fixtureIdx];
-      fx.done = true;
-      fx.result = m.resultText;
-      fx.winner = winner;
-      fx.loser = loser;
-
-      if (fx.label.startsWith("League") || fx.label === "Single Match") {
-        const t1 = sim.table[i1.batTeam];
-        const t2 = sim.table[i2.batTeam];
-        if (t1 && t2) {
-          const b1 = i1.wickets >= 10 ? MAX_BALLS : i1.balls;
-          const b2 = i2.wickets >= 10 ? MAX_BALLS : i2.balls;
-          t1.p += 1; t2.p += 1;
-          t1.rf += i1.runs; t1.bf += b1; t1.ra += i2.runs; t1.ba += b2;
-          t2.rf += i2.runs; t2.bf += b2; t2.ra += i1.runs; t2.ba += b1;
-          if (i2.runs > i1.runs) { t2.w += 1; t2.pts += 2; t1.l += 1; }
-          else if (i1.runs > i2.runs) { t1.w += 1; t1.pts += 2; t2.l += 1; }
-          else { t1.t += 1; t2.t += 1; t1.pts += 1; t2.pts += 1; }
-        }
-      }
-
-      const recordInningsStats = (inn) => {
-        for (const b of inn.batters) {
-          if (b.balls === 0 && !b.out) continue;
-          const k = `${inn.batTeam}::${b.name}`;
-          if (!sim.playerStats[k]) sim.playerStats[k] = { name: b.name, team: inn.batTeam, runs: 0, balls: 0, wickets: 0, bowlRuns: 0 };
-          sim.playerStats[k].runs += b.runs;
-          sim.playerStats[k].balls += b.balls;
-        }
-        for (const bw of inn.bowlers) {
-          if (bw.balls === 0) continue;
-          const k = `${inn.bowlTeam}::${bw.name}`;
-          if (!sim.playerStats[k]) sim.playerStats[k] = { name: bw.name, team: inn.bowlTeam, runs: 0, balls: 0, wickets: 0, bowlRuns: 0 };
-          sim.playerStats[k].wickets += bw.wickets;
-          sim.playerStats[k].bowlRuns += bw.runs;
-        }
-      };
-      recordInningsStats(i1);
-      recordInningsStats(i2);
-      checkAndGeneratePlayoffs();
-    }
-
-    function simCurrentInnings() {
-      const m = sim.currentMatch;
-      if (!m || m.finished) return;
-      const startInn = m.inningsNum;
-      while (!m.finished && m.inningsNum === startInn) {
-        stepBall(Math.random() < 0.42 ? "AGGRESSIVE" : "SAFE", true);
-      }
-    }
-
-    function getSortedTable() {
-      return Object.values(sim.table).map(t => {
-        const nrr = (t.bf > 0 && t.ba > 0) ? ((t.rf / (t.bf / 6)) - (t.ra / (t.ba / 6))) : 0;
-        return { ...t, nrr };
-      }).sort((a, b) => b.pts - a.pts || b.nrr - a.nrr);
-    }
-
-    function renderSim() {
-      if (!sim.teamsMap) return;
-      $("simSourceBadge").textContent = sim.sourceLabel;
-
-      const showOnlyStep = (id) => {
-        ["simStepTeam", "simStepMode", "simStepOpponent", "simShell"].forEach(s => {
-          $(s).classList.toggle("hidden", s !== id);
-        });
-      };
-
-      if (sim.step === "pick_team") {
-        showOnlyStep("simStepTeam");
-        const names = Object.keys(sim.teamsMap);
-        $("simTeamGrid").innerHTML = names.map(name => `
-          <button data-pick-team="${esc(name)}"
-            class="py-3.5 px-2 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-600 font-extrabold text-sm text-slate-900 shadow-sm transition">
-            ${esc(name)}
-          </button>
-        `).join("");
-        return;
-      }
-
-      if (sim.step === "pick_mode") {
-        showOnlyStep("simStepMode");
-        $("simPickedTeamBadge").textContent = sim.userTeam;
-        return;
-      }
-
-      if (sim.step === "pick_opponent") {
-        showOnlyStep("simStepOpponent");
-        $("simOppYourTeam").textContent = sim.userTeam;
-        const others = Object.keys(sim.teamsMap).filter(n => n !== sim.userTeam);
-        $("simOpponentGrid").innerHTML = others.map(name => `
-          <button data-pick-opp="${esc(name)}"
-            class="py-3.5 px-2 rounded-xl bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-500 font-extrabold text-sm text-slate-900 shadow-sm transition">
-            ${esc(name)}
-          </button>
-        `).join("");
-        return;
-      }
-
-      showOnlyStep("simShell");
-      $("simBottomBar").classList.toggle("hidden", sim.mode === "single" && sim.step === "toss");
-
-      document.querySelectorAll(".sim-tab-btn").forEach(btn => {
-        const active = btn.dataset.simtab === sim.tab;
-        btn.className = active
-          ? "sim-tab-btn py-2.5 rounded-xl text-xs font-bold flex flex-col items-center gap-0.5 bg-emerald-50 text-emerald-900 border border-emerald-200"
-          : "sim-tab-btn py-2.5 rounded-xl text-xs font-bold flex flex-col items-center gap-0.5 text-slate-600 hover:bg-slate-50";
-      });
-
-      const isToss = sim.step === "toss" && sim.tab === "match";
-      $("simStepToss").classList.toggle("hidden", !isToss);
-      $("simTabMatch").classList.toggle("hidden", isToss || sim.tab !== "match");
-      $("simTabMatches").classList.toggle("hidden", sim.tab !== "matches");
-      $("simTabTable").classList.toggle("hidden", sim.tab !== "table");
-      $("simTabStats").classList.toggle("hidden", sim.tab !== "stats");
-
-      if (isToss) renderSimToss();
-      else if (sim.tab === "match") renderSimLiveMatch();
-      else if (sim.tab === "matches") renderSimMatchesTab();
-      else if (sim.tab === "table") renderSimTableTab();
-      else if (sim.tab === "stats") renderSimStatsTab();
-    }
-
-    function renderSimToss() {
-      const fx = sim.fixtures[sim.currentMatch.fixtureIdx];
-      $("simTossTitle").textContent = fx.label;
-      $("simTossSubtitle").textContent = sim.mode === "single"
-        ? "Single Match"
-        : `Match ${fx.id} of ${sim.fixtures.length}`;
-      $("simTossYouShort").textContent = sim.userTeam;
-      $("simTossYouName").textContent = FULL_NAMES[sim.userTeam] || sim.userTeam;
-      $("simTossOppShort").textContent = sim.oppTeam;
-      $("simTossOppName").textContent = FULL_NAMES[sim.oppTeam] || sim.oppTeam;
-      $("simTossMessage").textContent = sim.tossDecisionText;
-
-      const userWon = sim.tossWinner === sim.userTeam;
-      $("simTossUserBtns").classList.toggle("hidden", !userWon);
-      $("simTossStartBtn").classList.toggle("hidden", userWon);
-    }
-
-    function renderSimLiveMatch() {
-      const m = sim.currentMatch;
-      if (!m || !m.inn1) return;
-      const inn = m.finished ? m.inn2 : (m.inningsNum === 1 ? m.inn1 : m.inn2);
-      const crr = inn.balls > 0 ? ((inn.runs / inn.balls) * 6).toFixed(2) : "0";
-
-      $("simCrr").textContent = crr;
-      if (inn.target !== null) {
-        const remBalls = Math.max(0, MAX_BALLS - inn.balls);
-        const need = Math.max(0, inn.target - inn.runs);
-        const rrr = remBalls > 0 ? ((need / remBalls) * 6).toFixed(2) : "0.00";
-        $("simProjLabel").textContent = "TARGET / RRR";
-        $("simProjVal").textContent = `${inn.target} (${rrr})`;
-      } else {
-        const proj = inn.balls > 0 ? Math.round((inn.runs / inn.balls) * MAX_BALLS) : 0;
-        $("simProjLabel").textContent = "PROJECTED";
-        $("simProjVal").textContent = proj;
-      }
-
-      $("simInningsTitle").textContent = `${inn.batTeam} • ${m.inningsNum === 1 && !m.finished ? "1ST" : "2ND"} INNINGS`;
-      $("simMainScore").innerHTML = `${inn.runs}<span class="text-2xl text-slate-500 font-bold">/${inn.wickets}</span>`;
-      $("simOversBadge").textContent = `OVERS ${oversStr(inn.balls)}`;
-
-      const circle = $("simBallCircle");
-      circle.textContent = inn.lastBall;
-      circle.className = `w-20 h-20 rounded-full border-4 shadow-inner flex items-center justify-center text-2xl font-black ${
-        inn.lastBall === "W" ? "border-rose-500 bg-rose-50 text-rose-700" :
-        inn.lastBall === "6" ? "border-amber-400 bg-amber-50 text-amber-700" :
-        inn.lastBall === "4" ? "border-emerald-500 bg-emerald-50 text-emerald-700" :
-        "border-amber-200 bg-white text-slate-700"
-      }`;
-      $("simLastBallText").textContent = inn.lastBallDesc;
-
-      const fx = sim.fixtures[m.fixtureIdx];
-      $("simMatchTitle").textContent = fx.label;
-      $("simFixtureTeams").textContent = `${fx.home} vs ${fx.away}`;
-
-      const chaseEl = $("simChaseBanner");
-      if (inn.target !== null && !m.finished) {
-        chaseEl.classList.remove("hidden");
-        chaseEl.textContent = `${inn.batTeam} need ${Math.max(0, inn.target - inn.runs)} runs from ${MAX_BALLS - inn.balls} balls (1st Inn: ${m.inn1.runs}/${m.inn1.wickets})`;
-      } else {
-        chaseEl.classList.add("hidden");
-      }
-
-      const resEl = $("simResultBanner");
-      if (m.finished) {
-        resEl.classList.remove("hidden");
-        resEl.textContent = sim.champion
-          ? `🏆 ${m.resultText} — TOURNAMENT CHAMPION: ${sim.champion}!`
-          : `🏆 ${m.resultText}`;
-      } else {
-        resEl.classList.add("hidden");
-      }
-
-      const b1 = inn.strikerIdx !== null ? inn.batters[inn.strikerIdx] : null;
-      const b2 = inn.nonStrikerIdx !== null ? inn.batters[inn.nonStrikerIdx] : null;
-      $("simCreaseBatters").innerHTML = [
-        { b: b1, strike: true },
-        { b: b2, strike: false }
-      ].map(({ b, strike }) => {
-        if (!b) return `<div class="px-3 py-2 text-slate-400">—</div>`;
-        const sr = b.balls > 0 ? ((b.runs / b.balls) * 100).toFixed(1) : "-";
-        return `
-          <div class="grid grid-cols-12 px-3 py-2 items-center ${strike ? 'bg-amber-50/70 font-bold' : ''}">
-            <div class="col-span-6 truncate">${esc(b.name)} ${strike ? '<span class="text-emerald-700">*</span>' : ''}</div>
-            <div class="col-span-2 text-right">${b.runs}</div>
-            <div class="col-span-2 text-right text-slate-500">${b.balls}</div>
-            <div class="col-span-2 text-right text-slate-500">${sr}</div>
-          </div>
-        `;
-      }).join("");
-
-      const bw = inn.bowlerIdx !== null ? inn.bowlers[inn.bowlerIdx] : null;
-      $("simCreaseBowler").innerHTML = bw ? `
-        <div class="col-span-6 font-bold truncate">${esc(bw.name)}</div>
-        <div class="col-span-2 text-right font-mono">${oversStr(bw.balls)}</div>
-        <div class="col-span-2 text-right">${bw.runs}</div>
-        <div class="col-span-2 text-right font-bold text-emerald-800">${bw.wickets}</div>
-      ` : `<div class="col-span-12 text-slate-400">Select bowler below</div>`;
-
-      $("simPartnership").textContent = `${inn.partnership.runs} (${inn.partnership.balls})`;
-      $("simOverBalls").textContent = inn.overLog.length ? `Over: ${inn.overLog.join(" ")}` : "";
-
-      const pickerBox = $("simPickerBox");
-      const tacticsBox = $("simTacticsBox");
-      if (m.finished) {
-        pickerBox.classList.add("hidden");
-        tacticsBox.classList.add("hidden");
-        $("simInningsBtn").classList.add("hidden");
-        $("simNextMatchBtn").classList.remove("hidden");
-        $("simNextMatchBtn").textContent = sim.mode === "single"
-          ? "🔄 Play Another Match"
-          : (sim.champion ? "🏆 Tournament Complete — View Table" : "▶ Play Next Match");
-      } else {
-        $("simNextMatchBtn").classList.add("hidden");
-        $("simInningsBtn").classList.remove("hidden");
-
-        if (inn.strikerIdx === null) {
-          pickerBox.classList.remove("hidden");
-          tacticsBox.classList.add("hidden");
-          $("simPickerTitle").textContent = inn.wickets === 0 ? "SELECT STRIKER" : "SELECT NEXT BATTER";
-          $("simPickerGrid").innerHTML = inn.batters.map((b, idx) => {
-            if (b.out || idx === inn.nonStrikerIdx) return "";
-            return `<button data-pick-bat="striker:${idx}" class="py-2 px-2 rounded-lg bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-600 text-xs font-bold text-slate-800 truncate">${esc(b.name)}</button>`;
-          }).join("");
-        } else if (inn.nonStrikerIdx === null) {
-          pickerBox.classList.remove("hidden");
-          tacticsBox.classList.add("hidden");
-          $("simPickerTitle").textContent = "SELECT NON-STRIKER";
-          $("simPickerGrid").innerHTML = inn.batters.map((b, idx) => {
-            if (b.out || idx === inn.strikerIdx) return "";
-            return `<button data-pick-bat="non:${idx}" class="py-2 px-2 rounded-lg bg-white hover:bg-amber-50 border border-slate-200 hover:border-amber-500 text-xs font-bold text-slate-800 truncate">${esc(b.name)}</button>`;
-          }).join("");
-        } else if (inn.bowlerIdx === null) {
-          pickerBox.classList.remove("hidden");
-          tacticsBox.classList.add("hidden");
-          $("simPickerTitle").textContent = "SELECT BOWLER FOR THIS OVER";
-          $("simPickerGrid").innerHTML = inn.bowlers.map((b, idx) => {
-            if (idx === inn.lastBowlerIdx || b.balls >= MAX_BOWLER_BALLS) return "";
-            return `<button data-pick-bowl="${idx}" class="py-2 px-2 rounded-lg bg-white hover:bg-indigo-50 border border-slate-200 hover:border-indigo-500 text-xs font-bold text-slate-800 truncate">${esc(b.name)} (${oversStr(b.balls)})</button>`;
-          }).join("");
-        } else {
-          pickerBox.classList.add("hidden");
-          tacticsBox.classList.remove("hidden");
-        }
-      }
-
-      $("simFullBatTable").innerHTML = inn.batters.map((b, idx) => {
-        const isStriker = !m.finished && idx === inn.strikerIdx;
-        const isNonStriker = !m.finished && idx === inn.nonStrikerIdx;
-        const sr = b.balls > 0 ? ((b.runs / b.balls) * 100).toFixed(1) : "-";
-        const rowCls = isStriker
-          ? "bg-emerald-50/90 font-bold"
-          : isNonStriker
-            ? "bg-amber-50/80 font-semibold"
-            : b.out ? "text-slate-400" : "text-slate-700";
-        return `
-          <tr class="${rowCls}">
-            <td class="px-3 py-2">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full ${isStriker ? 'bg-emerald-600' : isNonStriker ? 'bg-amber-500' : b.out ? 'bg-rose-400' : 'bg-slate-300'}"></span>
-                <span>${esc(b.name)} ${isStriker ? '*' : ''}</span>
-              </div>
-              ${b.howOut ? `<div class="text-[10px] text-slate-400 pl-3.5">${esc(b.howOut)}</div>` : ''}
-            </td>
-            <td class="text-right px-2 py-2 font-bold">${b.runs}</td>
-            <td class="text-right px-2 py-2">${b.balls}</td>
-            <td class="text-right px-2 py-2">${b.fours}</td>
-            <td class="text-right px-2 py-2">${b.sixes}</td>
-            <td class="text-right px-3 py-2">${sr}</td>
-          </tr>
-        `;
-      }).join("");
-
-      $("simFullBowlTable").innerHTML = inn.bowlers.map((b, idx) => {
-        const eco = b.balls > 0 ? ((b.runs / b.balls) * 6).toFixed(2) : "-";
-        const active = !m.finished && idx === inn.bowlerIdx;
-        return `
-          <tr class="${active ? 'bg-emerald-50 font-bold' : ''}">
-            <td class="px-3 py-2">${esc(b.name)} ${active ? '<span class="text-emerald-700">*</span>' : ''}</td>
-            <td class="text-right px-2 py-2 font-mono">${oversStr(b.balls)}</td>
-            <td class="text-right px-2 py-2">${b.runs}</td>
-            <td class="text-right px-2 py-2 font-bold text-emerald-800">${b.wickets}</td>
-            <td class="text-right px-3 py-2">${eco}</td>
-          </tr>
-        `;
-      }).join("");
-    }
-
-    function renderSimMatchesTab() {
-      $("simAutoAllBtn").classList.toggle("hidden", sim.mode === "single");
-      $("simFixturesGrid").innerHTML = sim.fixtures.map((fx, idx) => {
-        const isUser = fx.home === sim.userTeam || fx.away === sim.userTeam;
-        return `
-          <div class="p-3.5 rounded-xl border-2 ${sim.currentMatch?.fixtureIdx === idx ? 'border-emerald-500 bg-emerald-50/50' : isUser ? 'border-amber-300 bg-amber-50/40' : 'border-slate-200 bg-slate-50'} space-y-2">
-            <div class="flex justify-between items-center text-xs text-slate-500 font-bold">
-              <span>${esc(fx.label)}</span>
-              <span>${fx.done ? '✅ Done' : '⏳ Upcoming'}</span>
-            </div>
-            <div class="font-extrabold text-indigo-950 text-base">${esc(fx.home)} vs ${esc(fx.away)}</div>
-            ${fx.done
-              ? `<div class="text-xs font-bold text-emerald-700">${esc(fx.result)}</div>`
-              : `<button data-play-fx="${idx}" class="w-full py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-white text-xs font-bold">Play This Match</button>`
-            }
-          </div>
-        `;
-      }).join("");
-    }
-
-    function renderSimTableTab() {
-      const rows = getSortedTable();
-      $("simPointsBody").innerHTML = rows.map((t, idx) => `
-        <tr class="${t.name === sim.userTeam ? 'bg-amber-50 font-bold' : idx < 4 ? 'bg-emerald-50/40' : ''}">
-          <td class="px-3 py-2.5 font-extrabold text-indigo-950">${idx + 1}. ${esc(t.name)} ${t.name === sim.userTeam ? '(You)' : ''}</td>
-          <td class="text-center px-2 py-2.5">${t.p}</td>
-          <td class="text-center px-2 py-2.5 font-semibold text-emerald-700">${t.w}</td>
-          <td class="text-center px-2 py-2.5 text-rose-600">${t.l}</td>
-          <td class="text-center px-2 py-2.5">${t.t}</td>
-          <td class="text-center px-2 py-2.5 font-black text-indigo-900">${t.pts}</td>
-          <td class="text-right px-3 py-2.5 font-mono font-bold ${t.nrr >= 0 ? 'text-emerald-700' : 'text-rose-600'}">
-            ${t.nrr >= 0 ? '+' : ''}${t.nrr.toFixed(3)}
-          </td>
-        </tr>
-      `).join("");
-    }
-
-    function renderSimStatsTab() {
-      const all = Object.values(sim.playerStats);
-      const topRuns = [...all].filter(p => p.runs > 0).sort((a, b) => b.runs - a.runs).slice(0, 8);
-      const topWkts = [...all].filter(p => p.wickets > 0).sort((a, b) => b.wickets - a.wickets || a.bowlRuns - b.bowlRuns).slice(0, 8);
-
-      $("simOrangeList").innerHTML = topRuns.length
-        ? topRuns.map((p, i) => `
-          <div class="flex justify-between items-center p-2 rounded-lg ${i === 0 ? 'bg-orange-50 border border-orange-300 font-bold' : 'bg-slate-50'}">
-            <span>${i + 1}. ${esc(p.name)} <span class="text-xs text-slate-500">(${esc(p.team)})</span></span>
-            <span class="font-mono text-orange-700 font-extrabold">${p.runs} <span class="text-xs font-normal text-slate-500">(${p.balls}b)</span></span>
-          </div>
-        `).join("")
-        : `<p class="text-slate-500 italic">Complete a match to see Orange Cap leaders.</p>`;
-
-      $("simPurpleList").innerHTML = topWkts.length
-        ? topWkts.map((p, i) => `
-          <div class="flex justify-between items-center p-2 rounded-lg ${i === 0 ? 'bg-purple-50 border border-purple-300 font-bold' : 'bg-slate-50'}">
-            <span>${i + 1}. ${esc(p.name)} <span class="text-xs text-slate-500">(${esc(p.team)})</span></span>
-            <span class="font-mono text-purple-700 font-extrabold">${p.wickets} wkts</span>
-          </div>
-        `).join("")
-        : `<p class="text-slate-500 italic">Complete a match to see Purple Cap leaders.</p>`;
-    }
-
-    // SIMULATOR EVENTS
-    $("simTeamGrid").onclick = (e) => {
-      const btn = e.target.closest("[data-pick-team]");
-      if (!btn) return;
-      sim.userTeam = btn.dataset.pickTeam;
-      sim.step = "pick_mode";
-      renderSim();
-    };
-
-    $("simBackToTeamBtn").onclick = () => { sim.step = "pick_team"; renderSim(); };
-    $("simBackToModeBtn").onclick = () => { sim.step = "pick_mode"; renderSim(); };
-    $("simResetAllBtn").onclick = () => { initDefaultSimTeams(); renderSim(); };
-
-    $("simModeSingleBtn").onclick = () => { sim.step = "pick_opponent"; renderSim(); };
-    $("simModeTourneyBtn").onclick = () => { startTournamentSetup(); };
-
-    $("simOpponentGrid").onclick = (e) => {
-      const btn = e.target.closest("[data-pick-opp]");
-      if (!btn) return;
-      startSingleMatchSetup(btn.dataset.pickOpp);
-    };
-
-    $("simBatFirstBtn").onclick = () => launchMatchFromToss(true);
-    $("simBowlFirstBtn").onclick = () => launchMatchFromToss(false);
-    $("simTossStartBtn").onclick = () => launchMatchFromToss(!sim.aiBatFirstIfWon);
-    $("simExitBtn").onclick = () => { sim.step = "pick_mode"; renderSim(); };
-
-    $("simPickerGrid").onclick = (e) => {
-      const batBtn = e.target.closest("[data-pick-bat]");
-      const bowlBtn = e.target.closest("[data-pick-bowl]");
-      const m = sim.currentMatch;
-      if (!m || m.finished) return;
-      const inn = m.inningsNum === 1 ? m.inn1 : m.inn2;
-
-      if (batBtn) {
-        const [slot, idxStr] = batBtn.dataset.pickBat.split(":");
-        if (slot === "striker") inn.strikerIdx = Number(idxStr);
-        else inn.nonStrikerIdx = Number(idxStr);
-        renderSim();
-      } else if (bowlBtn) {
-        inn.bowlerIdx = Number(bowlBtn.dataset.pickBowl);
-        renderSim();
-      }
-    };
-
-    $("simSafeBtn").onclick = () => { stepBall("SAFE", false); renderSim(); };
-    $("simAggBtn").onclick = () => { stepBall("AGGRESSIVE", false); renderSim(); };
-    $("simInningsBtn").onclick = () => { simCurrentInnings(); renderSim(); };
-
-    $("simNextMatchBtn").onclick = () => {
-      if (sim.mode === "single") {
-        sim.step = "pick_mode";
-        renderSim();
-      } else if (sim.champion) {
-        sim.tab = "table";
-        renderSim();
-      } else {
-        advanceToNextUserFixture();
-      }
-    };
-
-    document.querySelectorAll(".sim-tab-btn").forEach(btn => {
-      btn.onclick = () => {
-        sim.tab = btn.dataset.simtab;
-        if (sim.step === "toss") sim.step = "play";
-        renderSim();
-      };
-    });
-
-    $("simFixturesGrid").onclick = (e) => {
-      const btn = e.target.closest("[data-play-fx]");
-      if (!btn) return;
-      const idx = Number(btn.dataset.playFx);
-      const fx = sim.fixtures[idx];
-      if (fx.home === sim.userTeam || fx.away === sim.userTeam) {
-        prepareTossForFixture(idx);
-      } else {
-        autoSimAIOnlyMatch(idx);
-        renderSim();
-      }
-    };
-
-    $("simAutoAllBtn").onclick = () => {
-      for (let i = 0; i < sim.fixtures.length; i++) {
-        if (!sim.fixtures[i].done) autoSimAIOnlyMatch(i);
-      }
-      checkAndGeneratePlayoffs();
-      sim.tab = "table";
-      renderSim();
-    };
-
-    $("playAuctionTournamentBtn").onclick = () => {
-      if (!currentRoomData?.teams) return;
-      const teamsObj = {};
-      for (const t of Object.values(currentRoomData.teams)) {
-        teamsObj[t.name] = t.squad || [];
-      }
-      if (Object.keys(teamsObj).length < 2) {
-        alert("Need at least 2 teams to play! Loading 10 IPL franchises instead.");
-        initDefaultSimTeams();
-      } else {
-        loadAuctionSimTeams(teamsObj, `Auction Room ${currentRoomCode} Squads`);
-      }
-      switchMode("sim");
     };
   </script>
 </body>
