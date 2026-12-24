@@ -43,7 +43,6 @@
   <header class="bg-[#082B21] text-white border-b border-[#144738] sticky top-0 z-30 shadow-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <!-- CUSTOM BRAND CREST LOGO -->
         <svg class="w-10 h-10 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CrikAuction Logo">
           <path d="M22 2.5L38 8.5V21C38 30.8 31.2 38.2 22 41.5C12.8 38.2 6 30.8 6 21V8.5L22 2.5Z" fill="#B86E14" stroke="#F2D399" stroke-width="1.6"/>
           <path d="M22 5.5L35 10.4V20.8C35 28.9 29.4 35.1 22 38C14.6 35.1 9 28.9 9 20.8V10.4L22 5.5Z" fill="#082B21"/>
@@ -61,7 +60,6 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2 text-xs">
-        <!-- AUCTIONEER VOICE TOGGLE -->
         <button id="voiceToggleBtn" type="button"
           class="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#134234] hover:bg-[#195443] border border-[#226B56] text-[#E9E4D8] font-semibold transition">
           <svg id="voiceIconOn" class="w-3.5 h-3.5 text-[#E0A44A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -96,14 +94,13 @@
         <div>
           <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#9C6316]">Multiplayer Draft</div>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#082B21] mt-1">Host or Join an Auction</h2>
-          <p class="text-[#5C6662] text-sm mt-1">Structured IPL sets, live auctioneer voice, and 250 stars &amp; legends synced in real time.</p>
+          <p class="text-[#5C6662] text-sm mt-1">Structured IPL sets, live auctioneer voice, host controls, and 250 stars &amp; legends.</p>
         </div>
         <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded bg-[#F0EAE0] text-[#4E5955] border border-[#DDD4BC]">
           7 Sets • 250 Players
         </span>
       </div>
 
-      <!-- FRANCHISE PROFILE -->
       <div class="space-y-3">
         <div class="grid sm:grid-cols-2 gap-4">
           <div>
@@ -121,7 +118,6 @@
           </div>
         </div>
 
-        <!-- QUICK FRANCHISE CHIPS WITH CREST LOGOS -->
         <div class="flex flex-wrap items-center gap-1.5">
           <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7A7467] mr-1">Select Franchise:</span>
           <div id="quickTeamChips" class="flex flex-wrap gap-1.5"></div>
@@ -213,9 +209,12 @@
       </div>
 
       <div>
-        <h3 class="text-xs font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-2.5">
-          Registered Franchises (<span id="lobbyCount" class="tabnum">0</span>)
-        </h3>
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-xs font-bold uppercase tracking-[0.08em] text-[#4E5955]">
+            Registered Franchises (<span id="lobbyCount" class="tabnum">0</span>)
+          </h3>
+          <span id="hostLobbyHint" class="hidden text-[11px] text-[#7A7467]">Host can remove inactive teams or transfer host</span>
+        </div>
         <div id="lobbyTeamsList" class="grid sm:grid-cols-2 gap-2.5"></div>
       </div>
 
@@ -243,12 +242,10 @@
             <span id="setBannerSub" class="text-[11px] font-mono text-[#A6BFB4] tabnum">1 in Set</span>
           </div>
 
-          <!-- TIMER PROGRESS -->
           <div class="w-full h-1.5 bg-[#EAE3D2] rounded-full overflow-hidden">
             <div id="timerBar" class="h-full bg-[#146C43] transition-all duration-200" style="width: 100%"></div>
           </div>
 
-          <!-- PLAYER PROFILE HEADER -->
           <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#EAE3D2]">
             <div class="flex items-center gap-4">
               <div id="playerPhotoBox" data-pid=""
@@ -279,7 +276,6 @@
             </div>
           </div>
 
-          <!-- BID TELEMETRY STRIP -->
           <div class="grid grid-cols-12 gap-3 bg-[#F6F2E7] border border-[#E5DEC9] rounded-lg p-4 items-center">
             <div class="col-span-5">
               <div class="text-[10px] uppercase tracking-[0.08em] font-bold text-[#6B7470]">Current Bid</div>
@@ -295,7 +291,6 @@
             </div>
           </div>
 
-          <!-- PRIMARY BID BUTTON -->
           <div class="space-y-1.5">
             <button id="placeBidBtn"
               class="w-full py-3.5 rounded-lg bg-[#B86E14] hover:bg-[#9C5C0E] disabled:bg-[#E7E1D3] disabled:text-[#969083] text-white font-bold text-base tracking-wide transition tabnum">
@@ -304,7 +299,7 @@
             <p id="bidBlockReason" class="text-xs font-medium text-center text-[#991B1B] min-h-[16px]"></p>
           </div>
 
-          <!-- HOST CONTROLS -->
+          <!-- HOST CONTROLS WITH UNDO & MANAGE TEAMS -->
           <div id="hostLiveControls" class="hidden pt-3 border-t border-[#EAE3D2] flex flex-wrap gap-2">
             <button id="pauseBtn" class="px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#1A2421] text-xs font-semibold transition">
               Pause Timer
@@ -312,13 +307,21 @@
             <button id="forceNextBtn" class="px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#1A2421] text-xs font-semibold transition">
               Hammer Now
             </button>
+            <button id="undoBtn" disabled
+              class="px-3 py-1.5 rounded-md bg-[#FBF4E4] hover:bg-[#F3E5C2] disabled:bg-[#F2EFE8] disabled:text-[#A39E93] border border-[#E6D0A7] disabled:border-[#E2DAC6] text-[#8F5810] text-xs font-semibold transition">
+              Undo Last Lot
+            </button>
+            <button id="manageTeamsBtn"
+              class="px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#082B21] text-xs font-semibold transition">
+              Manage Teams
+            </button>
             <button id="endAuctionBtn" class="ml-auto px-3 py-1.5 rounded-md bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] text-xs font-semibold transition">
               End Auction
             </button>
           </div>
         </div>
 
-        <!-- AUCTION LEDGER (ACTIVITY / SOLD / UNSOLD) -->
+        <!-- AUCTION LEDGER -->
         <div class="card-surface rounded-xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFE9DA] pb-2.5">
             <div class="flex items-center gap-1.5 text-xs">
@@ -343,7 +346,8 @@
       <div class="lg:col-span-5 card-surface rounded-xl p-4 space-y-3 h-fit">
         <div class="flex items-center justify-between border-b border-[#EFE9DA] pb-2.5">
           <h3 class="text-xs font-bold uppercase tracking-[0.1em] text-[#082B21]">Franchises &amp; Squads</h3>
-          <span class="text-[11px] text-[#6B7470]">Remaining Purse</span>
+          <span id="manageBannerHint" class="hidden text-[10px] font-bold uppercase tracking-wider text-[#991B1B]">Manage Mode Active</span>
+          <span id="purseColHint" class="text-[11px] text-[#6B7470]">Remaining Purse</span>
         </div>
         <div id="liveTeamsList" class="space-y-2.5 max-h-[75vh] overflow-y-auto pr-1"></div>
       </div>
@@ -351,10 +355,16 @@
 
     <!-- 4. FINISHED / RESULTS SCREEN -->
     <section id="screenFinished" class="hidden space-y-6">
-      <div class="card-almanac rounded-xl p-6 text-center space-y-2">
+      <div class="card-almanac rounded-xl p-6 text-center space-y-3">
         <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#9C6316]">Final Summary</div>
         <h2 class="font-serif text-3xl font-bold text-[#082B21]">Auction Complete</h2>
         <p id="winnerBanner" class="text-sm text-[#4E5955] font-medium"></p>
+        <div id="hostFinishedControls" class="hidden pt-1">
+          <button id="undoFinishedBtn"
+            class="px-4 py-2 rounded-md bg-[#FBF4E4] hover:bg-[#F3E5C2] border border-[#E6D0A7] text-[#8F5810] text-xs font-semibold transition">
+            Undo Final Sale &amp; Resume
+          </button>
+        </div>
       </div>
       <div id="finalSquadsGrid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </section>
@@ -728,11 +738,13 @@
     let timerInterval = null;
     let isResolvingLot = false;
     let activeLedgerTab = "recent";
+    let manageTeamsMode = false;
+    let joinedAsTeam = false;
     const openSquads = new Set([myId]);
     const photoCache = new Map();
 
     // =========================================================
-    // LIVE AUCTIONEER VOICE (WEB SPEECH API)
+    // LIVE AUCTIONEER VOICE
     // =========================================================
     let voiceEnabled = localStorage.getItem("crikauction_voice") !== "off";
     let preferredVoice = null;
@@ -946,10 +958,23 @@
       el.classList.remove("hidden");
     }
 
+    function disconnectRoom(noticeMsg = "") {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (roomUnsub) roomUnsub();
+      if (timerInterval) clearInterval(timerInterval);
+      roomUnsub = null;
+      timerInterval = null;
+      currentRoomCode = null;
+      currentRoomData = null;
+      manageTeamsMode = false;
+      joinedAsTeam = false;
+      showScreen("screenHome");
+      if (noticeMsg) showHomeError(noticeMsg);
+    }
+
     const urlRoom = new URLSearchParams(window.location.search).get("room");
     if (urlRoom) $("inputJoinCode").value = urlRoom.toUpperCase().slice(0, 6);
 
-    // RENDER QUICK FRANCHISE CHIPS WITH SVG SHIELDS
     const IPL_TEAMS = ["CSK", "MI", "RCB", "KKR", "SRH", "RR", "DC", "GT", "LSG", "PBKS"];
     $("quickTeamChips").innerHTML = IPL_TEAMS.map(t => `
       <button type="button" data-qteam="${t}"
@@ -980,13 +1005,72 @@
       };
     });
 
+    // HOST PLAYER MANAGER ACTIONS (REMOVE OR TRANSFER HOST)
+    async function removeFranchise(targetUid) {
+      if (!currentRoomData || currentRoomData.hostId !== myId || targetUid === myId) return;
+      const targetTeam = currentRoomData.teams?.[targetUid];
+      if (!targetTeam) return;
+      if (!confirm(`Remove ${targetTeam.name} (${targetTeam.owner}) from this room?`)) return;
+
+      await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+        if (!room || room.hostId !== myId || !room.teams?.[targetUid]) return;
+        const removedName = room.teams[targetUid].name;
+        delete room.teams[targetUid];
+
+        if (room.status === "live" && room.auction?.highestBidderId === targetUid) {
+          const curPlayer = room.pool[room.auction.index];
+          room.auction.highestBidderId = null;
+          room.auction.highestBidderTeam = null;
+          room.auction.currentBid = curPlayer.base;
+          room.auction.endsAt = serverNow() + room.settings.timerSec * 1000;
+        }
+        const msg = `HOST: Removed franchise ${removedName}`;
+        if (room.auction) room.auction.lastEvent = msg;
+        const log = room.recentLog || [];
+        log.unshift(msg);
+        room.recentLog = log.slice(0, 8);
+        return room;
+      });
+    }
+
+    async function transferHost(targetUid) {
+      if (!currentRoomData || currentRoomData.hostId !== myId || targetUid === myId) return;
+      const targetTeam = currentRoomData.teams?.[targetUid];
+      if (!targetTeam) return;
+      if (!confirm(`Make ${targetTeam.owner} (${targetTeam.name}) the new Host?`)) return;
+
+      await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+        if (!room || room.hostId !== myId || !room.teams?.[targetUid]) return;
+        room.hostId = targetUid;
+        const msg = `HOST: Transferred host to ${room.teams[targetUid].name}`;
+        if (room.auction) room.auction.lastEvent = msg;
+        const log = room.recentLog || [];
+        log.unshift(msg);
+        room.recentLog = log.slice(0, 8);
+        return room;
+      });
+      manageTeamsMode = false;
+    }
+
+    $("lobbyTeamsList").onclick = (e) => {
+      const kickBtn = e.target.closest("[data-kick-uid]");
+      const hostBtn = e.target.closest("[data-host-uid]");
+      if (kickBtn) removeFranchise(kickBtn.dataset.kickUid);
+      else if (hostBtn) transferHost(hostBtn.dataset.hostUid);
+    };
+
     $("liveTeamsList").onclick = (e) => {
-      const btn = e.target.closest("[data-toggle-uid]");
-      if (!btn) return;
-      const uid = btn.getAttribute("data-toggle-uid");
-      if (openSquads.has(uid)) openSquads.delete(uid);
-      else openSquads.add(uid);
-      if (currentRoomData) renderRoom(currentRoomData);
+      const kickBtn = e.target.closest("[data-kick-uid]");
+      const hostBtn = e.target.closest("[data-host-uid]");
+      const toggleBtn = e.target.closest("[data-toggle-uid]");
+      if (kickBtn) return removeFranchise(kickBtn.dataset.kickUid);
+      if (hostBtn) return transferHost(hostBtn.dataset.hostUid);
+      if (toggleBtn) {
+        const uid = toggleBtn.getAttribute("data-toggle-uid");
+        if (openSquads.has(uid)) openSquads.delete(uid);
+        else openSquads.add(uid);
+        if (currentRoomData) renderRoom(currentRoomData);
+      }
     };
 
     $("createRoomBtn").onclick = async () => {
@@ -1072,14 +1156,7 @@
       }
     };
 
-    $("leaveRoomBtn").onclick = () => {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      if (roomUnsub) roomUnsub();
-      if (timerInterval) clearInterval(timerInterval);
-      currentRoomCode = null;
-      currentRoomData = null;
-      showScreen("screenHome");
-    };
+    $("leaveRoomBtn").onclick = () => disconnectRoom();
 
     $("copyLinkBtn").onclick = async () => {
       const link = `${location.origin}${location.pathname}?room=${currentRoomCode}`;
@@ -1094,19 +1171,30 @@
 
     function enterRoom(code) {
       currentRoomCode = code;
+      joinedAsTeam = false;
+      manageTeamsMode = false;
       $("hdrRoomCode").textContent = code;
       $("homeError").classList.add("hidden");
 
       if (roomUnsub) roomUnsub();
       roomUnsub = onValue(ref(db, `rooms/${code}`), (snap) => {
         if (!snap.exists()) return;
+        const incoming = snap.val();
+
+        if (incoming.teams?.[myId]) {
+          joinedAsTeam = true;
+        } else if (joinedAsTeam) {
+          disconnectRoom("You were removed from the auction room by the host.");
+          return;
+        }
+
         const prevStatus = currentRoomData?.status;
         const prevBidder = currentRoomData?.auction?.highestBidderId;
         const prevBid = currentRoomData?.auction?.currentBid;
         const prevIndex = currentRoomData?.auction?.index;
         const prevPaused = currentRoomData?.auction?.isPaused;
 
-        currentRoomData = snap.val();
+        currentRoomData = incoming;
         const a = currentRoomData.auction;
         const pool = currentRoomData.pool || [];
 
@@ -1115,7 +1203,11 @@
           if (prevStatus === "lobby" && curPlayer) {
             const sName = SET_TITLES[getSetNumber(curPlayer)] || "Opening Set";
             speakText(`Auction started. ${sName.replace("·", "")}. First player, ${curPlayer.name}, base price ${speakMoney(curPlayer.base)}.`);
-          } else if (prevIndex !== undefined && prevIndex !== a?.index && curPlayer) {
+          } else if (prevStatus === "finished" && curPlayer) {
+            speakText(`Sale undone. Re-opening ${curPlayer.name}, base price ${speakMoney(curPlayer.base)}.`);
+          } else if (prevIndex !== undefined && prevIndex > a?.index && curPlayer) {
+            speakText(`Last lot undone. Re-opening ${curPlayer.name}, base price ${speakMoney(curPlayer.base)}.`);
+          } else if (prevIndex !== undefined && prevIndex < a?.index && curPlayer) {
             playSound("hammer");
             const prevPlayer = pool[prevIndex];
             const prevSet = prevPlayer ? getSetNumber(prevPlayer) : 0;
@@ -1155,19 +1247,32 @@
 
         const entries = Object.entries(teams);
         $("lobbyCount").textContent = entries.length;
+        $("hostLobbyHint").classList.toggle("hidden", !isHost || entries.length < 2);
         $("lobbyTeamsList").innerHTML = entries.map(([uid, t]) => `
-          <div class="p-3.5 rounded-lg ${uid === myId ? 'bg-[#FBF4E4] border border-[#B86E14]' : 'bg-[#F8F5EC] border border-[#DFD7C1]'} flex justify-between items-center gap-2">
-            <div class="flex items-center gap-2.5">
-              ${renderTeamLogo(t.name, 30)}
-              <div>
-                <div class="font-bold text-sm text-[#082B21] flex items-center gap-2">
-                  <span>${esc(t.name)}</span>
-                  ${uid === room.hostId ? '<span class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider rounded bg-[#082B21] text-white">Host</span>' : ''}
+          <div class="p-3.5 rounded-lg ${uid === myId ? 'bg-[#FBF4E4] border border-[#B86E14]' : 'bg-[#F8F5EC] border border-[#DFD7C1]'} space-y-2">
+            <div class="flex justify-between items-center gap-2">
+              <div class="flex items-center gap-2.5">
+                ${renderTeamLogo(t.name, 30)}
+                <div>
+                  <div class="font-bold text-sm text-[#082B21] flex items-center gap-2">
+                    <span>${esc(t.name)}</span>
+                    ${uid === room.hostId ? '<span class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider rounded bg-[#082B21] text-white">Host</span>' : ''}
+                  </div>
+                  <div class="text-xs text-[#5C6662] mt-0.5">${esc(t.owner)}</div>
                 </div>
-                <div class="text-xs text-[#5C6662] mt-0.5">${esc(t.owner)}</div>
               </div>
+              <span class="text-xs font-mono font-bold text-[#146C43] tabnum">${formatMoney(t.purse)}</span>
             </div>
-            <span class="text-xs font-mono font-bold text-[#146C43] tabnum">${formatMoney(t.purse)}</span>
+            ${isHost && uid !== myId ? `
+              <div class="flex gap-1.5 pt-2 border-t border-[#E5DEC9]">
+                <button data-host-uid="${esc(uid)}" class="flex-1 py-1 rounded text-[11px] font-semibold bg-white hover:bg-[#EFE9DA] border border-[#D4CCB5] text-[#082B21] transition">
+                  Make Host
+                </button>
+                <button data-kick-uid="${esc(uid)}" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] transition">
+                  Remove
+                </button>
+              </div>
+            ` : ''}
           </div>
         `).join("");
 
@@ -1207,7 +1312,6 @@
         $("nextSlabText").textContent = a.highestBidderId ? `+${formatMoney(calcIncrement(a.currentBid))}` : "Base";
         $("lastEventText").textContent = a.lastEvent || "";
 
-        // LEDGER TABS & CONTENT
         const allSold = [];
         for (const t of Object.values(teams)) {
           for (const p of (t.squad || [])) {
@@ -1252,7 +1356,6 @@
             : `<div class="text-[#7A7467] italic py-2">No unsold players.</div>`;
         }
 
-        // BID VALIDATION
         const myTeam = teams[myId];
         const nextBid = calcNextBid(a, player.base);
         const bidBtn = $("placeBidBtn");
@@ -1280,8 +1383,14 @@
 
         $("hostLiveControls").classList.toggle("hidden", !isHost);
         $("pauseBtn").textContent = a.isPaused ? "Resume Timer" : "Pause Timer";
+        $("undoBtn").disabled = !room.lastSnapshot;
+        $("manageTeamsBtn").textContent = manageTeamsMode ? "Done Managing" : "Manage Teams";
+        $("manageTeamsBtn").className = manageTeamsMode
+          ? "px-3 py-1.5 rounded-md bg-[#082B21] text-white text-xs font-semibold transition"
+          : "px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#082B21] text-xs font-semibold transition";
+        $("manageBannerHint").classList.toggle("hidden", !(isHost && manageTeamsMode));
+        $("purseColHint").classList.toggle("hidden", isHost && manageTeamsMode);
 
-        // TEAMS PANEL WITH FRANCHISE LOGOS
         $("liveTeamsList").innerHTML = Object.entries(teams).map(([uid, t]) => {
           const sq = t.squad || [];
           const rc = getRoleCounts(sq);
@@ -1310,6 +1419,16 @@
               <div class="text-[10px] text-[#6B7470] font-mono mt-1 tabnum">
                 BAT ${rc.BAT} · BOWL ${rc.BOWL} · AR ${rc.AR} · WK ${rc.WK}
               </div>
+              ${isHost && manageTeamsMode && uid !== myId ? `
+                <div class="flex gap-1.5 mt-2 pt-2 border-t border-[#E2DAC6]">
+                  <button data-host-uid="${esc(uid)}" class="flex-1 py-1 rounded text-[11px] font-semibold bg-white hover:bg-[#EFE9DA] border border-[#D4CCB5] text-[#082B21] transition">
+                    Make Host
+                  </button>
+                  <button data-kick-uid="${esc(uid)}" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] transition">
+                    Remove
+                  </button>
+                </div>
+              ` : ''}
               <button data-toggle-uid="${esc(uid)}"
                 class="mt-2 w-full text-left text-[11px] px-2.5 py-1.5 rounded bg-white border border-[#DFD7C1] hover:border-[#B8AD90] text-[#082B21] font-semibold flex justify-between items-center transition">
                 <span>Signed Roster (${sq.length})</span>
@@ -1331,6 +1450,8 @@
       }
       else if (room.status === "finished") {
         showScreen("screenFinished");
+        $("hostFinishedControls").classList.toggle("hidden", !(isHost && room.lastSnapshot));
+
         const ranked = Object.values(teams).map(t => {
           const sq = t.squad || [];
           const score = sq.reduce((sum, p) => sum + p.rating, 0);
@@ -1447,8 +1568,17 @@
           const player = room.pool[a.index];
           let eventMsg = "";
 
-          if (a.highestBidderId && room.teams?.[a.highestBidderId]) {
-            const winTeam = room.teams[a.highestBidderId];
+          // Save lightweight undo snapshot before advancing
+          room.lastSnapshot = {
+            prevIndex: expectedIndex,
+            soldToUid: (a.highestBidderId && room.teams?.[a.highestBidderId]) ? a.highestBidderId : null,
+            soldPrice: a.currentBid,
+            wasOverseas: Boolean(player.overseas),
+            wasUnsold: !(a.highestBidderId && room.teams?.[a.highestBidderId])
+          };
+
+          if (room.lastSnapshot.soldToUid) {
+            const winTeam = room.teams[room.lastSnapshot.soldToUid];
             const squad = winTeam.squad || [];
             squad.push({ ...player, price: a.currentBid });
             winTeam.squad = squad;
@@ -1487,6 +1617,62 @@
       }
     }
 
+    async function undoLastLot() {
+      if (!currentRoomData || currentRoomData.hostId !== myId || !currentRoomData.lastSnapshot) return;
+      const targetPlayer = currentRoomData.pool[currentRoomData.lastSnapshot.prevIndex];
+      if (!confirm(`Undo last lot and re-open ${targetPlayer?.name || "player"} for bidding?`)) return;
+
+      await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+        if (!room || room.hostId !== myId || !room.lastSnapshot) return;
+        const snap = room.lastSnapshot;
+        const prevPlayer = room.pool[snap.prevIndex];
+        if (!prevPlayer) return;
+
+        if (snap.soldToUid && room.teams?.[snap.soldToUid]) {
+          const team = room.teams[snap.soldToUid];
+          const sq = team.squad || [];
+          const idx = sq.map(p => p.id).lastIndexOf(prevPlayer.id);
+          if (idx !== -1) {
+            sq.splice(idx, 1);
+            team.squad = sq;
+            team.purse += snap.soldPrice;
+            if (snap.wasOverseas) team.overseasCount = Math.max(0, (team.overseasCount || 1) - 1);
+          }
+        } else if (snap.wasUnsold) {
+          const unsold = room.unsold || [];
+          const uIdx = unsold.findIndex(p => p.id === prevPlayer.id);
+          if (uIdx !== -1) {
+            unsold.splice(uIdx, 1);
+            room.unsold = unsold;
+          }
+        }
+
+        const msg = `UNDO: Re-opened ${prevPlayer.name}`;
+        room.status = "live";
+        room.auction.index = snap.prevIndex;
+        room.auction.currentBid = prevPlayer.base;
+        room.auction.highestBidderId = null;
+        room.auction.highestBidderTeam = null;
+        room.auction.isPaused = false;
+        room.auction.endsAt = serverNow() + room.settings.timerSec * 1000;
+        room.auction.lastEvent = msg;
+
+        const log = room.recentLog || [];
+        log.unshift(msg);
+        room.recentLog = log.slice(0, 8);
+        room.lastSnapshot = null;
+        return room;
+      });
+    }
+
+    $("undoBtn").onclick = undoLastLot;
+    $("undoFinishedBtn").onclick = undoLastLot;
+
+    $("manageTeamsBtn").onclick = () => {
+      manageTeamsMode = !manageTeamsMode;
+      if (currentRoomData) renderRoom(currentRoomData);
+    };
+
     $("pauseBtn").onclick = async () => {
       if (!currentRoomData || currentRoomData.hostId !== myId) return;
       const a = currentRoomData.auction;
@@ -1510,6 +1696,7 @@
 
     $("endAuctionBtn").onclick = async () => {
       if (!currentRoomData || currentRoomData.hostId !== myId) return;
+      if (!confirm("End the auction now and show final squad standings?")) return;
       await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" });
     };
   </script>
