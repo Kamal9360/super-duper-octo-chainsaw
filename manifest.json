@@ -1,0 +1,25 @@
+{
+  "name": "CrikAuction — Cricket Mega Auction",
+  "short_name": "CrikAuction",
+  "description": "Live multiplayer cricket mega auction room.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#082B21",
+  "theme_color": "#082B21",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}
