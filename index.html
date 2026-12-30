@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>CrikAuction — Live Multiplayer Cricket Auction</title>
-  <meta name="theme-color" content="#082B21" />
+  <meta name="theme-color" content="#07261D" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="CrikAuction" />
@@ -38,27 +38,33 @@
       user-select: none;
     }
     .tabnum { font-variant-numeric: tabular-nums; }
+    .broadcast-hero {
+      background:
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 10px, transparent 10px, transparent 20px),
+        linear-gradient(135deg, #07261D 0%, #0C3A2C 55%, #051A14 100%);
+    }
+    .card-elevated {
+      background: #FFFFFF;
+      border: 1px solid #E2DAC6;
+      box-shadow: 0 4px 20px rgba(7, 38, 29, 0.06);
+    }
     .card-almanac {
       background: #FCFBF7;
       border: 1px solid #E2DAC6;
       border-top: 3px solid #B86E14;
-      box-shadow: 0 2px 12px rgba(8, 43, 33, 0.06);
-    }
-    .card-surface {
-      background: #FFFFFF;
-      border: 1px solid #E2DAC6;
-      box-shadow: 0 1px 4px rgba(8, 43, 33, 0.04);
+      box-shadow: 0 4px 20px rgba(7, 38, 29, 0.06);
     }
   </style>
 </head>
-<body class="bg-[#F4EFE3] text-[#1A2421] min-h-screen font-sans antialiased flex flex-col">
+<body class="bg-[#F3EEE1] text-[#18221F] min-h-screen font-sans antialiased flex flex-col">
 
-  <header class="bg-[#082B21] text-white border-b border-[#144738] sticky top-0 z-30 shadow-sm">
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-[#07261D] text-white border-b border-[#144738] sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
         <svg class="w-10 h-10 shrink-0" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CrikAuction Logo">
           <path d="M22 2.5L38 8.5V21C38 30.8 31.2 38.2 22 41.5C12.8 38.2 6 30.8 6 21V8.5L22 2.5Z" fill="#B86E14" stroke="#F2D399" stroke-width="1.6"/>
-          <path d="M22 5.5L35 10.4V20.8C35 28.9 29.4 35.1 22 38C14.6 35.1 9 28.9 9 20.8V10.4L22 5.5Z" fill="#082B21"/>
+          <path d="M22 5.5L35 10.4V20.8C35 28.9 29.4 35.1 22 38C14.6 35.1 9 28.9 9 20.8V10.4L22 5.5Z" fill="#07261D"/>
           <rect x="16" y="15" width="2" height="16" rx="1" fill="#F4EFE3"/>
           <rect x="21" y="15" width="2" height="16" rx="1" fill="#F4EFE3"/>
           <rect x="26" y="15" width="2" height="16" rx="1" fill="#F4EFE3"/>
@@ -67,14 +73,20 @@
           <circle cx="29.5" cy="12.5" r="3.2" fill="#991B1B" stroke="#F2D399" stroke-width="0.9"/>
         </svg>
         <div>
-          <h1 class="font-serif font-bold text-lg text-white leading-none tracking-tight">CrikAuction</h1>
-          <p class="text-[10px] uppercase tracking-[0.14em] text-[#95B2A6] mt-1">Official Mega Auction App</p>
+          <div class="flex items-center gap-2">
+            <h1 class="font-serif font-bold text-lg text-white leading-none tracking-tight">CrikAuction</h1>
+            <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-black/30 border border-white/10 text-[9px] font-mono font-bold tracking-wider text-[#C7DAD2]">
+              <span id="connDot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+              <span id="connText">SYNC</span>
+            </span>
+          </div>
+          <p class="text-[10px] uppercase tracking-[0.14em] text-[#8FAEA2] mt-1">Broadcast Auction Center</p>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <button id="installAppBtn" type="button"
-          class="hidden flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#E0A44A] hover:bg-[#C98E34] text-[#082B21] font-bold transition">
+          class="hidden flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#E0A44A] hover:bg-[#C98E34] text-[#07261D] font-bold transition shadow-sm">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
           </svg>
@@ -82,7 +94,7 @@
         </button>
 
         <button id="voiceToggleBtn" type="button"
-          class="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#134234] hover:bg-[#195443] border border-[#226B56] text-[#E9E4D8] font-semibold transition">
+          class="flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#113D30] hover:bg-[#185241] border border-[#226B56] text-[#E9E4D8] font-semibold transition">
           <svg id="voiceIconOn" class="w-3.5 h-3.5 text-[#E0A44A]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M19.114 5.636a9 9 0 010 12.728M16.463 8.288a5.25 5.25 0 010 7.424M6.75 8.25l4.72-4.72a.75.75 0 011.28.53v15.88a.75.75 0 01-1.28.53l-4.72-4.72H4.51c-.88 0-1.704-.507-1.938-1.354A9.01 9.01 0 012.25 12c0-.83.112-1.633.322-2.396C2.806 8.756 3.63 8.25 4.51 8.25H6.75z" />
           </svg>
@@ -93,13 +105,13 @@
         </button>
 
         <div id="headerInfo" class="hidden flex items-center gap-2">
-          <span class="px-2.5 py-1.5 rounded-md bg-[#051D16] border border-[#195443] font-mono text-[#E9E4D8]">
+          <span class="px-2.5 py-1.5 rounded-md bg-[#041711] border border-[#195443] font-mono text-[#E9E4D8]">
             ROOM <strong id="hdrRoomCode" class="text-[#E0A44A] ml-1"></strong>
           </span>
           <button id="copyLinkBtn" class="px-3 py-1.5 rounded-md bg-[#B86E14] hover:bg-[#9C5C0E] text-white font-semibold transition">
             Copy Invite
           </button>
-          <button id="leaveRoomBtn" class="px-3 py-1.5 rounded-md bg-[#134234] hover:bg-[#8F2424] text-[#E9E4D8] font-medium transition">
+          <button id="leaveRoomBtn" class="px-3 py-1.5 rounded-md bg-[#113D30] hover:bg-[#8F2424] text-[#E9E4D8] font-medium transition">
             Leave
           </button>
         </div>
@@ -109,119 +121,134 @@
 
   <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 flex-1">
 
-    <section id="screenHome" class="max-w-3xl mx-auto mt-4 card-almanac rounded-xl p-6 sm:p-8 space-y-6">
-      <div class="border-b border-[#E5DEC9] pb-4 flex flex-wrap items-end justify-between gap-2">
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#9C6316]">Multiplayer Draft</div>
-          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#082B21] mt-1">Host or Join an Auction</h2>
-          <p class="text-[#5C6662] text-sm mt-1">Organized by role sets (Batters, All-Rounders, Wicketkeepers, Bowlers) with 250 players synced live.</p>
+    <!-- 1. HOME / CREATE OR JOIN SCREEN -->
+    <section id="screenHome" class="max-w-4xl mx-auto mt-2 space-y-5">
+      <div class="broadcast-hero rounded-2xl p-6 sm:p-8 text-white shadow-lg border border-[#184E3E] flex flex-wrap items-center justify-between gap-4">
+        <div class="max-w-xl">
+          <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E0A44A]">Live Multiplayer Cricket Draft</div>
+          <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-1.5 leading-tight">Build Your Championship Squad</h2>
+          <p class="text-[#C3D5CD] text-xs sm:text-sm mt-2 leading-relaxed">
+            Compete with friends in real time across 4 structured role sets—Batters, All-Rounders, Wicketkeepers, and Bowlers—with live auctioneer voice and instant purse telemetry.
+          </p>
         </div>
-        <span class="text-[11px] font-mono font-semibold px-2.5 py-1 rounded bg-[#F0EAE0] text-[#4E5955] border border-[#DDD4BC]">
-          4 Role Sets • 250 Players
-        </span>
-      </div>
-
-      <div class="space-y-3">
-        <div class="grid sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Owner Name</label>
-            <input id="inputOwner" type="text" maxlength="18" placeholder="Enter your name"
-              class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#D4CCB5] text-[#1A2421] text-sm focus:outline-none focus:border-[#082B21]" />
+        <div class="flex sm:flex-col gap-2 text-right shrink-0">
+          <div class="px-3 py-2 rounded-lg bg-black/25 border border-white/10 text-left">
+            <div class="text-[10px] uppercase tracking-wider text-[#95B2A6]">Player Pool</div>
+            <div class="font-mono font-bold text-sm text-white tabnum">250 Players</div>
           </div>
-          <div>
-            <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Franchise Code</label>
-            <div class="flex items-center gap-2.5">
-              <div id="inputTeamLogoPreview" class="shrink-0"></div>
-              <input id="inputTeam" type="text" maxlength="16" placeholder="e.g. CSK, MI, RCB"
-                class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#D4CCB5] text-[#1A2421] text-sm uppercase font-semibold focus:outline-none focus:border-[#082B21]" />
-            </div>
+          <div class="px-3 py-2 rounded-lg bg-black/25 border border-white/10 text-left">
+            <div class="text-[10px] uppercase tracking-wider text-[#95B2A6]">Structure</div>
+            <div class="font-mono font-bold text-sm text-[#E0A44A] tabnum">4 Role Sets</div>
           </div>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7A7467] mr-1">Select Franchise:</span>
-          <div id="quickTeamChips" class="flex flex-wrap gap-1.5"></div>
         </div>
       </div>
 
-      <div class="grid sm:grid-cols-2 gap-5 pt-2">
-        <div class="bg-[#F8F5EC] p-5 rounded-xl border border-[#DFD7C1] space-y-4">
-          <div>
-            <h3 class="font-serif font-bold text-lg text-[#082B21]">Host New Room</h3>
-            <p class="text-xs text-[#6B7470] mt-0.5">Configure budget, squad limits, and role sets.</p>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5 text-xs">
+      <div class="card-elevated rounded-2xl p-5 sm:p-7 space-y-6">
+        <!-- FRANCHISE PROFILE -->
+        <div class="space-y-3 pb-5 border-b border-[#EAE3D2]">
+          <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="text-[#4E5955] font-semibold">Purse (Cr)</label>
-              <input id="setPurse" type="number" value="100" min="20" max="300"
-                class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421] tabnum" />
+              <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Owner Name</label>
+              <input id="inputOwner" type="text" maxlength="18" placeholder="Enter your name"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-[#FCFBF7] border border-[#D4CCB5] text-[#18221F] text-sm focus:outline-none focus:border-[#07261D] focus:ring-2 focus:ring-[#07261D]/10 transition" />
             </div>
             <div>
-              <label class="text-[#4E5955] font-semibold">Max Squad</label>
-              <input id="setSquad" type="number" value="15" min="5" max="25"
-                class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421] tabnum" />
-            </div>
-            <div>
-              <label class="text-[#4E5955] font-semibold">Max Overseas</label>
-              <input id="setOverseas" type="number" value="5" min="1" max="10"
-                class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421] tabnum" />
-            </div>
-            <div>
-              <label class="text-[#4E5955] font-semibold">Timer (sec)</label>
-              <input id="setTimer" type="number" value="12" min="5" max="30"
-                class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421] tabnum" />
-            </div>
-            <div>
-              <label class="text-[#4E5955] font-semibold">Pool Size</label>
-              <select id="setLots" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421]">
-                <option value="30">30 Lots</option>
-                <option value="60">60 Lots</option>
-                <option value="100">100 Lots</option>
-                <option value="150">150 Lots</option>
-                <option value="250" selected>250 Lots (All)</option>
-              </select>
-            </div>
-            <div>
-              <label class="text-[#4E5955] font-semibold">Auction Order</label>
-              <select id="setOrder" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#1A2421]">
-                <option value="sets" selected>By Role Sets</option>
-                <option value="shuffled">Full Shuffle</option>
-              </select>
+              <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Franchise Code</label>
+              <div class="flex items-center gap-2.5">
+                <div id="inputTeamLogoPreview" class="shrink-0"></div>
+                <input id="inputTeam" type="text" maxlength="16" placeholder="e.g. CSK, MI, RCB"
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#FCFBF7] border border-[#D4CCB5] text-[#18221F] text-sm uppercase font-bold tracking-wide focus:outline-none focus:border-[#07261D] focus:ring-2 focus:ring-[#07261D]/10 transition" />
+              </div>
             </div>
           </div>
-          <button id="createRoomBtn"
-            class="w-full py-2.5 rounded-lg bg-[#B86E14] hover:bg-[#9C5C0E] text-white font-semibold text-sm transition">
-            Create Auction Room
-          </button>
+
+          <div class="flex flex-wrap items-center gap-1.5 pt-1">
+            <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7A7467] mr-1">Franchises:</span>
+            <div id="quickTeamChips" class="flex flex-wrap gap-1.5"></div>
+          </div>
         </div>
 
-        <div class="bg-[#F8F5EC] p-5 rounded-xl border border-[#DFD7C1] flex flex-col justify-between space-y-4">
-          <div>
-            <h3 class="font-serif font-bold text-lg text-[#082B21]">Join Existing Room</h3>
-            <p class="text-xs text-[#6B7470] mt-0.5">Enter the 6-character code shared by the room host.</p>
-            <input id="inputJoinCode" type="text" maxlength="6" placeholder="ABC123"
-              class="w-full mt-4 px-3 py-2.5 rounded-lg bg-white border border-[#D4CCB5] text-[#082B21] uppercase font-mono text-center tracking-[0.25em] text-lg font-bold focus:outline-none focus:border-[#082B21]" />
+        <!-- HOST / JOIN GRID -->
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="bg-[#FAF7F0] p-5 rounded-xl border border-[#E2DAC6] border-t-[3px] border-t-[#B86E14] space-y-4">
+            <div>
+              <h3 class="font-serif font-bold text-lg text-[#07261D]">Host New Room</h3>
+              <p class="text-xs text-[#6B7470] mt-0.5">Set purse, squad limits, and auction order.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5 text-xs">
+              <div>
+                <label class="text-[#4E5955] font-semibold">Purse (Cr)</label>
+                <input id="setPurse" type="number" value="100" min="20" max="300"
+                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum focus:outline-none focus:border-[#07261D]" />
+              </div>
+              <div>
+                <label class="text-[#4E5955] font-semibold">Max Squad</label>
+                <input id="setSquad" type="number" value="15" min="5" max="25"
+                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum focus:outline-none focus:border-[#07261D]" />
+              </div>
+              <div>
+                <label class="text-[#4E5955] font-semibold">Max Overseas</label>
+                <input id="setOverseas" type="number" value="5" min="1" max="10"
+                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum focus:outline-none focus:border-[#07261D]" />
+              </div>
+              <div>
+                <label class="text-[#4E5955] font-semibold">Timer (sec)</label>
+                <input id="setTimer" type="number" value="12" min="5" max="30"
+                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum focus:outline-none focus:border-[#07261D]" />
+              </div>
+              <div>
+                <label class="text-[#4E5955] font-semibold">Pool Size</label>
+                <select id="setLots" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] focus:outline-none focus:border-[#07261D]">
+                  <option value="30">30 Lots</option>
+                  <option value="60">60 Lots</option>
+                  <option value="100">100 Lots</option>
+                  <option value="150">150 Lots</option>
+                  <option value="250" selected>250 Lots (All)</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[#4E5955] font-semibold">Order</label>
+                <select id="setOrder" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] focus:outline-none focus:border-[#07261D]">
+                  <option value="sets" selected>By Role Sets</option>
+                  <option value="shuffled">Full Shuffle</option>
+                </select>
+              </div>
+            </div>
+            <button id="createRoomBtn"
+              class="w-full py-2.5 rounded-lg bg-[#B86E14] hover:bg-[#9C5C0E] text-white font-semibold text-sm transition shadow-sm">
+              Create Auction Room
+            </button>
           </div>
-          <button id="joinRoomBtn"
-            class="w-full py-2.5 rounded-lg bg-[#082B21] hover:bg-[#114233] text-white font-semibold text-sm transition">
-            Join Room
-          </button>
+
+          <div class="bg-[#FAF7F0] p-5 rounded-xl border border-[#E2DAC6] border-t-[3px] border-t-[#07261D] flex flex-col justify-between space-y-4">
+            <div>
+              <h3 class="font-serif font-bold text-lg text-[#07261D]">Join Existing Room</h3>
+              <p class="text-xs text-[#6B7470] mt-0.5">Enter the 6-character code shared by your host.</p>
+              <input id="inputJoinCode" type="text" maxlength="6" placeholder="ABC123"
+                class="w-full mt-5 px-3 py-3 rounded-lg bg-white border border-[#D4CCB5] text-[#07261D] uppercase font-mono text-center tracking-[0.28em] text-xl font-bold focus:outline-none focus:border-[#07261D] focus:ring-2 focus:ring-[#07261D]/10 transition" />
+            </div>
+            <button id="joinRoomBtn"
+              class="w-full py-2.5 rounded-lg bg-[#07261D] hover:bg-[#104233] text-white font-semibold text-sm transition shadow-sm">
+              Join Room
+            </button>
+          </div>
         </div>
+
+        <p id="homeError" class="text-[#991B1B] bg-[#FEE2E2] border border-[#FECACA] rounded-lg px-3 py-2 text-xs font-semibold text-center hidden"></p>
       </div>
-
-      <p id="homeError" class="text-[#991B1B] bg-[#FEE2E2] border border-[#FECACA] rounded-lg px-3 py-2 text-xs font-semibold text-center hidden"></p>
     </section>
 
-    <section id="screenLobby" class="hidden max-w-2xl mx-auto mt-4 card-almanac rounded-xl p-6 space-y-5">
+    <!-- 2. WAITING LOBBY -->
+    <section id="screenLobby" class="hidden max-w-2xl mx-auto mt-4 card-almanac rounded-2xl p-6 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5DEC9] pb-4">
         <div>
-          <div class="text-[11px] font-bold uppercase tracking-[0.1em] text-[#9C6316]">Waiting Lobby</div>
-          <h2 class="font-serif text-2xl font-bold text-[#082B21]">Franchise Check-In</h2>
+          <div class="text-[11px] font-bold uppercase tracking-[0.1em] text-[#9C6316]">Pre-Auction Check-In</div>
+          <h2 class="font-serif text-2xl font-bold text-[#07261D]">Franchise Lobby</h2>
           <p id="lobbyRulesText" class="text-xs text-[#5C6662] mt-1 tabnum"></p>
         </div>
-        <div class="text-right bg-[#F4EFE3] px-4 py-2 rounded-lg border border-[#DED5BE]">
+        <div class="text-right bg-[#F3EEE1] px-4 py-2 rounded-lg border border-[#DED5BE]">
           <div class="text-[10px] text-[#6B7470] font-bold uppercase tracking-[0.1em]">Room Code</div>
-          <div id="lobbyCodeBig" class="text-2xl font-mono font-bold text-[#082B21] tracking-[0.18em]"></div>
+          <div id="lobbyCodeBig" class="text-2xl font-mono font-bold text-[#07261D] tracking-[0.18em]"></div>
         </div>
       </div>
 
@@ -230,14 +257,14 @@
           <h3 class="text-xs font-bold uppercase tracking-[0.08em] text-[#4E5955]">
             Registered Franchises (<span id="lobbyCount" class="tabnum">0</span>)
           </h3>
-          <span id="hostLobbyHint" class="hidden text-[11px] text-[#7A7467]">Host can remove inactive teams or transfer host</span>
+          <span id="hostLobbyHint" class="hidden text-[11px] text-[#7A7467]">Host controls enabled</span>
         </div>
         <div id="lobbyTeamsList" class="grid sm:grid-cols-2 gap-2.5"></div>
       </div>
 
       <div id="hostLobbyControls" class="hidden pt-2">
         <button id="startAuctionBtn"
-          class="w-full py-3 rounded-lg bg-[#082B21] hover:bg-[#124536] text-white font-semibold text-sm tracking-wide transition">
+          class="w-full py-3 rounded-lg bg-[#07261D] hover:bg-[#114234] text-white font-semibold text-sm tracking-wide transition shadow">
           Start Mega Auction
         </button>
       </div>
@@ -246,107 +273,122 @@
       </p>
     </section>
 
+    <!-- 3. LIVE AUCTION STAGE -->
     <section id="screenLive" class="hidden grid lg:grid-cols-12 gap-5">
       <div class="lg:col-span-7 space-y-4">
-        <div id="saleRevealCard" class="hidden rounded-xl p-4 shadow-md flex flex-wrap items-center justify-between gap-3 border"></div>
+        <!-- LIVE SOLD / UNSOLD REVEAL BANNER -->
+        <div id="saleRevealCard" class="hidden rounded-xl p-4 shadow-lg flex flex-wrap items-center justify-between gap-3 border"></div>
 
-        <div class="card-almanac rounded-xl p-5 space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2 bg-[#082B21] text-white px-3.5 py-2 rounded-lg text-xs">
-            <div class="flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-[#E0A44A]"></span>
-              <span id="setBannerTitle" class="font-bold uppercase tracking-[0.08em] text-[#F2D399]">SET 1 · BATTERS</span>
-            </div>
-            <span id="setBannerSub" class="text-[11px] font-mono text-[#A6BFB4] tabnum">1 in Set</span>
-          </div>
-
-          <div class="w-full h-1.5 bg-[#EAE3D2] rounded-full overflow-hidden">
-            <div id="timerBar" class="h-full bg-[#146C43] transition-all duration-200" style="width: 100%"></div>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#EAE3D2]">
-            <div class="flex items-center gap-4">
-              <div id="playerPhotoBox" data-pid=""
-                class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl border border-[#D4CCB5] bg-[#082B21] overflow-hidden shrink-0 flex items-center justify-center">
-                <span id="playerInitials" class="font-serif text-2xl sm:text-3xl font-bold text-[#E5C27A] select-none">VK</span>
-                <img id="playerImg" alt="Player portrait" referrerpolicy="no-referrer"
-                  class="hidden absolute inset-0 w-full h-full object-cover object-top bg-white" />
+        <!-- BROADCAST STAGE CARD -->
+        <div class="card-elevated rounded-2xl overflow-hidden">
+          <!-- DARK EMERALD PLAYER SPOTLIGHT HERO -->
+          <div class="broadcast-hero text-white p-5 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs pb-3 border-b border-white/10">
+              <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#E0A44A]"></span>
+                <span id="setBannerTitle" class="font-bold uppercase tracking-[0.1em] text-[#F2D399]">SET 1 · BATTERS</span>
               </div>
+              <div class="flex items-center gap-2 font-mono text-[11px] text-[#B7CBC2] tabnum">
+                <span id="lotBadge">LOT 1 / 250</span>
+                <span class="text-white/30">|</span>
+                <span id="setBannerSub">1 left in set</span>
+              </div>
+            </div>
 
-              <div>
-                <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.06em] mb-1.5">
-                  <span id="lotBadge" class="px-2 py-0.5 rounded bg-[#EFE9DA] text-[#4E5955] tabnum">LOT 1</span>
-                  <span id="roleBadge" class="px-2 py-0.5 rounded bg-[#082B21] text-white">BATTER</span>
-                  <span id="countryBadge" class="px-2 py-0.5 rounded bg-[#EAF3EE] text-[#146C43] border border-[#C6DFD1]">IND</span>
+            <div class="flex items-center justify-between gap-4">
+              <div class="flex items-center gap-4 min-w-0">
+                <div id="playerPhotoBox" data-pid=""
+                  class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl border-2 border-[#E0A44A]/70 bg-[#051B14] overflow-hidden shrink-0 flex items-center justify-center shadow-lg">
+                  <span id="playerInitials" class="font-serif text-2xl sm:text-3xl font-bold text-[#E5C27A] select-none">VK</span>
+                  <img id="playerImg" alt="Player portrait" referrerpolicy="no-referrer"
+                    class="hidden absolute inset-0 w-full h-full object-cover object-top bg-white" />
                 </div>
-                <h2 id="playerName" class="font-serif text-2xl sm:text-3xl font-bold text-[#082B21] leading-tight">Player Name</h2>
-                <p class="text-xs text-[#5C6662] mt-1 tabnum">
-                  Base Price: <strong id="playerBase" class="text-[#1A2421]"></strong>
-                </p>
+
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.08em] mb-1.5">
+                    <span id="roleBadge" class="px-2 py-0.5 rounded bg-[#B86E14] text-white">BATTER</span>
+                    <span id="countryBadge" class="px-2 py-0.5 rounded bg-white/15 text-[#E9E4D8] border border-white/15">IND</span>
+                  </div>
+                  <h2 id="playerName" class="font-serif text-2xl sm:text-3xl font-bold text-white leading-tight truncate">Player Name</h2>
+                  <p class="text-xs text-[#C3D5CD] mt-1 tabnum">
+                    Base Price: <strong id="playerBase" class="text-[#F2D399]"></strong>
+                  </p>
+                </div>
+              </div>
+
+              <!-- CIRCULAR SVG COUNTDOWN RING -->
+              <div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
+                  <circle cx="32" cy="32" r="26" fill="rgba(0,0,0,0.28)" stroke="rgba(255,255,255,0.14)" stroke-width="4.5" />
+                  <circle id="timerRing" cx="32" cy="32" r="26" fill="none" stroke="#E0A44A" stroke-width="4.5"
+                    stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="0"
+                    class="transition-all duration-200" />
+                </svg>
+                <span id="timerText" class="absolute font-mono text-sm font-bold text-white tabnum">12s</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- BID TELEMETRY & ACTION BODY -->
+          <div class="p-5 space-y-4 bg-[#FCFBF7]">
+            <div class="grid grid-cols-12 gap-3 bg-white border border-[#E2DAC6] rounded-xl p-4 items-center shadow-sm">
+              <div class="col-span-5">
+                <div class="text-[10px] uppercase tracking-[0.08em] font-bold text-[#6B7470]">Current Bid</div>
+                <div id="currentBidText" class="text-2xl sm:text-3xl font-extrabold text-[#146C43] mt-0.5 tabnum">₹2.00 Cr</div>
+              </div>
+              <div class="col-span-4 border-l border-[#EAE3D2] pl-3">
+                <div class="text-[10px] uppercase tracking-[0.08em] font-bold text-[#6B7470]">Highest Bidder</div>
+                <div id="highestBidderText" class="text-sm sm:text-base font-bold text-[#07261D] mt-1 flex items-center gap-2 truncate">No bids</div>
+              </div>
+              <div class="col-span-3 border-l border-[#EAE3D2] pl-3 text-right">
+                <div class="text-[10px] uppercase tracking-[0.08em] font-bold text-[#6B7470]">Next Step</div>
+                <div id="nextSlabText" class="text-sm font-mono font-bold text-[#9C6316] mt-1 tabnum">Base</div>
               </div>
             </div>
 
-            <div class="text-right bg-[#F4EFE3] px-3.5 py-2 rounded-lg border border-[#E0D8C3] ml-auto">
-              <div class="text-[10px] uppercase tracking-[0.1em] text-[#6B7470] font-bold">Time Left</div>
-              <div id="timerText" class="text-3xl font-mono font-bold text-[#082B21] tabnum">12s</div>
+            <div class="space-y-1.5">
+              <button id="placeBidBtn"
+                class="w-full py-3.5 rounded-xl bg-[#B86E14] hover:bg-[#9C5C0E] active:scale-[0.995] disabled:bg-[#E7E1D3] disabled:text-[#969083] text-white font-bold text-base tracking-wide transition shadow-sm tabnum">
+                Place Bid — ₹2.00 Cr
+              </button>
+              <p id="bidBlockReason" class="text-xs font-medium text-center text-[#991B1B] min-h-[16px]"></p>
             </div>
-          </div>
 
-          <div class="grid grid-cols-12 gap-3 bg-[#F6F2E7] border border-[#E5DEC9] rounded-lg p-4 items-center">
-            <div class="col-span-5">
-              <div class="text-[10px] uppercase tracking-[0.08em] font-bold text-[#6B7470]">Current Bid</div>
-              <div id="currentBidText" class="text-2xl sm:text-3xl font-bold text-[#146C43] mt-0.5 tabnum">₹2.00 Cr</div>
+            <div id="hostLiveControls" class="hidden pt-3 border-t border-[#EAE3D2] flex flex-wrap gap-2">
+              <button id="pauseBtn" class="px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#18221F] text-xs font-semibold transition">
+                Pause Timer
+              </button>
+              <button id="forceNextBtn" class="px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#18221F] text-xs font-semibold transition">
+                Hammer Now
+              </button>
+              <button id="undoBtn" disabled
+                class="px-3 py-1.5 rounded-md bg-[#FBF4E4] hover:bg-[#F3E5C2] disabled:bg-[#F2EFE8] disabled:text-[#A39E93] border border-[#E6D0A7] disabled:border-[#E2DAC6] text-[#8F5810] text-xs font-semibold transition">
+                Undo Last Lot
+              </button>
+              <button id="manageTeamsBtn"
+                class="px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#07261D] text-xs font-semibold transition">
+                Manage Teams
+              </button>
+              <button id="endAuctionBtn" class="ml-auto px-3 py-1.5 rounded-md bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] text-xs font-semibold transition">
+                End Auction
+              </button>
             </div>
-            <div class="col-span-4 border-l border-[#E5DEC9] pl-3">
-              <div class="text-[10px] uppercase tracking-[0.08em] font-bold text-[#6B7470]">Highest Bidder</div>
-              <div id="highestBidderText" class="text-base sm:text-lg font-bold text-[#082B21] mt-1 flex items-center gap-2 truncate">No bids</div>
-            </div>
-            <div class="col-span-3 border-l border-[#E5DEC9] pl-3 text-right">
-              <div class="text-[10px] uppercase tracking-[0.08em] font-bold text-[#6B7470]">Increment</div>
-              <div id="nextSlabText" class="text-sm font-mono font-bold text-[#9C6316] mt-1 tabnum">Base</div>
-            </div>
-          </div>
-
-          <div class="space-y-1.5">
-            <button id="placeBidBtn"
-              class="w-full py-3.5 rounded-lg bg-[#B86E14] hover:bg-[#9C5C0E] disabled:bg-[#E7E1D3] disabled:text-[#969083] text-white font-bold text-base tracking-wide transition tabnum">
-              Place Bid — ₹2.00 Cr
-            </button>
-            <p id="bidBlockReason" class="text-xs font-medium text-center text-[#991B1B] min-h-[16px]"></p>
-          </div>
-
-          <div id="hostLiveControls" class="hidden pt-3 border-t border-[#EAE3D2] flex flex-wrap gap-2">
-            <button id="pauseBtn" class="px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#1A2421] text-xs font-semibold transition">
-              Pause Timer
-            </button>
-            <button id="forceNextBtn" class="px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#1A2421] text-xs font-semibold transition">
-              Hammer Now
-            </button>
-            <button id="undoBtn" disabled
-              class="px-3 py-1.5 rounded-md bg-[#FBF4E4] hover:bg-[#F3E5C2] disabled:bg-[#F2EFE8] disabled:text-[#A39E93] border border-[#E6D0A7] disabled:border-[#E2DAC6] text-[#8F5810] text-xs font-semibold transition">
-              Undo Last Lot
-            </button>
-            <button id="manageTeamsBtn"
-              class="px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#082B21] text-xs font-semibold transition">
-              Manage Teams
-            </button>
-            <button id="endAuctionBtn" class="ml-auto px-3 py-1.5 rounded-md bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] text-xs font-semibold transition">
-              End Auction
-            </button>
           </div>
         </div>
 
-        <div class="card-surface rounded-xl p-4 space-y-3">
+        <!-- AUCTION LEDGER -->
+        <div class="card-surface rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFE9DA] pb-2.5">
             <div class="flex items-center gap-1.5 text-xs">
-              <button data-ledgertab="recent" class="ledger-tab-btn px-2.5 py-1 rounded font-semibold bg-[#082B21] text-white">Activity</button>
-              <button data-ledgertab="sold" class="ledger-tab-btn px-2.5 py-1 rounded font-medium text-[#5C6662] hover:bg-[#F4EFE3]">
+              <button data-ledgertab="recent" class="ledger-tab-btn px-2.5 py-1 rounded-md font-semibold bg-[#07261D] text-white">Activity</button>
+              <button data-ledgertab="sold" class="ledger-tab-btn px-2.5 py-1 rounded-md font-medium text-[#5C6662] hover:bg-[#F4EFE3]">
                 Sold (<span id="soldCountBadge" class="tabnum">0</span>)
               </button>
-              <button data-ledgertab="unsold" class="ledger-tab-btn px-2.5 py-1 rounded font-medium text-[#5C6662] hover:bg-[#F4EFE3]">
+              <button data-ledgertab="unsold" class="ledger-tab-btn px-2.5 py-1 rounded-md font-medium text-[#5C6662] hover:bg-[#F4EFE3]">
                 Unsold (<span id="unsoldCountBadge" class="tabnum">0</span>)
               </button>
             </div>
-            <span id="lastEventText" class="text-xs font-semibold text-[#082B21] truncate max-w-full sm:max-w-[260px]">
+            <span id="lastEventText" class="text-xs font-semibold text-[#07261D] truncate max-w-full sm:max-w-[260px]">
               Waiting for opening bid
             </span>
           </div>
@@ -355,31 +397,33 @@
         </div>
       </div>
 
-      <div class="lg:col-span-5 card-surface rounded-xl p-4 space-y-3 h-fit">
+      <!-- RIGHT PANEL: FRANCHISES & PURSE TELEMETRY -->
+      <div class="lg:col-span-5 card-surface rounded-2xl p-4 space-y-3 h-fit">
         <div class="flex items-center justify-between border-b border-[#EFE9DA] pb-2.5">
-          <h3 class="text-xs font-bold uppercase tracking-[0.1em] text-[#082B21]">Franchises &amp; Squads</h3>
+          <h3 class="text-xs font-bold uppercase tracking-[0.1em] text-[#07261D]">Franchises &amp; Squads</h3>
           <span id="manageBannerHint" class="hidden text-[10px] font-bold uppercase tracking-wider text-[#991B1B]">Manage Mode Active</span>
           <span id="purseColHint" class="text-[11px] text-[#6B7470]">Remaining Purse</span>
         </div>
-        <div id="liveTeamsList" class="space-y-2.5 max-h-[75vh] overflow-y-auto pr-1"></div>
+        <div id="liveTeamsList" class="space-y-3 max-h-[76vh] overflow-y-auto pr-1"></div>
       </div>
     </section>
 
+    <!-- 4. FINISHED / RESULTS SCREEN -->
     <section id="screenFinished" class="hidden space-y-6">
-      <div class="card-almanac rounded-xl p-6 text-center space-y-3">
-        <div class="text-[11px] font-bold uppercase tracking-[0.12em] text-[#9C6316]">Final Summary</div>
-        <h2 class="font-serif text-3xl font-bold text-[#082B21]">Auction Complete</h2>
-        <p id="winnerBanner" class="text-sm text-[#4E5955] font-medium"></p>
+      <div class="broadcast-hero rounded-2xl p-6 sm:p-8 text-center text-white space-y-3 shadow-lg">
+        <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-[#E0A44A]">Official Results</div>
+        <h2 class="font-serif text-3xl font-bold text-white">Auction Complete</h2>
+        <p id="winnerBanner" class="text-sm text-[#C3D5CD] font-medium"></p>
         <div id="hostFinishedControls" class="hidden pt-1">
           <button id="undoFinishedBtn"
-            class="px-4 py-2 rounded-md bg-[#FBF4E4] hover:bg-[#F3E5C2] border border-[#E6D0A7] text-[#8F5810] text-xs font-semibold transition">
+            class="px-4 py-2 rounded-md bg-[#E0A44A] hover:bg-[#C98E34] text-[#07261D] text-xs font-bold transition">
             Undo Final Sale &amp; Resume
           </button>
         </div>
       </div>
 
-      <div id="topSoldSection" class="hidden card-surface rounded-xl p-4 space-y-3">
-        <div class="text-xs font-bold uppercase tracking-[0.1em] text-[#082B21] border-b border-[#EFE9DA] pb-2">
+      <div id="topSoldSection" class="hidden card-surface rounded-2xl p-4 space-y-3">
+        <div class="text-xs font-bold uppercase tracking-[0.1em] text-[#07261D] border-b border-[#EFE9DA] pb-2">
           Top Sold Signings
         </div>
         <div id="topSoldGrid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-2.5 tabnum"></div>
@@ -689,7 +733,7 @@
       PBKS: { bg: "#B91C1C", border: "#E5E7EB", text: "#FFFFFF" }
     };
     const FALLBACK_THEMES = [
-      { bg: "#082B21", border: "#B86E14", text: "#F2D399" },
+      { bg: "#07261D", border: "#B86E14", text: "#F2D399" },
       { bg: "#1E3A8A", border: "#D97706", text: "#FFFFFF" },
       { bg: "#7C2D12", border: "#FDE68A", text: "#FFFFFF" },
       { bg: "#4C1D95", border: "#E5C27A", text: "#FFFFFF" },
@@ -718,6 +762,7 @@
     }
 
     const MIN_BASE_RESERVE = 30;
+    const RING_CIRCUMFERENCE = 163.36;
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -758,6 +803,11 @@
     let serverOffset = 0;
     onValue(ref(db, ".info/serverTimeOffset"), (snap) => {
       serverOffset = snap.val() || 0;
+    });
+    onValue(ref(db, ".info/connected"), (snap) => {
+      const ok = Boolean(snap.val());
+      $("connDot").className = `w-1.5 h-1.5 rounded-full ${ok ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}`;
+      $("connText").textContent = ok ? "LIVE" : "SYNC";
     });
     const serverNow = () => Date.now() + serverOffset;
 
@@ -898,27 +948,27 @@
 
       if (snap?.soldToUid && room.teams?.[snap.soldToUid]) {
         const team = room.teams[snap.soldToUid];
-        card.className = "rounded-xl p-4 shadow-md flex flex-wrap items-center justify-between gap-3 bg-[#EAF3EE] border border-[#146C43]";
+        card.className = "rounded-xl p-4 shadow-lg flex flex-wrap items-center justify-between gap-3 bg-[#07261D] text-white border border-[#E0A44A]";
         card.innerHTML = `
           <div class="flex items-center gap-3">
-            <span class="px-2.5 py-1 rounded bg-[#146C43] text-white text-[10px] font-bold uppercase tracking-[0.12em]">SOLD</span>
+            <span class="px-2.5 py-1 rounded bg-[#146C43] text-white text-[10px] font-bold uppercase tracking-[0.14em] border border-emerald-400/40">SOLD</span>
             <div>
-              <div class="font-serif font-bold text-lg text-[#082B21] leading-tight">${esc(soldPlayer.name)}</div>
-              <div class="text-xs text-[#4E5955]">${esc(soldPlayer.role)}</div>
+              <div class="font-serif font-bold text-lg text-white leading-tight">${esc(soldPlayer.name)}</div>
+              <div class="text-xs text-[#B7CBC2]">${esc(soldPlayer.role)}</div>
             </div>
           </div>
           <div class="flex items-center gap-2.5 ml-auto">
-            <span class="text-[11px] uppercase tracking-wider text-[#5C6662] font-semibold">Sold To</span>
+            <span class="text-[10px] uppercase tracking-wider text-[#95B2A6] font-semibold">Sold To</span>
             ${renderTeamLogo(team.name, 28)}
-            <span class="font-bold text-sm text-[#082B21]">${esc(team.name)}</span>
-            <span class="font-mono font-bold text-base text-[#146C43] pl-2 border-l border-[#B7D6C5] tabnum">${formatMoney(snap.soldPrice)}</span>
+            <span class="font-bold text-sm text-[#F2D399]">${esc(team.name)}</span>
+            <span class="font-mono font-bold text-base text-emerald-300 pl-2.5 border-l border-white/15 tabnum">${formatMoney(snap.soldPrice)}</span>
           </div>
         `;
       } else {
         card.className = "rounded-xl p-4 shadow-md flex flex-wrap items-center justify-between gap-3 bg-[#FEE2E2] border border-[#FCA5A5]";
         card.innerHTML = `
           <div class="flex items-center gap-3">
-            <span class="px-2.5 py-1 rounded bg-[#991B1B] text-white text-[10px] font-bold uppercase tracking-[0.12em]">UNSOLD</span>
+            <span class="px-2.5 py-1 rounded bg-[#991B1B] text-white text-[10px] font-bold uppercase tracking-[0.14em]">UNSOLD</span>
             <div>
               <div class="font-serif font-bold text-lg text-[#7F1D1D] leading-tight">${esc(soldPlayer.name)}</div>
               <div class="text-xs text-[#991B1B]">${esc(soldPlayer.role)} • Base ${formatMoney(soldPlayer.base)}</div>
@@ -1064,16 +1114,24 @@
     }
 
     const IPL_TEAMS = ["CSK", "MI", "RCB", "KKR", "SRH", "RR", "DC", "GT", "LSG", "PBKS"];
-    $("quickTeamChips").innerHTML = IPL_TEAMS.map(t => `
-      <button type="button" data-qteam="${t}"
-        class="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11px] font-bold bg-[#F4EFE3] hover:bg-[#082B21] hover:text-white border border-[#DDD4BC] transition">
-        ${renderTeamLogo(t, 18)}
-        <span>${t}</span>
-      </button>
-    `).join("");
+    function renderQuickTeamChips() {
+      const selected = $("inputTeam").value.trim().toUpperCase();
+      $("quickTeamChips").innerHTML = IPL_TEAMS.map(t => `
+        <button type="button" data-qteam="${t}"
+          class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold border transition ${
+            selected === t
+              ? "bg-[#07261D] text-white border-[#07261D] shadow-sm"
+              : "bg-[#F4EFE3] hover:bg-[#EAE2CE] text-[#18221F] border-[#DDD4BC]"
+          }">
+          ${renderTeamLogo(t, 17)}
+          <span>${t}</span>
+        </button>
+      `).join("");
+    }
 
     function refreshTeamPreview() {
-      $("inputTeamLogoPreview").innerHTML = renderTeamLogo($("inputTeam").value || "CR", 34);
+      $("inputTeamLogoPreview").innerHTML = renderTeamLogo($("inputTeam").value || "CR", 36);
+      renderQuickTeamChips();
     }
     refreshTeamPreview();
     $("inputTeam").addEventListener("input", refreshTeamPreview);
@@ -1337,26 +1395,27 @@
     function renderRoom(room) {
       const isHost = room.hostId === myId;
       const teams = room.teams || {};
+      const totalPurse = room.settings?.purseLakhs || 10000;
 
       if (room.status === "lobby") {
         showScreen("screenLobby");
         $("lobbyCodeBig").textContent = currentRoomCode;
         const orderLabel = room.settings.orderMode === "shuffled" ? "Shuffled" : "By Role Sets";
         $("lobbyRulesText").textContent =
-          `Purse ${formatMoney(room.settings.purseLakhs)} • ${(room.pool || []).length} Lots (${orderLabel}) • Max Squad ${room.settings.maxSquad} • OS ${room.settings.maxOverseas} • ${room.settings.timerSec}s`;
+          `Purse ${formatMoney(totalPurse)} • ${(room.pool || []).length} Lots (${orderLabel}) • Max Squad ${room.settings.maxSquad} • OS ${room.settings.maxOverseas} • ${room.settings.timerSec}s`;
 
         const entries = Object.entries(teams);
         $("lobbyCount").textContent = entries.length;
         $("hostLobbyHint").classList.toggle("hidden", !isHost || entries.length < 2);
         $("lobbyTeamsList").innerHTML = entries.map(([uid, t]) => `
-          <div class="p-3.5 rounded-lg ${uid === myId ? 'bg-[#FBF4E4] border border-[#B86E14]' : 'bg-[#F8F5EC] border border-[#DFD7C1]'} space-y-2">
+          <div class="p-3.5 rounded-xl ${uid === myId ? 'bg-[#FBF4E4] border border-[#B86E14]' : 'bg-[#F8F5EC] border border-[#DFD7C1]'} space-y-2">
             <div class="flex justify-between items-center gap-2">
               <div class="flex items-center gap-2.5">
                 ${renderTeamLogo(t.name, 30)}
                 <div>
-                  <div class="font-bold text-sm text-[#082B21] flex items-center gap-2">
+                  <div class="font-bold text-sm text-[#07261D] flex items-center gap-2">
                     <span>${esc(t.name)}</span>
-                    ${uid === room.hostId ? '<span class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider rounded bg-[#082B21] text-white">Host</span>' : ''}
+                    ${uid === room.hostId ? '<span class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider rounded bg-[#07261D] text-white">Host</span>' : ''}
                   </div>
                   <div class="text-xs text-[#5C6662] mt-0.5">${esc(t.owner)}</div>
                 </div>
@@ -1365,7 +1424,7 @@
             </div>
             ${isHost && uid !== myId ? `
               <div class="flex gap-1.5 pt-2 border-t border-[#E5DEC9]">
-                <button data-host-uid="${esc(uid)}" class="flex-1 py-1 rounded text-[11px] font-semibold bg-white hover:bg-[#EFE9DA] border border-[#D4CCB5] text-[#082B21] transition">
+                <button data-host-uid="${esc(uid)}" class="flex-1 py-1 rounded text-[11px] font-semibold bg-white hover:bg-[#EFE9DA] border border-[#D4CCB5] text-[#07261D] transition">
                   Make Host
                 </button>
                 <button data-kick-uid="${esc(uid)}" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] transition">
@@ -1427,13 +1486,13 @@
         document.querySelectorAll(".ledger-tab-btn").forEach(btn => {
           const act = btn.dataset.ledgertab === activeLedgerTab;
           btn.className = act
-            ? "ledger-tab-btn px-2.5 py-1 rounded font-semibold bg-[#082B21] text-white"
-            : "ledger-tab-btn px-2.5 py-1 rounded font-medium text-[#5C6662] hover:bg-[#F4EFE3]";
+            ? "ledger-tab-btn px-2.5 py-1 rounded-md font-semibold bg-[#07261D] text-white"
+            : "ledger-tab-btn px-2.5 py-1 rounded-md font-medium text-[#5C6662] hover:bg-[#F4EFE3]";
         });
 
         if (activeLedgerTab === "recent") {
           $("ledgerBody").innerHTML = logs.length
-            ? logs.map(item => `<div class="py-1 border-b border-[#F4EFE3] text-[#4E5955]">${esc(item)}</div>`).join("")
+            ? logs.map(item => `<div class="py-1.5 border-b border-[#F4EFE3] text-[#4E5955]">${esc(item)}</div>`).join("")
             : `<div class="text-[#7A7467] italic py-2">No auction activity yet.</div>`;
         } else if (activeLedgerTab === "sold") {
           const teamNames = Object.values(teams).map(t => t.name);
@@ -1442,18 +1501,18 @@
             <div class="flex flex-wrap gap-1 pb-2 border-b border-[#EFE9DA] sticky top-0 bg-white">
               <button data-sold-filter="ALL" class="px-2 py-0.5 rounded text-[10px] font-bold ${soldTeamFilter === 'ALL' ? 'bg-[#B86E14] text-white' : 'bg-[#F4EFE3] text-[#4E5955]'}">All</button>
               ${teamNames.map(tn => `
-                <button data-sold-filter="${esc(tn)}" class="px-2 py-0.5 rounded text-[10px] font-bold ${soldTeamFilter === tn ? 'bg-[#082B21] text-white' : 'bg-[#F4EFE3] text-[#4E5955]'}">${esc(tn)}</button>
+                <button data-sold-filter="${esc(tn)}" class="px-2 py-0.5 rounded text-[10px] font-bold ${soldTeamFilter === tn ? 'bg-[#07261D] text-white' : 'bg-[#F4EFE3] text-[#4E5955]'}">${esc(tn)}</button>
               `).join("")}
             </div>
           `;
           const filtered = soldTeamFilter === "ALL" ? allSold : allSold.filter(p => p.teamName === soldTeamFilter);
           $("ledgerBody").innerHTML = filterBar + (filtered.length
             ? filtered.map((p, idx) => `
-              <div class="flex justify-between items-center py-1 border-b border-[#F4EFE3]">
+              <div class="flex justify-between items-center py-1.5 border-b border-[#F4EFE3]">
                 <span class="flex items-center gap-1.5">
                   <span class="text-[10px] text-[#7A7467] w-5">#${idx + 1}</span>
                   ${renderTeamLogo(p.teamName, 16)}
-                  <strong class="text-[#082B21]">${esc(p.name)}</strong>
+                  <strong class="text-[#07261D]">${esc(p.name)}</strong>
                   <span class="text-[#6B7470]">→ ${esc(p.teamName)}</span>
                 </span>
                 <span class="font-mono font-bold text-[#146C43]">${formatMoney(p.price)}</span>
@@ -1463,7 +1522,7 @@
         } else {
           $("ledgerBody").innerHTML = unsoldList.length
             ? unsoldList.map(p => `
-              <div class="flex justify-between items-center py-1 border-b border-[#F4EFE3]">
+              <div class="flex justify-between items-center py-1.5 border-b border-[#F4EFE3]">
                 <span class="text-[#4E5955]">${esc(p.name)} <span class="text-[10px] text-[#7A7467]">(${p.role})</span></span>
                 <span class="font-mono text-[#7A7467]">Base ${formatMoney(p.base)}</span>
               </div>
@@ -1501,8 +1560,8 @@
         $("undoBtn").disabled = !room.lastSnapshot;
         $("manageTeamsBtn").textContent = manageTeamsMode ? "Done Managing" : "Manage Teams";
         $("manageTeamsBtn").className = manageTeamsMode
-          ? "px-3 py-1.5 rounded-md bg-[#082B21] text-white text-xs font-semibold transition"
-          : "px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#082B21] text-xs font-semibold transition";
+          ? "px-3 py-1.5 rounded-md bg-[#07261D] text-white text-xs font-semibold transition"
+          : "px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#07261D] text-xs font-semibold transition";
         $("manageBannerHint").classList.toggle("hidden", !(isHost && manageTeamsMode));
         $("purseColHint").classList.toggle("hidden", isHost && manageTeamsMode);
 
@@ -1511,32 +1570,44 @@
           const rc = getRoleCounts(sq);
           const isLeader = uid === a.highestBidderId;
           const isOpen = openSquads.has(uid);
+          const pursePct = Math.max(0, Math.min(100, (t.purse / totalPurse) * 100));
           const cardStyle = isLeader
-            ? "bg-[#EAF3EE] border border-[#146C43]"
+            ? "bg-[#EAF3EE] border-2 border-[#146C43] shadow-sm"
             : uid === myId
               ? "bg-[#FBF6EA] border border-[#B86E14]"
-              : "bg-[#F9F7F1] border border-[#E2DAC6]";
+              : "bg-[#FAF8F3] border border-[#E2DAC6]";
           return `
-            <div class="p-3 rounded-lg ${cardStyle}">
+            <div class="p-3.5 rounded-xl ${cardStyle} transition">
               <div class="flex justify-between items-center gap-2">
-                <span class="font-bold text-sm text-[#082B21] flex items-center gap-2">
-                  ${renderTeamLogo(t.name, 22)}
+                <span class="font-bold text-sm text-[#07261D] flex items-center gap-2">
+                  ${renderTeamLogo(t.name, 24)}
                   <span>${esc(t.name)}</span>
                   ${uid === myId ? '<span class="text-[10px] font-semibold text-[#9C6316]">(You)</span>' : ''}
-                  ${isLeader ? '<span class="px-1.5 py-0.5 text-[9px] uppercase rounded bg-[#146C43] text-white">Leading</span>' : ''}
+                  ${isLeader ? '<span class="px-1.5 py-0.5 text-[9px] uppercase rounded bg-[#146C43] text-white font-bold">Leading</span>' : ''}
                 </span>
                 <span class="font-mono text-xs text-[#146C43] font-bold tabnum">${formatMoney(t.purse)}</span>
               </div>
-              <div class="flex justify-between items-center text-[11px] text-[#5C6662] mt-1.5 tabnum">
+
+              <!-- PURSE REMAINING BAR -->
+              <div class="w-full h-1.5 bg-[#E5DEC9] rounded-full overflow-hidden mt-2">
+                <div class="h-full ${pursePct < 20 ? 'bg-[#991B1B]' : 'bg-[#146C43]'} transition-all duration-300" style="width: ${pursePct}%"></div>
+              </div>
+
+              <div class="flex justify-between items-center text-[11px] text-[#5C6662] mt-2 tabnum">
                 <span>${esc(t.owner)}</span>
                 <span>Squad ${sq.length}/${room.settings.maxSquad} • OS ${t.overseasCount || 0}/${room.settings.maxOverseas}</span>
               </div>
-              <div class="text-[10px] text-[#6B7470] font-mono mt-1 tabnum">
-                BAT ${rc.BAT} · BOWL ${rc.BOWL} · AR ${rc.AR} · WK ${rc.WK}
+
+              <div class="grid grid-cols-4 gap-1 text-[10px] font-mono mt-2 tabnum text-center">
+                <span class="py-0.5 rounded bg-white border border-[#E5DEC9] text-[#4E5955]">BAT <strong class="text-[#07261D]">${rc.BAT}</strong></span>
+                <span class="py-0.5 rounded bg-white border border-[#E5DEC9] text-[#4E5955]">BOWL <strong class="text-[#07261D]">${rc.BOWL}</strong></span>
+                <span class="py-0.5 rounded bg-white border border-[#E5DEC9] text-[#4E5955]">AR <strong class="text-[#07261D]">${rc.AR}</strong></span>
+                <span class="py-0.5 rounded bg-white border border-[#E5DEC9] text-[#4E5955]">WK <strong class="text-[#07261D]">${rc.WK}</strong></span>
               </div>
+
               ${isHost && manageTeamsMode && uid !== myId ? `
-                <div class="flex gap-1.5 mt-2 pt-2 border-t border-[#E2DAC6]">
-                  <button data-host-uid="${esc(uid)}" class="flex-1 py-1 rounded text-[11px] font-semibold bg-white hover:bg-[#EFE9DA] border border-[#D4CCB5] text-[#082B21] transition">
+                <div class="flex gap-1.5 mt-2.5 pt-2 border-t border-[#E2DAC6]">
+                  <button data-host-uid="${esc(uid)}" class="flex-1 py-1 rounded text-[11px] font-semibold bg-white hover:bg-[#EFE9DA] border border-[#D4CCB5] text-[#07261D] transition">
                     Make Host
                   </button>
                   <button data-kick-uid="${esc(uid)}" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] transition">
@@ -1545,14 +1616,14 @@
                 </div>
               ` : ''}
               <button data-toggle-uid="${esc(uid)}"
-                class="mt-2 w-full text-left text-[11px] px-2.5 py-1.5 rounded bg-white border border-[#DFD7C1] hover:border-[#B8AD90] text-[#082B21] font-semibold flex justify-between items-center transition">
+                class="mt-2.5 w-full text-left text-[11px] px-2.5 py-1.5 rounded-lg bg-white border border-[#DFD7C1] hover:border-[#B8AD90] text-[#07261D] font-semibold flex justify-between items-center transition">
                 <span>Signed Roster (${sq.length})</span>
                 <span class="text-[10px] text-[#6B7470]">${isOpen ? 'Hide' : 'Show'}</span>
               </button>
               ${isOpen ? `
                 <ul class="mt-2 space-y-1 text-xs border-t border-[#E2DAC6] pt-2 tabnum">
                   ${sq.length ? sq.map(p => `
-                    <li class="flex justify-between items-center text-[#1A2421]">
+                    <li class="flex justify-between items-center text-[#18221F] py-0.5">
                       <span>${esc(p.name)} <span class="text-[10px] text-[#6B7470]">(${p.role.slice(0,3)}${p.overseas ? ' · OS' : ''})</span></span>
                       <span class="font-mono font-semibold text-[#146C43]">${formatMoney(p.price)}</span>
                     </li>
@@ -1575,10 +1646,10 @@
         const top5 = allSold.slice(0, 5);
         $("topSoldSection").classList.toggle("hidden", top5.length === 0);
         $("topSoldGrid").innerHTML = top5.map((p, idx) => `
-          <div class="p-3 rounded-lg bg-[#F8F5EC] border border-[#E2DAC6] flex items-center justify-between gap-2">
+          <div class="p-3 rounded-xl bg-[#FAF7F0] border border-[#E2DAC6] flex items-center justify-between gap-2">
             <div class="min-w-0">
               <div class="text-[10px] font-bold text-[#9C6316]">#${idx + 1} TOP BUY</div>
-              <div class="font-bold text-xs text-[#082B21] truncate">${esc(p.name)}</div>
+              <div class="font-bold text-xs text-[#07261D] truncate">${esc(p.name)}</div>
               <div class="text-[10px] text-[#5C6662] flex items-center gap-1 mt-0.5">
                 ${renderTeamLogo(p.teamName, 14)}
                 <span>${esc(p.teamName)}</span>
@@ -1598,23 +1669,26 @@
           : "Auction concluded.";
 
         $("finalSquadsGrid").innerHTML = ranked.map((t, idx) => `
-          <div class="card-surface rounded-xl p-4 space-y-3 ${idx === 0 ? 'border-t-[3px] border-t-[#B86E14]' : ''}">
+          <div class="card-surface rounded-2xl p-4 space-y-3 ${idx === 0 ? 'border-t-[3px] border-t-[#B86E14]' : ''}">
             <div class="flex justify-between items-center border-b border-[#EFE9DA] pb-2.5 gap-2">
               <div class="flex items-center gap-2.5">
                 ${renderTeamLogo(t.name, 30)}
                 <div>
-                  <div class="font-serif font-bold text-lg text-[#082B21]">${esc(t.name)}</div>
-                  <div class="text-xs text-[#5C6662]">${esc(t.owner)} • <strong class="text-[#082B21] tabnum">${t.sq.length}</strong> Signed</div>
+                  <div class="font-serif font-bold text-lg text-[#07261D]">${esc(t.name)}</div>
+                  <div class="text-xs text-[#5C6662]">${esc(t.owner)} • <strong class="text-[#07261D] tabnum">${t.sq.length}</strong> Signed</div>
                 </div>
               </div>
               <div class="text-right text-xs font-mono font-bold text-[#146C43] tabnum">Purse: ${formatMoney(t.purse)}</div>
             </div>
-            <div class="text-[10px] font-mono text-[#6B7470] tabnum">
-              BAT ${t.rc.BAT} · BOWL ${t.rc.BOWL} · AR ${t.rc.AR} · WK ${t.rc.WK}
+            <div class="grid grid-cols-4 gap-1 text-[10px] font-mono text-center tabnum">
+              <span class="py-0.5 rounded bg-[#FAF7F0] border border-[#E5DEC9]">BAT ${t.rc.BAT}</span>
+              <span class="py-0.5 rounded bg-[#FAF7F0] border border-[#E5DEC9]">BOWL ${t.rc.BOWL}</span>
+              <span class="py-0.5 rounded bg-[#FAF7F0] border border-[#E5DEC9]">AR ${t.rc.AR}</span>
+              <span class="py-0.5 rounded bg-[#FAF7F0] border border-[#E5DEC9]">WK ${t.rc.WK}</span>
             </div>
             <ul class="space-y-1 text-xs max-h-60 overflow-y-auto tabnum">
               ${t.sq.length ? t.sq.map(p => `
-                <li class="flex justify-between py-1 border-b border-[#F4EFE3] text-[#1A2421]">
+                <li class="flex justify-between py-1 border-b border-[#F4EFE3] text-[#18221F]">
                   <span>${esc(p.name)} <span class="text-[10px] text-[#6B7470]">(${p.role.slice(0,3)}${p.overseas ? ' · OS' : ''})</span></span>
                   <span class="font-mono font-semibold text-[#146C43]">${formatMoney(p.price)}</span>
                 </li>
@@ -1678,11 +1752,12 @@
       const totalMs = room.settings.timerSec * 1000;
       const remMs = a.isPaused ? (a.pausedRemainingMs || 0) : Math.max(0, a.endsAt - serverNow());
       const sec = Math.ceil(remMs / 1000);
-
-      $("timerText").textContent = a.isPaused ? "PAUSED" : `${sec}s`;
       const pct = Math.max(0, Math.min(100, (remMs / totalMs) * 100));
-      $("timerBar").style.width = `${pct}%`;
-      $("timerBar").className = `h-full transition-all duration-200 ${sec <= 3 ? "bg-[#991B1B]" : "bg-[#146C43]"}`;
+
+      $("timerText").textContent = a.isPaused ? "HOLD" : `${sec}s`;
+      const ring = $("timerRing");
+      ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - pct / 100));
+      ring.setAttribute("stroke", a.isPaused ? "#95B2A6" : sec <= 3 ? "#EF4444" : "#E0A44A");
 
       const overdue = !a.isPaused && a.endsAt > 0 && (serverNow() - a.endsAt);
       const shouldResolve = (room.hostId === myId && overdue > 800) || (overdue > 3000);
