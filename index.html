@@ -128,7 +128,7 @@
           <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E0A44A]">Live Multiplayer Cricket Draft</div>
           <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-1.5 leading-tight">Build Your Championship Squad</h2>
           <p class="text-[#C3D5CD] text-xs sm:text-sm mt-2 leading-relaxed">
-            Real-time synchronized bidding across 4 role sets—Batters, All-Rounders, Wicketkeepers, and Bowlers—with auctioneer commentary and full franchise purse analytics.
+            Real-time synchronized bidding across 4 role sets—Batters, All-Rounders, Wicketkeepers, and Bowlers—with live stadium auctioneer commentary.
           </p>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-1 gap-2 shrink-0">
@@ -276,10 +276,8 @@
       <div class="lg:col-span-7 space-y-4">
         <div id="saleRevealCard" class="hidden rounded-xl p-4 shadow-lg flex flex-wrap items-center justify-between gap-3 border"></div>
 
-        <!-- BROADCAST STAGE CARD -->
         <div class="card-elevated rounded-2xl overflow-hidden">
           <div class="broadcast-hero text-white p-5 space-y-4">
-            <!-- 4-SET PROGRESS STRIP -->
             <div class="space-y-2 pb-3 border-b border-white/10">
               <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
                 <div class="flex items-center gap-2">
@@ -300,7 +298,6 @@
               </div>
             </div>
 
-            <!-- PLAYER PROFILE & CIRCULAR TIMER -->
             <div class="flex items-center justify-between gap-4">
               <div class="flex items-center gap-4 min-w-0">
                 <div id="playerPhotoBox" data-pid=""
@@ -334,7 +331,6 @@
             </div>
           </div>
 
-          <!-- BID TELEMETRY & CONTROLS -->
           <div class="p-5 space-y-3.5 bg-[#FCFBF7]">
             <div class="grid grid-cols-12 gap-3 bg-white border border-[#E2DAC6] rounded-xl p-4 items-center shadow-sm">
               <div class="col-span-5">
@@ -351,7 +347,6 @@
               </div>
             </div>
 
-            <!-- PER-LOT BID TRAIL -->
             <div id="bidTrailWrap" class="hidden flex items-center gap-1.5 overflow-x-auto pb-1 text-[11px] tabnum">
               <span class="text-[10px] uppercase tracking-wider font-bold text-[#7A7467] shrink-0 mr-1">Bid Trail:</span>
               <div id="bidTrailList" class="flex items-center gap-1.5"></div>
@@ -388,7 +383,6 @@
               </button>
             </div>
 
-            <!-- NEXT PLAYER ON DECK -->
             <div id="nextUpStrip" class="hidden pt-2.5 border-t border-[#EAE3D2] flex items-center justify-between text-[11px] text-[#5C6662] tabnum">
               <span><strong class="uppercase tracking-wider text-[#9C6316]">On Deck:</strong> <span id="nextUpName" class="font-semibold text-[#07261D]"></span></span>
               <span id="nextUpMeta" class="font-mono"></span>
@@ -396,7 +390,6 @@
           </div>
         </div>
 
-        <!-- AUCTION LEDGER -->
         <div class="card-surface rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EFE9DA] pb-2.5">
             <div class="flex items-center gap-1.5 text-xs">
@@ -417,7 +410,6 @@
         </div>
       </div>
 
-      <!-- RIGHT PANEL: FRANCHISES & PURSE TELEMETRY -->
       <div class="lg:col-span-5 card-surface rounded-2xl p-4 space-y-3 h-fit">
         <div class="flex items-center justify-between border-b border-[#EFE9DA] pb-2.5">
           <h3 class="text-xs font-bold uppercase tracking-[0.1em] text-[#07261D]">Franchises &amp; Squads</h3>
@@ -762,6 +754,32 @@
       4: "SET 4 · BOWLERS"
     };
 
+    const SPOKEN_SETS = {
+      1: "Set 1, Batters",
+      2: "Set 2, All-Rounders",
+      3: "Set 3, Wicketkeepers",
+      4: "Set 4, Bowlers"
+    };
+
+    const SPOKEN_TEAMS = {
+      CSK: "Chennai", MI: "Mumbai", RCB: "R C B", KKR: "Kolkata",
+      SRH: "Hyderabad", RR: "Rajasthan", DC: "Delhi", GT: "Gujarat",
+      LSG: "Lucknow", PBKS: "Punjab"
+    };
+
+    const SPOKEN_COUNTRIES = {
+      IND: "India", AUS: "Australia", RSA: "South Africa", ENG: "England",
+      NZ: "New Zealand", WI: "West Indies", SL: "Sri Lanka", AFG: "Afghanistan",
+      BAN: "Bangladesh", PAK: "Pakistan"
+    };
+
+    const SPOKEN_ROLES = {
+      "BATTER": "Batter",
+      "BOWLER": "Bowler",
+      "ALL-ROUNDER": "All-Rounder",
+      "WK-BATTER": "Wicketkeeper Batter"
+    };
+
     function getSetNumber(p) {
       if (p.role === "BATTER") return 1;
       if (p.role === "ALL-ROUNDER") return 2;
@@ -899,17 +917,25 @@
     let manageTeamsMode = false;
     let joinedAsTeam = false;
     let revealTimeout = null;
+    let lastGoingOnceKey = "";
+    let lastGoingTwiceKey = "";
     const openSquads = new Set([myId]);
     const photoCache = new Map();
 
+    // =========================================================
+    // CLEAR & ATTRACTIVE AUCTIONEER VOICE ENGINE
+    // =========================================================
     let voiceEnabled = storeGet("crikauction_voice") !== "off";
     let preferredVoice = null;
+    let speechTimer = null;
 
     function loadVoices() {
       if (!("speechSynthesis" in window)) return;
       const voices = window.speechSynthesis.getVoices();
       preferredVoice =
+        voices.find(v => v.lang === "en-IN" && v.name.toLowerCase().includes("google")) ||
         voices.find(v => v.lang === "en-IN") ||
+        voices.find(v => v.lang.startsWith("en-GB") && v.name.toLowerCase().includes("google")) ||
         voices.find(v => v.lang.startsWith("en-GB")) ||
         voices.find(v => v.lang.startsWith("en")) ||
         null;
@@ -931,29 +957,63 @@
       storeSet("crikauction_voice", voiceEnabled ? "on" : "off");
       updateVoiceButton();
       if (!voiceEnabled && "speechSynthesis" in window) {
+        if (speechTimer) clearTimeout(speechTimer);
         window.speechSynthesis.cancel();
       } else if (voiceEnabled) {
-        speakText("Auctioneer voice enabled.");
+        speakText("CrikAuction live voice is ready.");
       }
     };
 
+    function spokenTeam(code) {
+      const up = String(code || "").trim().toUpperCase();
+      return SPOKEN_TEAMS[up] || code;
+    }
+
     function speakMoney(lakhs) {
-      if (lakhs >= 100) {
-        const cr = (lakhs / 100).toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1");
-        return `${cr} crore`;
-      }
+      const cr = Math.floor(lakhs / 100);
+      const rem = lakhs % 100;
+      if (cr > 0 && rem > 0) return `${cr} crore ${rem} lakh`;
+      if (cr > 0) return `${cr} crore`;
       return `${lakhs} lakh`;
     }
 
-    function speakText(text) {
+    function speakPlayerIntro(player) {
+      const role = SPOKEN_ROLES[player.role] || "Player";
+      const country = SPOKEN_COUNTRIES[player.country] || player.country;
+      return `${player.name}, ${role} from ${country}, base price ${speakMoney(player.base)}.`;
+    }
+
+    function speakOutcome(room, prevIdx) {
+      const snap = room.lastSnapshot;
+      const pool = room.pool || [];
+      const soldPlayer = pool[snap?.prevIndex ?? prevIdx];
+      if (!soldPlayer) return "";
+      if (snap?.soldToUid && room.teams?.[snap.soldToUid]) {
+        const teamSpoken = spokenTeam(room.teams[snap.soldToUid].name);
+        return `Sold! ${soldPlayer.name} goes to ${teamSpoken} for ${speakMoney(snap.soldPrice)}!`;
+      }
+      return `No bids. ${soldPlayer.name} goes unsold.`;
+    }
+
+    function speakText(text, interrupt = true) {
       if (!voiceEnabled || !("speechSynthesis" in window) || !text) return;
       try {
-        window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        if (preferredVoice) utter.voice = preferredVoice;
-        utter.rate = 1.04;
-        utter.pitch = 1.0;
-        window.speechSynthesis.speak(utter);
+        if (!interrupt && window.speechSynthesis.speaking) return;
+        if (speechTimer) clearTimeout(speechTimer);
+        if (interrupt) window.speechSynthesis.cancel();
+
+        speechTimer = setTimeout(() => {
+          try {
+            const utter = new SpeechSynthesisUtterance(text);
+            if (preferredVoice) utter.voice = preferredVoice;
+            utter.rate = 0.96;
+            utter.pitch = 1.02;
+            utter.onstart = () => $("voiceIconOn").classList.add("animate-pulse");
+            utter.onend = () => $("voiceIconOn").classList.remove("animate-pulse");
+            utter.onerror = () => $("voiceIconOn").classList.remove("animate-pulse");
+            window.speechSynthesis.speak(utter);
+          } catch {}
+        }, interrupt ? 45 : 0);
       } catch {}
     }
 
@@ -1176,6 +1236,7 @@
 
     function disconnectRoom(noticeMsg = "") {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      if (speechTimer) clearTimeout(speechTimer);
       if (revealTimeout) clearTimeout(revealTimeout);
       if (roomUnsub) roomUnsub();
       if (timerInterval) clearInterval(timerInterval);
@@ -1480,6 +1541,8 @@
       joinedAsTeam = false;
       manageTeamsMode = false;
       soldTeamFilter = "ALL";
+      lastGoingOnceKey = "";
+      lastGoingTwiceKey = "";
       setRoomUrlAndStorage(code);
       $("hdrRoomCode").textContent = code;
       $("homeError").classList.add("hidden");
@@ -1510,33 +1573,37 @@
         if (currentRoomData.status === "live") {
           const curPlayer = pool[a?.index];
           if (prevStatus === "lobby" && curPlayer) {
-            const sName = SET_TITLES[getSetNumber(curPlayer)] || "Opening Set";
-            speakText(`Auction started. ${sName.replace("·", "")}. First player, ${curPlayer.name}, base price ${speakMoney(curPlayer.base)}.`);
+            const setLabel = currentRoomData.settings?.orderMode === "shuffled"
+              ? "Welcome to the Mega Auction!"
+              : `Welcome to the Mega Auction! Opening ${SPOKEN_SETS[getSetNumber(curPlayer)] || "Set 1"}.`;
+            speakText(`${setLabel} First player on stage: ${speakPlayerIntro(curPlayer)}`);
           } else if (prevStatus === "finished" && curPlayer) {
             $("saleRevealCard").classList.add("hidden");
-            speakText(`Sale undone. Re-opening ${curPlayer.name}, base price ${speakMoney(curPlayer.base)}.`);
+            speakText(`Final sale undone. Re-opening ${speakPlayerIntro(curPlayer)}`);
           } else if (prevIndex !== undefined && prevIndex > a?.index && curPlayer) {
             $("saleRevealCard").classList.add("hidden");
-            speakText(`Last lot undone. Re-opening ${curPlayer.name}, base price ${speakMoney(curPlayer.base)}.`);
+            speakText(`Last lot undone. Re-opening ${speakPlayerIntro(curPlayer)}`);
           } else if (prevIndex !== undefined && prevIndex < a?.index && curPlayer) {
             playSound("hammer");
             showSaleRevealBanner(currentRoomData, prevIndex);
             const prevPlayer = pool[prevIndex];
             const prevSet = prevPlayer ? getSetNumber(prevPlayer) : 0;
             const curSet = getSetNumber(curPlayer);
-            const setChangedText = curSet !== prevSet ? `Moving to ${SET_TITLES[curSet].replace("·", "")}. ` : "";
-            const outcomeSpeech = (a.lastEvent || "").replace("SOLD:", "Sold!").replace("UNSOLD:", "Unsold,");
-            speakText(`${outcomeSpeech}. ${setChangedText}Next player, ${curPlayer.name}, base price ${speakMoney(curPlayer.base)}.`);
+            const setChangedText = (currentRoomData.settings?.orderMode !== "shuffled" && curSet !== prevSet)
+              ? `Now entering ${SPOKEN_SETS[curSet]}. `
+              : "";
+            const outcomeSpeech = speakOutcome(currentRoomData, prevIndex);
+            speakText(`${outcomeSpeech} ${setChangedText}Next up: ${speakPlayerIntro(curPlayer)}`);
           } else if ((prevBidder !== a?.highestBidderId || prevBid !== a?.currentBid) && a?.highestBidderId) {
             playSound("bid");
-            speakText(`${a.highestBidderTeam}, ${speakMoney(a.currentBid)}`);
+            speakText(`${spokenTeam(a.highestBidderTeam)}, ${speakMoney(a.currentBid)}!`);
           } else if (prevPaused !== undefined && prevPaused !== a?.isPaused) {
-            speakText(a.isPaused ? "Auction paused." : "Auction resumed.");
+            speakText(a.isPaused ? "Auction paused." : "Auction resumed. Bidding is open.");
           }
         } else if (prevStatus === "live" && currentRoomData.status === "finished") {
           playSound("hammer");
-          const outcomeSpeech = (a?.lastEvent || "").replace("SOLD:", "Sold!").replace("UNSOLD:", "Unsold,");
-          speakText(`${outcomeSpeech}. The Mega Auction is now complete.`);
+          const outcomeSpeech = speakOutcome(currentRoomData, prevIndex);
+          speakText(`${outcomeSpeech} Ladies and gentlemen, the Mega Auction is now complete.`);
         }
 
         renderRoom(currentRoomData);
@@ -1634,7 +1701,6 @@
         $("nextSlabText").textContent = a.highestBidderId ? `+${formatMoney(calcIncrement(a.currentBid))}` : "Base";
         $("lastEventText").textContent = a.lastEvent || "";
 
-        // PER-LOT BID TRAIL
         const trail = a.bidTrail || [];
         $("bidTrailWrap").classList.toggle("hidden", trail.length === 0);
         $("bidTrailList").innerHTML = trail.map((b, i) => `
@@ -1645,7 +1711,6 @@
           </span>
         `).join('<span class="text-[#A8A08D]">←</span>');
 
-        // NEXT PLAYER ON DECK
         const nextUp = pool[a.index + 1];
         $("nextUpStrip").classList.toggle("hidden", !nextUp);
         if (nextUp) {
@@ -1948,6 +2013,17 @@
       const ring = $("timerRing");
       ring.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - pct / 100));
       ring.setAttribute("stroke", a.isPaused ? "#95B2A6" : sec <= 3 ? "#EF4444" : "#E0A44A");
+
+      if (!a.isPaused && a.highestBidderId) {
+        const key = `${a.index}_${a.currentBid}`;
+        if (sec === 3 && lastGoingOnceKey !== key) {
+          lastGoingOnceKey = key;
+          speakText("Going once!", false);
+        } else if (sec === 1 && lastGoingTwiceKey !== key) {
+          lastGoingTwiceKey = key;
+          speakText("Going twice!", false);
+        }
+      }
 
       const overdue = !a.isPaused && a.endsAt > 0 && (serverNow() - a.endsAt);
       const shouldResolve = (room.hostId === myId && overdue > 800) || (overdue > 3000);
