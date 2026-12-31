@@ -43,6 +43,7 @@
 </head>
 <body class="bg-[#F2EDE0] text-[#18221F] min-h-screen font-sans antialiased flex flex-col">
 
+  <!-- TOP NAVIGATION BAR -->
   <header class="bg-[#07261D] text-white border-b border-[#144738] sticky top-0 z-30 shadow-md">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3">
@@ -105,14 +106,14 @@
 
   <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 flex-1">
 
-    <!-- 1. HOME SCREEN -->
-    <section id="screenHome" class="max-w-4xl mx-auto mt-2 space-y-5">
+    <!-- 1A. LANDING PAGE -->
+    <section id="screenHome" class="max-w-3xl mx-auto mt-2 space-y-5">
       <div class="broadcast-hero rounded-2xl p-6 sm:p-8 text-white shadow-lg border border-[#184E3E] flex flex-wrap items-center justify-between gap-4">
-        <div class="max-w-xl">
+        <div class="max-w-lg">
           <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E0A44A]">Live Multiplayer &amp; AI Cricket Draft</div>
           <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-1.5 leading-tight">Build Your Championship Squad</h2>
           <p class="text-[#C3D5CD] text-xs sm:text-sm mt-2 leading-relaxed">
-            Compete against friends and smart AI franchises across 4 role sets—Batters, All-Rounders, Wicketkeepers, and Bowlers—with live stadium auctioneer commentary.
+            Host a live auction room with friends and smart AI franchises across 4 role sets—Batters, All-Rounders, Wicketkeepers, and Bowlers—with real-time auctioneer voice.
           </p>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-1 gap-2 shrink-0">
@@ -127,96 +128,168 @@
         </div>
       </div>
 
-      <div class="card-elevated rounded-2xl p-5 sm:p-7 space-y-6">
-        <div class="space-y-3 pb-5 border-b border-[#EAE3D2]">
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Owner Name</label>
-              <input id="inputOwner" type="text" maxlength="18" placeholder="Enter your name"
-                class="w-full px-3.5 py-2.5 rounded-lg bg-[#FCFBF7] border border-[#D4CCB5] text-[#18221F] text-sm focus:outline-none focus:border-[#07261D]" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Franchise Code</label>
-              <div class="flex items-center gap-2.5">
-                <div id="inputTeamLogoPreview" class="shrink-0"></div>
-                <input id="inputTeam" type="text" maxlength="16" placeholder="e.g. CSK, MI, RCB"
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#FCFBF7] border border-[#D4CCB5] text-[#18221F] text-sm uppercase font-bold tracking-wide focus:outline-none focus:border-[#07261D]" />
-              </div>
-            </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <button id="goCreateBtn" type="button"
+          class="card-almanac rounded-2xl p-6 text-left hover:border-[#B86E14] hover:shadow-lg transition group space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-[#FBF4E4] border border-[#E6D0A7] text-[#B86E14] flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
           </div>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-[#07261D] group-hover:text-[#B86E14] transition">Host New Auction</h3>
+            <p class="text-xs text-[#5C6662] mt-1 leading-relaxed">Create a new room, set purse and squad rules, add optional AI teams, and invite friends.</p>
+          </div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#B86E14] pt-1">Create Room →</div>
+        </button>
 
-          <div class="flex flex-wrap items-center gap-1.5 pt-1">
-            <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7A7467] mr-1">Franchises:</span>
-            <div id="quickTeamChips" class="flex flex-wrap gap-1.5"></div>
+        <button id="goJoinBtn" type="button"
+          class="card-elevated border-t-[3px] border-t-[#07261D] rounded-2xl p-6 text-left hover:border-[#07261D] hover:shadow-lg transition group space-y-3">
+          <div class="w-11 h-11 rounded-xl bg-[#EAF3EE] border border-[#C6DFD1] text-[#07261D] flex items-center justify-center">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15m3 0l3-3m0 0l-3-3m3 3H9" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-xl font-bold text-[#07261D]">Join Existing Room</h3>
+            <p class="text-xs text-[#5C6662] mt-1 leading-relaxed">Already have a 6-character room code from your host? Enter it and pick your franchise.</p>
+          </div>
+          <div class="text-xs font-bold uppercase tracking-wider text-[#07261D] pt-1">Join Room →</div>
+        </button>
+      </div>
+
+      <p id="homeNotice" class="text-[#991B1B] bg-[#FEE2E2] border border-[#FECACA] rounded-lg px-3 py-2 text-xs font-semibold text-center hidden"></p>
+    </section>
+
+    <!-- 1B. CREATE ROOM PAGE -->
+    <section id="screenCreate" class="hidden max-w-xl mx-auto mt-3 card-almanac rounded-2xl p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between border-b border-[#E5DEC9] pb-4">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#9C6316]">Host Setup</div>
+          <h2 class="font-serif text-2xl font-bold text-[#07261D]">Create Auction Room</h2>
+        </div>
+        <button id="backFromCreateBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#18221F] text-xs font-semibold transition">
+          ← Back
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Your Name</label>
+            <input id="createOwner" type="text" maxlength="18" placeholder="Enter your name"
+              class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#D4CCB5] text-[#18221F] text-sm focus:outline-none focus:border-[#07261D]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Franchise Code</label>
+            <div class="flex items-center gap-2">
+              <div id="createTeamLogo" class="shrink-0"></div>
+              <input id="createTeam" type="text" maxlength="16" placeholder="e.g. CSK"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#D4CCB5] text-[#18221F] text-sm uppercase font-bold tracking-wide focus:outline-none focus:border-[#07261D]" />
+            </div>
           </div>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-5">
-          <div class="bg-[#FAF7F0] p-5 rounded-xl border border-[#E2DAC6] border-t-[3px] border-t-[#B86E14] space-y-4">
-            <div>
-              <h3 class="font-serif font-bold text-lg text-[#07261D]">Host New Room</h3>
-              <p class="text-xs text-[#6B7470] mt-0.5">Configure budget, squad limits, and auction order.</p>
-            </div>
-            <div class="grid grid-cols-2 gap-2.5 text-xs">
-              <div>
-                <label class="text-[#4E5955] font-semibold">Purse (Cr)</label>
-                <input id="setPurse" type="number" value="100" min="20" max="300"
-                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum" />
-              </div>
-              <div>
-                <label class="text-[#4E5955] font-semibold">Max Squad</label>
-                <input id="setSquad" type="number" value="15" min="5" max="25"
-                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum" />
-              </div>
-              <div>
-                <label class="text-[#4E5955] font-semibold">Max Overseas</label>
-                <input id="setOverseas" type="number" value="5" min="1" max="10"
-                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum" />
-              </div>
-              <div>
-                <label class="text-[#4E5955] font-semibold">Timer (sec)</label>
-                <input id="setTimer" type="number" value="12" min="5" max="30"
-                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum" />
-              </div>
-              <div>
-                <label class="text-[#4E5955] font-semibold">Pool Size</label>
-                <select id="setLots" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F]">
-                  <option value="30">30 Lots</option>
-                  <option value="60">60 Lots</option>
-                  <option value="100">100 Lots</option>
-                  <option value="150">150 Lots</option>
-                  <option value="250" selected>250 Lots (All)</option>
-                </select>
-              </div>
-              <div>
-                <label class="text-[#4E5955] font-semibold">Order</label>
-                <select id="setOrder" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F]">
-                  <option value="sets" selected>By Role Sets</option>
-                  <option value="shuffled">Full Shuffle</option>
-                </select>
-              </div>
-            </div>
-            <button id="createRoomBtn"
-              class="w-full py-2.5 rounded-lg bg-[#B86E14] hover:bg-[#9C5C0E] text-white font-semibold text-sm transition shadow-sm">
-              Create Auction Room
-            </button>
-          </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7A7467] mr-1">Pick:</span>
+          <div id="createChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
 
-          <div class="bg-[#FAF7F0] p-5 rounded-xl border border-[#E2DAC6] border-t-[3px] border-t-[#07261D] flex flex-col justify-between space-y-4">
-            <div>
-              <h3 class="font-serif font-bold text-lg text-[#07261D]">Join Existing Room</h3>
-              <p class="text-xs text-[#6B7470] mt-0.5">Enter the 6-character room code from your host.</p>
-              <input id="inputJoinCode" type="text" maxlength="6" placeholder="ABC123"
-                class="w-full mt-5 px-3 py-3 rounded-lg bg-white border border-[#D4CCB5] text-[#07261D] uppercase font-mono text-center tracking-[0.28em] text-xl font-bold focus:outline-none focus:border-[#07261D]" />
-            </div>
-            <button id="joinRoomBtn"
-              class="w-full py-2.5 rounded-lg bg-[#07261D] hover:bg-[#104233] text-white font-semibold text-sm transition shadow-sm">
-              Join Room
-            </button>
+        <div class="bg-[#F8F5EC] p-4 rounded-xl border border-[#DFD7C1] grid grid-cols-2 gap-3 text-xs">
+          <div>
+            <label class="text-[#4E5955] font-semibold">Purse (Cr)</label>
+            <input id="setPurse" type="number" value="100" min="20" max="300"
+              class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum" />
+          </div>
+          <div>
+            <label class="text-[#4E5955] font-semibold">Max Squad</label>
+            <input id="setSquad" type="number" value="15" min="5" max="25"
+              class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum" />
+          </div>
+          <div>
+            <label class="text-[#4E5955] font-semibold">Max Overseas</label>
+            <input id="setOverseas" type="number" value="5" min="1" max="10"
+              class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum" />
+          </div>
+          <div>
+            <label class="text-[#4E5955] font-semibold">Timer (sec)</label>
+            <input id="setTimer" type="number" value="12" min="5" max="30"
+              class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum" />
+          </div>
+          <div>
+            <label class="text-[#4E5955] font-semibold">Pool Size</label>
+            <select id="setLots" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F]">
+              <option value="30">30 Lots</option>
+              <option value="60">60 Lots</option>
+              <option value="100">100 Lots</option>
+              <option value="150">150 Lots</option>
+              <option value="250" selected>250 Lots (All)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[#4E5955] font-semibold">Auction Order</label>
+            <select id="setOrder" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F]">
+              <option value="sets" selected>By Role Sets</option>
+              <option value="shuffled">Full Shuffle</option>
+            </select>
           </div>
         </div>
 
-        <p id="homeError" class="text-[#991B1B] bg-[#FEE2E2] border border-[#FECACA] rounded-lg px-3 py-2 text-xs font-semibold text-center hidden"></p>
+        <button id="createRoomBtn"
+          class="w-full py-3 rounded-xl bg-[#B86E14] hover:bg-[#9C5C0E] text-white font-bold text-sm tracking-wide transition shadow-sm">
+          Create Auction Room
+        </button>
+
+        <p id="createError" class="text-[#991B1B] bg-[#FEE2E2] border border-[#FECACA] rounded-lg px-3 py-2 text-xs font-semibold text-center hidden"></p>
+      </div>
+    </section>
+
+    <!-- 1C. JOIN ROOM PAGE -->
+    <section id="screenJoin" class="hidden max-w-xl mx-auto mt-3 card-elevated border-t-[3px] border-t-[#07261D] rounded-2xl p-6 sm:p-7 space-y-5">
+      <div class="flex items-center justify-between border-b border-[#E5DEC9] pb-4">
+        <div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.12em] text-[#146C43]">Franchise Entry</div>
+          <h2 class="font-serif text-2xl font-bold text-[#07261D]">Join Auction Room</h2>
+        </div>
+        <button id="backFromJoinBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#18221F] text-xs font-semibold transition">
+          ← Back
+        </button>
+      </div>
+
+      <div class="space-y-4">
+        <div>
+          <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Room Code</label>
+          <input id="inputJoinCode" type="text" maxlength="6" placeholder="ABC123"
+            class="w-full px-3 py-3 rounded-xl bg-[#FAF7F0] border-2 border-[#D4CCB5] text-[#07261D] uppercase font-mono text-center tracking-[0.3em] text-2xl font-bold focus:outline-none focus:border-[#07261D]" />
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Your Name</label>
+            <input id="joinOwner" type="text" maxlength="18" placeholder="Enter your name"
+              class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#D4CCB5] text-[#18221F] text-sm focus:outline-none focus:border-[#07261D]" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Franchise Code</label>
+            <div class="flex items-center gap-2">
+              <div id="joinTeamLogo" class="shrink-0"></div>
+              <input id="joinTeam" type="text" maxlength="16" placeholder="e.g. MI"
+                class="w-full px-3.5 py-2.5 rounded-lg bg-white border border-[#D4CCB5] text-[#18221F] text-sm uppercase font-bold tracking-wide focus:outline-none focus:border-[#07261D]" />
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-[0.08em] text-[#7A7467] mr-1">Pick:</span>
+          <div id="joinChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <button id="joinRoomBtn"
+          class="w-full py-3 rounded-xl bg-[#07261D] hover:bg-[#104233] text-white font-bold text-sm tracking-wide transition shadow-sm">
+          Join Auction Room
+        </button>
+
+        <p id="joinError" class="text-[#991B1B] bg-[#FEE2E2] border border-[#FECACA] rounded-lg px-3 py-2 text-xs font-semibold text-center hidden"></p>
       </div>
     </section>
 
@@ -1003,11 +1076,14 @@
       } catch {}
     }
 
+    const ALL_SCREENS = ["screenHome", "screenCreate", "screenJoin", "screenLobby", "screenLive", "screenFinished"];
     function showScreen(name) {
-      ["screenHome", "screenLobby", "screenLive", "screenFinished"].forEach(id => $(id).classList.toggle("hidden", id !== name));
-      $("headerInfo").classList.toggle("hidden", name === "screenHome");
+      ALL_SCREENS.forEach(id => $(id).classList.toggle("hidden", id !== name));
+      $("headerInfo").classList.toggle("hidden", name === "screenHome" || name === "screenCreate" || name === "screenJoin");
+      if (name === "screenCreate") refreshTeamUI("create");
+      if (name === "screenJoin") refreshTeamUI("join");
     }
-    function showHomeError(msg) { const el = $("homeError"); el.textContent = msg; el.classList.remove("hidden"); }
+    function showPageError(elId, msg) { const el = $(elId); el.textContent = msg; el.classList.remove("hidden"); }
 
     function setRoomUrlAndStorage(code) {
       if (code) {
@@ -1029,13 +1105,21 @@
       manageTeamsMode = false; joinedAsTeam = false; soldTeamFilter = "ALL";
       setRoomUrlAndStorage(null);
       showScreen("screenHome");
-      if (noticeMsg) showHomeError(noticeMsg);
+      if (noticeMsg) showPageError("homeNotice", noticeMsg);
     }
 
+    // SEPARATE CREATE / JOIN PAGE NAVIGATION & SHARED PROFILE SYNC
     const IPL_TEAMS = ["CSK", "MI", "RCB", "KKR", "SRH", "RR", "DC", "GT", "LSG", "PBKS"];
-    function renderQuickTeamChips() {
-      const selected = $("inputTeam").value.trim().toUpperCase();
-      $("quickTeamChips").innerHTML = IPL_TEAMS.map(t => `
+    const savedName = storeGet("crikauction_owner") || "";
+    const savedTeam = storeGet("crikauction_team") || "";
+    if (savedName) { $("createOwner").value = savedName; $("joinOwner").value = savedName; }
+    if (savedTeam) { $("createTeam").value = savedTeam; $("joinTeam").value = savedTeam; }
+
+    function refreshTeamUI(prefix) {
+      const input = $(`${prefix}Team`);
+      const selected = input.value.trim().toUpperCase();
+      $(`${prefix}TeamLogo`).innerHTML = renderTeamLogo(selected || "CR", 36);
+      $(`${prefix}Chips`).innerHTML = IPL_TEAMS.map(t => `
         <button type="button" data-qteam="${t}"
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold border transition ${
             selected === t ? "bg-[#07261D] text-white border-[#07261D] shadow-sm" : "bg-[#F4EFE3] hover:bg-[#EAE2CE] text-[#18221F] border-[#DDD4BC]"
@@ -1043,10 +1127,38 @@
           ${renderTeamLogo(t, 17)}<span>${t}</span>
         </button>`).join("");
     }
-    function refreshTeamPreview() { $("inputTeamLogoPreview").innerHTML = renderTeamLogo($("inputTeam").value || "CR", 36); renderQuickTeamChips(); }
-    refreshTeamPreview();
-    $("inputTeam").addEventListener("input", refreshTeamPreview);
-    $("quickTeamChips").onclick = (e) => { const btn = e.target.closest("[data-qteam]"); if (btn) { $("inputTeam").value = btn.dataset.qteam; refreshTeamPreview(); } };
+    refreshTeamUI("create");
+    refreshTeamUI("join");
+
+    ["create", "join"].forEach(prefix => {
+      $(`${prefix}Owner`).addEventListener("input", () => {
+        const val = $(`${prefix}Owner`).value;
+        storeSet("crikauction_owner", val);
+        const other = prefix === "create" ? "join" : "create";
+        $(`${other}Owner`).value = val;
+      });
+      $(`${prefix}Team`).addEventListener("input", () => {
+        const val = $(`${prefix}Team`).value;
+        storeSet("crikauction_team", val);
+        refreshTeamUI(prefix);
+        const other = prefix === "create" ? "join" : "create";
+        $(`${other}Team`).value = val;
+      });
+      $(`${prefix}Chips`).onclick = (e) => {
+        const btn = e.target.closest("[data-qteam]");
+        if (!btn) return;
+        $(`${prefix}Team`).value = btn.dataset.qteam;
+        storeSet("crikauction_team", btn.dataset.qteam);
+        const other = prefix === "create" ? "join" : "create";
+        $(`${other}Team`).value = btn.dataset.qteam;
+        refreshTeamUI(prefix);
+      };
+    });
+
+    $("goCreateBtn").onclick = () => { $("homeNotice").classList.add("hidden"); $("createError").classList.add("hidden"); showScreen("screenCreate"); };
+    $("goJoinBtn").onclick = () => { $("homeNotice").classList.add("hidden"); $("joinError").classList.add("hidden"); showScreen("screenJoin"); };
+    $("backFromCreateBtn").onclick = () => showScreen("screenHome");
+    $("backFromJoinBtn").onclick = () => showScreen("screenHome");
 
     document.querySelectorAll(".ledger-tab-btn").forEach(btn => {
       btn.onclick = () => { activeLedgerTab = btn.dataset.ledgertab; if (currentRoomData) renderRoom(currentRoomData); };
@@ -1229,8 +1341,8 @@
     };
 
     $("createRoomBtn").onclick = async () => {
-      const owner = $("inputOwner").value.trim(), teamName = $("inputTeam").value.trim().toUpperCase();
-      if (!owner || !teamName) return showHomeError("Please enter your name and franchise code.");
+      const owner = $("createOwner").value.trim(), teamName = $("createTeam").value.trim().toUpperCase();
+      if (!owner || !teamName) return showPageError("createError", "Please enter your name and franchise code.");
       const btn = $("createRoomBtn"); btn.disabled = true; btn.textContent = "Creating...";
       try {
         const purseCr = Math.max(20, Math.min(300, Number($("setPurse").value) || 100));
@@ -1249,25 +1361,25 @@
           auction: { index: 0, currentBid: shuffledPool[0].base, highestBidderId: null, highestBidderTeam: null, endsAt: 0, isPaused: false, pausedRemainingMs: timerSec * 1000, lastEvent: "Room created" }
         });
         enterRoom(code); showToast(`Room ${code} created`);
-      } catch (err) { showHomeError("Error: " + (err?.message || "Could not create room.")); }
+      } catch (err) { showPageError("createError", "Error: " + (err?.message || "Could not create room.")); }
       finally { btn.disabled = false; btn.textContent = "Create Auction Room"; }
     };
 
     $("joinRoomBtn").onclick = async () => {
-      const owner = $("inputOwner").value.trim(), teamName = $("inputTeam").value.trim().toUpperCase(), code = $("inputJoinCode").value.trim().toUpperCase();
-      if (!owner || !teamName || code.length < 4) return showHomeError("Enter your name, franchise code, and valid 6-character room code.");
+      const owner = $("joinOwner").value.trim(), teamName = $("joinTeam").value.trim().toUpperCase(), code = $("inputJoinCode").value.trim().toUpperCase();
+      if (!owner || !teamName || code.length < 4) return showPageError("joinError", "Enter room code, your name, and franchise code.");
       const btn = $("joinRoomBtn"); btn.disabled = true; btn.textContent = "Joining...";
       try {
         const snap = await get(ref(db, `rooms/${code}`));
-        if (!snap.exists()) return showHomeError("Room not found. Verify the room code.");
+        if (!snap.exists()) return showPageError("joinError", "Room not found. Verify the room code.");
         const room = snap.val();
         if (!room.teams?.[myId]) {
-          if (room.status !== "lobby") return showHomeError("Auction has already started.");
+          if (room.status !== "lobby") return showPageError("joinError", "Auction has already started.");
           await set(ref(db, `rooms/${code}/teams/${myId}`), { name: teamName, owner, purse: room.settings.purseLakhs, overseasCount: 0 });
         }
         enterRoom(code); showToast(`Joined room ${code}`);
-      } catch (err) { showHomeError("Error: " + (err?.message || "Could not join room.")); }
-      finally { btn.disabled = false; btn.textContent = "Join Room"; }
+      } catch (err) { showPageError("joinError", "Error: " + (err?.message || "Could not join room.")); }
+      finally { btn.disabled = false; btn.textContent = "Join Auction Room"; }
     };
 
     $("leaveRoomBtn").onclick = async () => {
@@ -1302,7 +1414,8 @@
       lastGoingOnceKey = ""; lastGoingTwiceKey = ""; aiNextBidAt = Date.now() + 1800;
       setRoomUrlAndStorage(code);
       $("hdrRoomCode").textContent = code;
-      $("homeError").classList.add("hidden"); $("saleRevealCard").classList.add("hidden");
+      $("homeNotice").classList.add("hidden"); $("createError").classList.add("hidden"); $("joinError").classList.add("hidden");
+      $("saleRevealCard").classList.add("hidden");
 
       if (roomUnsub) roomUnsub();
       roomUnsub = onValue(ref(db, `rooms/${code}`), (snap) => {
@@ -1715,11 +1828,21 @@
       if (urlCode) $("inputJoinCode").value = savedCode.slice(0, 6);
       try {
         const snap = await get(ref(db, `rooms/${savedCode}`));
-        if (!snap.exists()) { storeDel("crikauction_active_room"); return; }
+        if (!snap.exists()) {
+          storeDel("crikauction_active_room");
+          if (urlCode) showScreen("screenJoin");
+          return;
+        }
         const room = snap.val();
-        if (room.teams?.[myId]) enterRoom(savedCode);
-        else if (!urlCode) storeDel("crikauction_active_room");
-      } catch {}
+        if (room.teams?.[myId]) {
+          enterRoom(savedCode);
+        } else {
+          if (!urlCode) storeDel("crikauction_active_room");
+          if (urlCode) showScreen("screenJoin");
+        }
+      } catch {
+        if (urlCode) showScreen("screenJoin");
+      }
     })();
   </script>
 </body>
