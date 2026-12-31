@@ -29,31 +29,16 @@
     }
   </script>
   <style>
-    html, body {
-      overscroll-behavior-y: contain;
-      -webkit-tap-highlight-color: transparent;
-    }
-    button {
-      touch-action: manipulation;
-      user-select: none;
-    }
+    html, body { overscroll-behavior-y: contain; -webkit-tap-highlight-color: transparent; }
+    button { touch-action: manipulation; user-select: none; }
     .tabnum { font-variant-numeric: tabular-nums; }
     .broadcast-hero {
       background:
         repeating-linear-gradient(-45deg, rgba(255,255,255,0.024) 0px, rgba(255,255,255,0.024) 10px, transparent 10px, transparent 20px),
         linear-gradient(135deg, #07261D 0%, #0C3A2C 55%, #051A14 100%);
     }
-    .card-elevated {
-      background: #FFFFFF;
-      border: 1px solid #E2DAC6;
-      box-shadow: 0 6px 24px rgba(7, 38, 29, 0.06);
-    }
-    .card-almanac {
-      background: #FCFBF7;
-      border: 1px solid #E2DAC6;
-      border-top: 3px solid #B86E14;
-      box-shadow: 0 6px 24px rgba(7, 38, 29, 0.06);
-    }
+    .card-elevated { background: #FFFFFF; border: 1px solid #E2DAC6; box-shadow: 0 6px 24px rgba(7, 38, 29, 0.06); }
+    .card-almanac { background: #FCFBF7; border: 1px solid #E2DAC6; border-top: 3px solid #B86E14; box-shadow: 0 6px 24px rgba(7, 38, 29, 0.06); }
   </style>
 </head>
 <body class="bg-[#F2EDE0] text-[#18221F] min-h-screen font-sans antialiased flex flex-col">
@@ -121,14 +106,14 @@
 
   <main class="max-w-7xl w-full mx-auto p-4 sm:p-6 flex-1">
 
-    <!-- 1. HOME / CREATE OR JOIN SCREEN -->
+    <!-- 1. HOME SCREEN -->
     <section id="screenHome" class="max-w-4xl mx-auto mt-2 space-y-5">
       <div class="broadcast-hero rounded-2xl p-6 sm:p-8 text-white shadow-lg border border-[#184E3E] flex flex-wrap items-center justify-between gap-4">
         <div class="max-w-xl">
-          <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E0A44A]">Live Multiplayer Cricket Draft</div>
+          <div class="text-[10px] font-bold uppercase tracking-[0.16em] text-[#E0A44A]">Live Multiplayer &amp; AI Cricket Draft</div>
           <h2 class="font-serif text-2xl sm:text-4xl font-bold text-white mt-1.5 leading-tight">Build Your Championship Squad</h2>
           <p class="text-[#C3D5CD] text-xs sm:text-sm mt-2 leading-relaxed">
-            Real-time synchronized bidding across 4 role sets—Batters, All-Rounders, Wicketkeepers, and Bowlers—with live stadium auctioneer commentary.
+            Compete against friends and smart AI franchises across 4 role sets—Batters, All-Rounders, Wicketkeepers, and Bowlers—with live stadium auctioneer commentary.
           </p>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-1 gap-2 shrink-0">
@@ -137,8 +122,8 @@
             <div class="font-mono font-bold text-sm text-white tabnum">250 Players</div>
           </div>
           <div class="px-3.5 py-2 rounded-lg bg-black/25 border border-white/10">
-            <div class="text-[10px] uppercase tracking-wider text-[#95B2A6]">Format</div>
-            <div class="font-mono font-bold text-sm text-[#E0A44A] tabnum">4 Role Sets</div>
+            <div class="text-[10px] uppercase tracking-wider text-[#95B2A6]">Opponents</div>
+            <div class="font-mono font-bold text-sm text-[#E0A44A] tabnum">Friends + AI</div>
           </div>
         </div>
       </div>
@@ -149,14 +134,14 @@
             <div>
               <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Owner Name</label>
               <input id="inputOwner" type="text" maxlength="18" placeholder="Enter your name"
-                class="w-full px-3.5 py-2.5 rounded-lg bg-[#FCFBF7] border border-[#D4CCB5] text-[#18221F] text-sm focus:outline-none focus:border-[#07261D] focus:ring-2 focus:ring-[#07261D]/10 transition" />
+                class="w-full px-3.5 py-2.5 rounded-lg bg-[#FCFBF7] border border-[#D4CCB5] text-[#18221F] text-sm focus:outline-none focus:border-[#07261D]" />
             </div>
             <div>
               <label class="block text-[11px] font-bold uppercase tracking-[0.08em] text-[#4E5955] mb-1.5">Franchise Code</label>
               <div class="flex items-center gap-2.5">
                 <div id="inputTeamLogoPreview" class="shrink-0"></div>
                 <input id="inputTeam" type="text" maxlength="16" placeholder="e.g. CSK, MI, RCB"
-                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#FCFBF7] border border-[#D4CCB5] text-[#18221F] text-sm uppercase font-bold tracking-wide focus:outline-none focus:border-[#07261D] focus:ring-2 focus:ring-[#07261D]/10 transition" />
+                  class="w-full px-3.5 py-2.5 rounded-lg bg-[#FCFBF7] border border-[#D4CCB5] text-[#18221F] text-sm uppercase font-bold tracking-wide focus:outline-none focus:border-[#07261D]" />
               </div>
             </div>
           </div>
@@ -177,26 +162,26 @@
               <div>
                 <label class="text-[#4E5955] font-semibold">Purse (Cr)</label>
                 <input id="setPurse" type="number" value="100" min="20" max="300"
-                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum focus:outline-none focus:border-[#07261D]" />
+                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum" />
               </div>
               <div>
                 <label class="text-[#4E5955] font-semibold">Max Squad</label>
                 <input id="setSquad" type="number" value="15" min="5" max="25"
-                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum focus:outline-none focus:border-[#07261D]" />
+                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum" />
               </div>
               <div>
                 <label class="text-[#4E5955] font-semibold">Max Overseas</label>
                 <input id="setOverseas" type="number" value="5" min="1" max="10"
-                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum focus:outline-none focus:border-[#07261D]" />
+                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum" />
               </div>
               <div>
                 <label class="text-[#4E5955] font-semibold">Timer (sec)</label>
                 <input id="setTimer" type="number" value="12" min="5" max="30"
-                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum focus:outline-none focus:border-[#07261D]" />
+                  class="w-full mt-1 px-2.5 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] tabnum" />
               </div>
               <div>
                 <label class="text-[#4E5955] font-semibold">Pool Size</label>
-                <select id="setLots" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] focus:outline-none focus:border-[#07261D]">
+                <select id="setLots" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F]">
                   <option value="30">30 Lots</option>
                   <option value="60">60 Lots</option>
                   <option value="100">100 Lots</option>
@@ -206,7 +191,7 @@
               </div>
               <div>
                 <label class="text-[#4E5955] font-semibold">Order</label>
-                <select id="setOrder" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F] focus:outline-none focus:border-[#07261D]">
+                <select id="setOrder" class="w-full mt-1 px-2 py-1.5 rounded-md bg-white border border-[#D4CCB5] text-[#18221F]">
                   <option value="sets" selected>By Role Sets</option>
                   <option value="shuffled">Full Shuffle</option>
                 </select>
@@ -223,7 +208,7 @@
               <h3 class="font-serif font-bold text-lg text-[#07261D]">Join Existing Room</h3>
               <p class="text-xs text-[#6B7470] mt-0.5">Enter the 6-character room code from your host.</p>
               <input id="inputJoinCode" type="text" maxlength="6" placeholder="ABC123"
-                class="w-full mt-5 px-3 py-3 rounded-lg bg-white border border-[#D4CCB5] text-[#07261D] uppercase font-mono text-center tracking-[0.28em] text-xl font-bold focus:outline-none focus:border-[#07261D] focus:ring-2 focus:ring-[#07261D]/10 transition" />
+                class="w-full mt-5 px-3 py-3 rounded-lg bg-white border border-[#D4CCB5] text-[#07261D] uppercase font-mono text-center tracking-[0.28em] text-xl font-bold focus:outline-none focus:border-[#07261D]" />
             </div>
             <button id="joinRoomBtn"
               class="w-full py-2.5 rounded-lg bg-[#07261D] hover:bg-[#104233] text-white font-semibold text-sm transition shadow-sm">
@@ -251,11 +236,18 @@
       </div>
 
       <div>
-        <div class="flex items-center justify-between mb-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
           <h3 class="text-xs font-bold uppercase tracking-[0.08em] text-[#4E5955]">
             Registered Franchises (<span id="lobbyCount" class="tabnum">0</span>)
           </h3>
-          <span id="hostLobbyHint" class="hidden text-[11px] text-[#7A7467]">Host controls enabled</span>
+          <div id="hostAiBtns" class="hidden flex flex-wrap gap-1.5">
+            <button id="addOneAiBtn" type="button" class="px-2.5 py-1 rounded-md bg-[#FBF4E4] hover:bg-[#F3E5C2] border border-[#E6D0A7] text-[#8F5810] text-[11px] font-bold transition">
+              + Add AI Team
+            </button>
+            <button id="fillAiTeamsBtn" type="button" class="px-2.5 py-1 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#07261D] text-[11px] font-bold transition">
+              Fill to 8 Teams
+            </button>
+          </div>
         </div>
         <div id="lobbyTeamsList" class="grid sm:grid-cols-2 gap-2.5"></div>
       </div>
@@ -451,7 +443,7 @@
   </main>
 
   <footer class="border-t border-[#E2DAC6] bg-[#FAF7F0] py-3 px-4 text-center text-[11px] text-[#6B7470]">
-    CrikAuction · Real-Time Multiplayer Cricket Auction
+    CrikAuction · Real-Time Multiplayer &amp; AI Cricket Auction
   </footer>
 
   <!-- IN-APP CONFIRMATION MODAL -->
@@ -472,7 +464,6 @@
     </div>
   </div>
 
-  <!-- TOAST NOTIFICATION -->
   <div id="appToast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#07261D] text-white border border-[#E0A44A] shadow-xl text-xs font-semibold tracking-wide"></div>
 
   <script type="module">
@@ -494,293 +485,280 @@
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
 
-    const BASE_PLAYERS = [
-      { id: 1, name: "Virat Kohli", role: "BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 2, name: "Jasprit Bumrah", role: "BOWLER", country: "IND", overseas: false, base: 200 },
-      { id: 3, name: "Rohit Sharma", role: "BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 4, name: "Suryakumar Yadav", role: "BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 5, name: "Hardik Pandya", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 200 },
-      { id: 6, name: "Rishabh Pant", role: "WK-BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 7, name: "Shubman Gill", role: "BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 8, name: "Yashasvi Jaiswal", role: "BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 9, name: "Shreyas Iyer", role: "BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 10, name: "KL Rahul", role: "WK-BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 11, name: "Sanju Samson", role: "WK-BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 12, name: "Ravindra Jadeja", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 200 },
-      { id: 13, name: "Axar Patel", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 200 },
-      { id: 14, name: "Kuldeep Yadav", role: "BOWLER", country: "IND", overseas: false, base: 200 },
-      { id: 15, name: "Arshdeep Singh", role: "BOWLER", country: "IND", overseas: false, base: 200 },
-      { id: 16, name: "Pat Cummins", role: "BOWLER", country: "AUS", overseas: true, base: 200 },
-      { id: 17, name: "Travis Head", role: "BATTER", country: "AUS", overseas: true, base: 200 },
-      { id: 18, name: "Rashid Khan", role: "ALL-ROUNDER", country: "AFG", overseas: true, base: 200 },
-      { id: 19, name: "Heinrich Klaasen", role: "WK-BATTER", country: "RSA", overseas: true, base: 200 },
-      { id: 20, name: "Jos Buttler", role: "WK-BATTER", country: "ENG", overseas: true, base: 200 },
-      { id: 21, name: "Nicholas Pooran", role: "WK-BATTER", country: "WI", overseas: true, base: 200 },
-      { id: 22, name: "Mitchell Starc", role: "BOWLER", country: "AUS", overseas: true, base: 200 },
-      { id: 23, name: "Trent Boult", role: "BOWLER", country: "NZ", overseas: true, base: 200 },
-      { id: 24, name: "Kagiso Rabada", role: "BOWLER", country: "RSA", overseas: true, base: 200 },
-      { id: 25, name: "Andre Russell", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 150 },
-      { id: 26, name: "Sunil Narine", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 150 },
-      { id: 27, name: "Glenn Maxwell", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 150 },
-      { id: 28, name: "Josh Hazlewood", role: "BOWLER", country: "AUS", overseas: true, base: 150 },
-      { id: 29, name: "Mohammed Shami", role: "BOWLER", country: "IND", overseas: false, base: 150 },
-      { id: 30, name: "Mohammed Siraj", role: "BOWLER", country: "IND", overseas: false, base: 150 },
-      { id: 31, name: "Ishan Kishan", role: "WK-BATTER", country: "IND", overseas: false, base: 150 },
-      { id: 32, name: "Ruturaj Gaikwad", role: "BATTER", country: "IND", overseas: false, base: 150 },
-      { id: 33, name: "Tilak Varma", role: "BATTER", country: "IND", overseas: false, base: 150 },
-      { id: 34, name: "Rinku Singh", role: "BATTER", country: "IND", overseas: false, base: 150 },
-      { id: 35, name: "Abhishek Sharma", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 150 },
-      { id: 36, name: "Varun Chakaravarthy", role: "BOWLER", country: "IND", overseas: false, base: 150 },
-      { id: 37, name: "Yuzvendra Chahal", role: "BOWLER", country: "IND", overseas: false, base: 150 },
-      { id: 38, name: "Ravichandran Ashwin", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 150 },
-      { id: 39, name: "Sam Curran", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 150 },
-      { id: 40, name: "Liam Livingstone", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 150 },
-      { id: 41, name: "Phil Salt", role: "WK-BATTER", country: "ENG", overseas: true, base: 150 },
-      { id: 42, name: "Quinton de Kock", role: "WK-BATTER", country: "RSA", overseas: true, base: 150 },
-      { id: 43, name: "David Miller", role: "BATTER", country: "RSA", overseas: true, base: 150 },
-      { id: 44, name: "Faf du Plessis", role: "BATTER", country: "RSA", overseas: true, base: 150 },
-      { id: 45, name: "Marcus Stoinis", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 150 },
-      { id: 46, name: "Mitchell Marsh", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 150 },
-      { id: 47, name: "Cameron Green", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 150 },
-      { id: 48, name: "Rachin Ravindra", role: "ALL-ROUNDER", country: "NZ", overseas: true, base: 150 },
-      { id: 49, name: "Matheesha Pathirana", role: "BOWLER", country: "SL", overseas: true, base: 150 },
-      { id: 50, name: "Noor Ahmad", role: "BOWLER", country: "AFG", overseas: true, base: 100 },
-      { id: 51, name: "Jofra Archer", role: "BOWLER", country: "ENG", overseas: true, base: 150 },
-      { id: 52, name: "Mark Wood", role: "BOWLER", country: "ENG", overseas: true, base: 150 },
-      { id: 53, name: "Bhuvneshwar Kumar", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 54, name: "T Natarajan", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 55, name: "Mukesh Kumar", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 56, name: "Avesh Khan", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 57, name: "Khaleel Ahmed", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 58, name: "Harshal Patel", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 59, name: "Ravi Bishnoi", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 60, name: "Washington Sundar", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 100 },
-      { id: 61, name: "Shivam Dube", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 100 },
-      { id: 62, name: "Venkatesh Iyer", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 100 },
-      { id: 63, name: "Krunal Pandya", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 100 },
-      { id: 64, name: "Nitish Rana", role: "BATTER", country: "IND", overseas: false, base: 100 },
-      { id: 65, name: "Rahul Tripathi", role: "BATTER", country: "IND", overseas: false, base: 100 },
-      { id: 66, name: "Ajinkya Rahane", role: "BATTER", country: "IND", overseas: false, base: 100 },
-      { id: 67, name: "Sai Sudharsan", role: "BATTER", country: "IND", overseas: false, base: 100 },
-      { id: 68, name: "Rajat Patidar", role: "BATTER", country: "IND", overseas: false, base: 100 },
-      { id: 69, name: "Riyan Parag", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 100 },
-      { id: 70, name: "Tristan Stubbs", role: "WK-BATTER", country: "RSA", overseas: true, base: 100 },
-      { id: 71, name: "Jake Fraser-McGurk", role: "BATTER", country: "AUS", overseas: true, base: 100 },
-      { id: 72, name: "Will Jacks", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 100 },
-      { id: 73, name: "Jacob Bethell", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 75 },
-      { id: 74, name: "Marco Jansen", role: "ALL-ROUNDER", country: "RSA", overseas: true, base: 100 },
-      { id: 75, name: "Gerald Coetzee", role: "BOWLER", country: "RSA", overseas: true, base: 100 },
-      { id: 76, name: "Anrich Nortje", role: "BOWLER", country: "RSA", overseas: true, base: 100 },
-      { id: 77, name: "Lockie Ferguson", role: "BOWLER", country: "NZ", overseas: true, base: 100 },
-      { id: 78, name: "Devon Conway", role: "WK-BATTER", country: "NZ", overseas: true, base: 100 },
-      { id: 79, name: "Wanindu Hasaranga", role: "ALL-ROUNDER", country: "SL", overseas: true, base: 50 },
-      { id: 80, name: "Maheesh Theekshana", role: "BOWLER", country: "SL", overseas: true, base: 50 },
-      { id: 81, name: "Rahmanullah Gurbaz", role: "WK-BATTER", country: "AFG", overseas: true, base: 50 },
-      { id: 82, name: "Azmatullah Omarzai", role: "ALL-ROUNDER", country: "AFG", overseas: true, base: 50 },
-      { id: 83, name: "Fazalhaq Farooqi", role: "BOWLER", country: "AFG", overseas: true, base: 50 },
-      { id: 84, name: "Rovman Powell", role: "BATTER", country: "WI", overseas: true, base: 50 },
-      { id: 85, name: "Shimron Hetmyer", role: "BATTER", country: "WI", overseas: true, base: 50 },
-      { id: 86, name: "Romario Shepherd", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 50 },
-      { id: 87, name: "Alzarri Joseph", role: "BOWLER", country: "WI", overseas: true, base: 50 },
-      { id: 88, name: "Tim David", role: "BATTER", country: "AUS", overseas: true, base: 50 },
-      { id: 89, name: "Glenn Phillips", role: "ALL-ROUNDER", country: "NZ", overseas: true, base: 50 },
-      { id: 90, name: "Mitchell Santner", role: "ALL-ROUNDER", country: "NZ", overseas: true, base: 50 },
-      { id: 91, name: "Nitish Kumar Reddy", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50 },
-      { id: 92, name: "Harshit Rana", role: "BOWLER", country: "IND", overseas: false, base: 50 },
-      { id: 93, name: "Mayank Yadav", role: "BOWLER", country: "IND", overseas: false, base: 50 },
-      { id: 94, name: "Dhruv Jurel", role: "WK-BATTER", country: "IND", overseas: false, base: 50 },
-      { id: 95, name: "Jitesh Sharma", role: "WK-BATTER", country: "IND", overseas: false, base: 50 },
-      { id: 96, name: "Prabhsimran Singh", role: "WK-BATTER", country: "IND", overseas: false, base: 50 },
-      { id: 97, name: "Shashank Singh", role: "BATTER", country: "IND", overseas: false, base: 50 },
-      { id: 98, name: "Ashutosh Sharma", role: "BATTER", country: "IND", overseas: false, base: 50 },
-      { id: 99, name: "Ramandeep Singh", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50 },
-      { id: 100, name: "Deepak Chahar", role: "BOWLER", country: "IND", overseas: false, base: 50 },
-      { id: 101, name: "Shardul Thakur", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50 },
-      { id: 102, name: "Prasidh Krishna", role: "BOWLER", country: "IND", overseas: false, base: 50 },
-      { id: 103, name: "Akash Deep", role: "BOWLER", country: "IND", overseas: false, base: 50 },
-      { id: 104, name: "Mohit Sharma", role: "BOWLER", country: "IND", overseas: false, base: 50 },
-      { id: 105, name: "Yash Dayal", role: "BOWLER", country: "IND", overseas: false, base: 50 },
-      { id: 106, name: "Tushar Deshpande", role: "BOWLER", country: "IND", overseas: false, base: 50 },
-      { id: 107, name: "Vaibhav Arora", role: "BOWLER", country: "IND", overseas: false, base: 30 },
-      { id: 108, name: "Suyash Sharma", role: "BOWLER", country: "IND", overseas: false, base: 30 },
-      { id: 109, name: "Nehal Wadhera", role: "BATTER", country: "IND", overseas: false, base: 30 },
-      { id: 110, name: "Ayush Badoni", role: "BATTER", country: "IND", overseas: false, base: 30 },
-      { id: 111, name: "Shahrukh Khan", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 30 },
-      { id: 112, name: "Abdul Samad", role: "BATTER", country: "IND", overseas: false, base: 30 },
-      { id: 113, name: "Sameer Rizvi", role: "BATTER", country: "IND", overseas: false, base: 30 },
-      { id: 114, name: "Angkrish Raghuvanshi", role: "BATTER", country: "IND", overseas: false, base: 30 },
-      { id: 115, name: "Priyansh Arya", role: "BATTER", country: "IND", overseas: false, base: 30 },
-      { id: 116, name: "Vaibhav Suryavanshi", role: "BATTER", country: "IND", overseas: false, base: 30 },
-      { id: 117, name: "Digvesh Rathi", role: "BOWLER", country: "IND", overseas: false, base: 30 },
-      { id: 118, name: "Vipraj Nigam", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 30 },
-      { id: 119, name: "Naman Dhir", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 30 },
-      { id: 120, name: "Abishek Porel", role: "WK-BATTER", country: "IND", overseas: false, base: 30 },
-      { id: 121, name: "MS Dhoni", role: "WK-BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 122, name: "AB de Villiers", role: "WK-BATTER", country: "RSA", overseas: true, base: 200 },
-      { id: 123, name: "Chris Gayle", role: "BATTER", country: "WI", overseas: true, base: 200 },
-      { id: 124, name: "Suresh Raina", role: "BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 125, name: "Lasith Malinga", role: "BOWLER", country: "SL", overseas: true, base: 200 },
-      { id: 126, name: "David Warner", role: "BATTER", country: "AUS", overseas: true, base: 200 },
-      { id: 127, name: "Yuvraj Singh", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 200 },
-      { id: 128, name: "Sachin Tendulkar", role: "BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 129, name: "Virender Sehwag", role: "BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 130, name: "Gautam Gambhir", role: "BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 131, name: "Kieron Pollard", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 200 },
-      { id: 132, name: "Dwayne Bravo", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 200 },
-      { id: 133, name: "Shane Watson", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 200 },
-      { id: 134, name: "Dale Steyn", role: "BOWLER", country: "RSA", overseas: true, base: 200 },
-      { id: 135, name: "Jacques Kallis", role: "ALL-ROUNDER", country: "RSA", overseas: true, base: 200 },
-      { id: 136, name: "Shikhar Dhawan", role: "BATTER", country: "IND", overseas: false, base: 200 },
-      { id: 137, name: "Harbhajan Singh", role: "BOWLER", country: "IND", overseas: false, base: 200 },
-      { id: 138, name: "Zaheer Khan", role: "BOWLER", country: "IND", overseas: false, base: 200 },
-      { id: 139, name: "Shane Warne", role: "BOWLER", country: "AUS", overseas: true, base: 200 },
-      { id: 140, name: "Adam Gilchrist", role: "WK-BATTER", country: "AUS", overseas: true, base: 200 },
-      { id: 141, name: "Brendon McCullum", role: "WK-BATTER", country: "NZ", overseas: true, base: 150 },
-      { id: 142, name: "Michael Hussey", role: "BATTER", country: "AUS", overseas: true, base: 150 },
-      { id: 143, name: "Shaun Marsh", role: "BATTER", country: "AUS", overseas: true, base: 150 },
-      { id: 144, name: "Matthew Hayden", role: "BATTER", country: "AUS", overseas: true, base: 150 },
-      { id: 145, name: "Andrew Symonds", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 150 },
-      { id: 146, name: "Brett Lee", role: "BOWLER", country: "AUS", overseas: true, base: 150 },
-      { id: 147, name: "Mitchell Johnson", role: "BOWLER", country: "AUS", overseas: true, base: 150 },
-      { id: 148, name: "Muttiah Muralitharan", role: "BOWLER", country: "SL", overseas: true, base: 150 },
-      { id: 149, name: "Kumar Sangakkara", role: "WK-BATTER", country: "SL", overseas: true, base: 150 },
-      { id: 150, name: "Mahela Jayawardene", role: "BATTER", country: "SL", overseas: true, base: 150 },
-      { id: 151, name: "Sanath Jayasuriya", role: "ALL-ROUNDER", country: "SL", overseas: true, base: 150 },
-      { id: 152, name: "Tillakaratne Dilshan", role: "BATTER", country: "SL", overseas: true, base: 150 },
-      { id: 153, name: "Anil Kumble", role: "BOWLER", country: "IND", overseas: false, base: 150 },
-      { id: 154, name: "Rahul Dravid", role: "BATTER", country: "IND", overseas: false, base: 150 },
-      { id: 155, name: "Sourav Ganguly", role: "BATTER", country: "IND", overseas: false, base: 150 },
-      { id: 156, name: "VVS Laxman", role: "BATTER", country: "IND", overseas: false, base: 150 },
-      { id: 157, name: "Yusuf Pathan", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 150 },
-      { id: 158, name: "Irfan Pathan", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 150 },
-      { id: 159, name: "Robin Uthappa", role: "WK-BATTER", country: "IND", overseas: false, base: 150 },
-      { id: 160, name: "Ambati Rayudu", role: "BATTER", country: "IND", overseas: false, base: 150 },
-      { id: 161, name: "Dinesh Karthik", role: "WK-BATTER", country: "IND", overseas: false, base: 150 },
-      { id: 162, name: "Ashish Nehra", role: "BOWLER", country: "IND", overseas: false, base: 150 },
-      { id: 163, name: "Amit Mishra", role: "BOWLER", country: "IND", overseas: false, base: 150 },
-      { id: 164, name: "Piyush Chawla", role: "BOWLER", country: "IND", overseas: false, base: 150 },
-      { id: 165, name: "Imran Tahir", role: "BOWLER", country: "RSA", overseas: true, base: 150 },
-      { id: 166, name: "Morne Morkel", role: "BOWLER", country: "RSA", overseas: true, base: 150 },
-      { id: 167, name: "Chris Morris", role: "ALL-ROUNDER", country: "RSA", overseas: true, base: 150 },
-      { id: 168, name: "Kevin Pietersen", role: "BATTER", country: "ENG", overseas: true, base: 150 },
-      { id: 169, name: "Eoin Morgan", role: "BATTER", country: "ENG", overseas: true, base: 150 },
-      { id: 170, name: "Shakib Al Hasan", role: "ALL-ROUNDER", country: "BAN", overseas: true, base: 150 },
-      { id: 171, name: "Albie Morkel", role: "ALL-ROUNDER", country: "RSA", overseas: true, base: 100 },
-      { id: 172, name: "Dwayne Smith", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 100 },
-      { id: 173, name: "Lendl Simmons", role: "BATTER", country: "WI", overseas: true, base: 100 },
-      { id: 174, name: "Shaun Pollock", role: "ALL-ROUNDER", country: "RSA", overseas: true, base: 100 },
-      { id: 175, name: "Graeme Smith", role: "BATTER", country: "RSA", overseas: true, base: 100 },
-      { id: 176, name: "Herschelle Gibbs", role: "BATTER", country: "RSA", overseas: true, base: 100 },
-      { id: 177, name: "JP Duminy", role: "ALL-ROUNDER", country: "RSA", overseas: true, base: 100 },
-      { id: 178, name: "Ross Taylor", role: "BATTER", country: "NZ", overseas: true, base: 100 },
-      { id: 179, name: "Daniel Vettori", role: "ALL-ROUNDER", country: "NZ", overseas: true, base: 100 },
-      { id: 180, name: "Stephen Fleming", role: "BATTER", country: "NZ", overseas: true, base: 100 },
-      { id: 181, name: "Aaron Finch", role: "BATTER", country: "AUS", overseas: true, base: 100 },
-      { id: 182, name: "Steve Smith", role: "BATTER", country: "AUS", overseas: true, base: 100 },
-      { id: 183, name: "Brad Hodge", role: "BATTER", country: "AUS", overseas: true, base: 100 },
-      { id: 184, name: "George Bailey", role: "BATTER", country: "AUS", overseas: true, base: 100 },
-      { id: 185, name: "James Faulkner", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 100 },
-      { id: 186, name: "Shaun Tait", role: "BOWLER", country: "AUS", overseas: true, base: 100 },
-      { id: 187, name: "Brad Hogg", role: "BOWLER", country: "AUS", overseas: true, base: 100 },
-      { id: 188, name: "Doug Bollinger", role: "BOWLER", country: "AUS", overseas: true, base: 100 },
-      { id: 189, name: "Dirk Nannes", role: "BOWLER", country: "AUS", overseas: true, base: 100 },
-      { id: 190, name: "Ryan Harris", role: "BOWLER", country: "AUS", overseas: true, base: 100 },
-      { id: 191, name: "Wriddhiman Saha", role: "WK-BATTER", country: "IND", overseas: false, base: 100 },
-      { id: 192, name: "Murali Vijay", role: "BATTER", country: "IND", overseas: false, base: 100 },
-      { id: 193, name: "Parthiv Patel", role: "WK-BATTER", country: "IND", overseas: false, base: 100 },
-      { id: 194, name: "Umesh Yadav", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 195, name: "Ishant Sharma", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 196, name: "Praveen Kumar", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 197, name: "RP Singh", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 198, name: "Munaf Patel", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 199, name: "Pragyan Ojha", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 200, name: "S Sreesanth", role: "BOWLER", country: "IND", overseas: false, base: 100 },
-      { id: 201, name: "Lakshmipathy Balaji", role: "BOWLER", country: "IND", overseas: false, base: 75 },
-      { id: 202, name: "Vinay Kumar", role: "BOWLER", country: "IND", overseas: false, base: 75 },
-      { id: 203, name: "Dhawal Kulkarni", role: "BOWLER", country: "IND", overseas: false, base: 75 },
-      { id: 204, name: "Jaydev Unadkat", role: "BOWLER", country: "IND", overseas: false, base: 75 },
-      { id: 205, name: "Sandeep Sharma", role: "BOWLER", country: "IND", overseas: false, base: 75 },
-      { id: 206, name: "Siddarth Kaul", role: "BOWLER", country: "IND", overseas: false, base: 75 },
-      { id: 207, name: "Karn Sharma", role: "BOWLER", country: "IND", overseas: false, base: 75 },
-      { id: 208, name: "Rahul Chahar", role: "BOWLER", country: "IND", overseas: false, base: 75 },
-      { id: 209, name: "Mayank Agarwal", role: "BATTER", country: "IND", overseas: false, base: 75 },
-      { id: 210, name: "Manish Pandey", role: "BATTER", country: "IND", overseas: false, base: 75 },
-      { id: 211, name: "Manoj Tiwary", role: "BATTER", country: "IND", overseas: false, base: 75 },
-      { id: 212, name: "Saurabh Tiwary", role: "BATTER", country: "IND", overseas: false, base: 75 },
-      { id: 213, name: "Kedar Jadhav", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 75 },
-      { id: 214, name: "Stuart Binny", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 75 },
-      { id: 215, name: "Rishi Dhawan", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 75 },
-      { id: 216, name: "Pawan Negi", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 75 },
-      { id: 217, name: "Naman Ojha", role: "WK-BATTER", country: "IND", overseas: false, base: 75 },
-      { id: 218, name: "Subramaniam Badrinath", role: "BATTER", country: "IND", overseas: false, base: 75 },
-      { id: 219, name: "Shadab Jakati", role: "BOWLER", country: "IND", overseas: false, base: 75 },
-      { id: 220, name: "Rajat Bhatia", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 75 },
-      { id: 221, name: "Darren Sammy", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 75 },
-      { id: 222, name: "Samuel Badree", role: "BOWLER", country: "WI", overseas: true, base: 75 },
-      { id: 223, name: "Jason Holder", role: "ALL-ROUNDER", country: "WI", overseas: true, base: 75 },
-      { id: 224, name: "Evin Lewis", role: "BATTER", country: "WI", overseas: true, base: 75 },
-      { id: 225, name: "Chris Lynn", role: "BATTER", country: "AUS", overseas: true, base: 75 },
-      { id: 226, name: "Moises Henriques", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 75 },
-      { id: 227, name: "Ben Cutting", role: "ALL-ROUNDER", country: "AUS", overseas: true, base: 75 },
-      { id: 228, name: "Nathan Coulter-Nile", role: "BOWLER", country: "AUS", overseas: true, base: 75 },
-      { id: 229, name: "Kane Williamson", role: "BATTER", country: "NZ", overseas: true, base: 150 },
-      { id: 230, name: "Ben Stokes", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 150 },
-      { id: 231, name: "Jonny Bairstow", role: "WK-BATTER", country: "ENG", overseas: true, base: 100 },
-      { id: 232, name: "Jason Roy", role: "BATTER", country: "ENG", overseas: true, base: 75 },
-      { id: 233, name: "Moeen Ali", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 75 },
-      { id: 234, name: "Chris Woakes", role: "ALL-ROUNDER", country: "ENG", overseas: true, base: 75 },
-      { id: 235, name: "Adil Rashid", role: "BOWLER", country: "ENG", overseas: true, base: 75 },
-      { id: 236, name: "Mustafizur Rahman", role: "BOWLER", country: "BAN", overseas: true, base: 75 },
-      { id: 237, name: "Mashrafe Mortaza", role: "BOWLER", country: "BAN", overseas: true, base: 50 },
-      { id: 238, name: "Sohail Tanvir", role: "BOWLER", country: "PAK", overseas: true, base: 100 },
-      { id: 239, name: "Shoaib Akhtar", role: "BOWLER", country: "PAK", overseas: true, base: 100 },
-      { id: 240, name: "Umar Gul", role: "BOWLER", country: "PAK", overseas: true, base: 75 },
-      { id: 241, name: "Prithvi Shaw", role: "BATTER", country: "IND", overseas: false, base: 50 },
-      { id: 242, name: "Devdutt Padikkal", role: "BATTER", country: "IND", overseas: false, base: 50 },
-      { id: 243, name: "Rahul Tewatia", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50 },
-      { id: 244, name: "Vijay Shankar", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50 },
-      { id: 245, name: "Karun Nair", role: "BATTER", country: "IND", overseas: false, base: 50 },
-      { id: 246, name: "Cheteshwar Pujara", role: "BATTER", country: "IND", overseas: false, base: 50 },
-      { id: 247, name: "Deepak Hooda", role: "ALL-ROUNDER", country: "IND", overseas: false, base: 50 },
-      { id: 248, name: "Sarfaraz Khan", role: "BATTER", country: "IND", overseas: false, base: 30 },
-      { id: 249, name: "Navdeep Saini", role: "BOWLER", country: "IND", overseas: false, base: 30 },
-      { id: 250, name: "Shivam Mavi", role: "BOWLER", country: "IND", overseas: false, base: 30 }
-    ];
+    // Compact 250-Player Database: id|name|set(1=BAT,2=AR,3=WK,4=BOWL)|country|baseLakhs
+    const ROLE_MAP = { 1: "BATTER", 2: "ALL-ROUNDER", 3: "WK-BATTER", 4: "BOWLER" };
+    const RAW_PLAYERS = `1|Virat Kohli|1|IND|200
+2|Jasprit Bumrah|4|IND|200
+3|Rohit Sharma|1|IND|200
+4|Suryakumar Yadav|1|IND|200
+5|Hardik Pandya|2|IND|200
+6|Rishabh Pant|3|IND|200
+7|Shubman Gill|1|IND|200
+8|Yashasvi Jaiswal|1|IND|200
+9|Shreyas Iyer|1|IND|200
+10|KL Rahul|3|IND|200
+11|Sanju Samson|3|IND|200
+12|Ravindra Jadeja|2|IND|200
+13|Axar Patel|2|IND|200
+14|Kuldeep Yadav|4|IND|200
+15|Arshdeep Singh|4|IND|200
+16|Pat Cummins|4|AUS|200
+17|Travis Head|1|AUS|200
+18|Rashid Khan|2|AFG|200
+19|Heinrich Klaasen|3|RSA|200
+20|Jos Buttler|3|ENG|200
+21|Nicholas Pooran|3|WI|200
+22|Mitchell Starc|4|AUS|200
+23|Trent Boult|4|NZ|200
+24|Kagiso Rabada|4|RSA|200
+25|Andre Russell|2|WI|150
+26|Sunil Narine|2|WI|150
+27|Glenn Maxwell|2|AUS|150
+28|Josh Hazlewood|4|AUS|150
+29|Mohammed Shami|4|IND|150
+30|Mohammed Siraj|4|IND|150
+31|Ishan Kishan|3|IND|150
+32|Ruturaj Gaikwad|1|IND|150
+33|Tilak Varma|1|IND|150
+34|Rinku Singh|1|IND|150
+35|Abhishek Sharma|2|IND|150
+36|Varun Chakaravarthy|4|IND|150
+37|Yuzvendra Chahal|4|IND|150
+38|Ravichandran Ashwin|2|IND|150
+39|Sam Curran|2|ENG|150
+40|Liam Livingstone|2|ENG|150
+41|Phil Salt|3|ENG|150
+42|Quinton de Kock|3|RSA|150
+43|David Miller|1|RSA|150
+44|Faf du Plessis|1|RSA|150
+45|Marcus Stoinis|2|AUS|150
+46|Mitchell Marsh|2|AUS|150
+47|Cameron Green|2|AUS|150
+48|Rachin Ravindra|2|NZ|150
+49|Matheesha Pathirana|4|SL|150
+50|Noor Ahmad|4|AFG|100
+51|Jofra Archer|4|ENG|150
+52|Mark Wood|4|ENG|150
+53|Bhuvneshwar Kumar|4|IND|100
+54|T Natarajan|4|IND|100
+55|Mukesh Kumar|4|IND|100
+56|Avesh Khan|4|IND|100
+57|Khaleel Ahmed|4|IND|100
+58|Harshal Patel|4|IND|100
+59|Ravi Bishnoi|4|IND|100
+60|Washington Sundar|2|IND|100
+61|Shivam Dube|2|IND|100
+62|Venkatesh Iyer|2|IND|100
+63|Krunal Pandya|2|IND|100
+64|Nitish Rana|1|IND|100
+65|Rahul Tripathi|1|IND|100
+66|Ajinkya Rahane|1|IND|100
+67|Sai Sudharsan|1|IND|100
+68|Rajat Patidar|1|IND|100
+69|Riyan Parag|2|IND|100
+70|Tristan Stubbs|3|RSA|100
+71|Jake Fraser-McGurk|1|AUS|100
+72|Will Jacks|2|ENG|100
+73|Jacob Bethell|2|ENG|75
+74|Marco Jansen|2|RSA|100
+75|Gerald Coetzee|4|RSA|100
+76|Anrich Nortje|4|RSA|100
+77|Lockie Ferguson|4|NZ|100
+78|Devon Conway|3|NZ|100
+79|Wanindu Hasaranga|2|SL|50
+80|Maheesh Theekshana|4|SL|50
+81|Rahmanullah Gurbaz|3|AFG|50
+82|Azmatullah Omarzai|2|AFG|50
+83|Fazalhaq Farooqi|4|AFG|50
+84|Rovman Powell|1|WI|50
+85|Shimron Hetmyer|1|WI|50
+86|Romario Shepherd|2|WI|50
+87|Alzarri Joseph|4|WI|50
+88|Tim David|1|AUS|50
+89|Glenn Phillips|2|NZ|50
+90|Mitchell Santner|2|NZ|50
+91|Nitish Kumar Reddy|2|IND|50
+92|Harshit Rana|4|IND|50
+93|Mayank Yadav|4|IND|50
+94|Dhruv Jurel|3|IND|50
+95|Jitesh Sharma|3|IND|50
+96|Prabhsimran Singh|3|IND|50
+97|Shashank Singh|1|IND|50
+98|Ashutosh Sharma|1|IND|50
+99|Ramandeep Singh|2|IND|50
+100|Deepak Chahar|4|IND|50
+101|Shardul Thakur|2|IND|50
+102|Prasidh Krishna|4|IND|50
+103|Akash Deep|4|IND|50
+104|Mohit Sharma|4|IND|50
+105|Yash Dayal|4|IND|50
+106|Tushar Deshpande|4|IND|50
+107|Vaibhav Arora|4|IND|30
+108|Suyash Sharma|4|IND|30
+109|Nehal Wadhera|1|IND|30
+110|Ayush Badoni|1|IND|30
+111|Shahrukh Khan|2|IND|30
+112|Abdul Samad|1|IND|30
+113|Sameer Rizvi|1|IND|30
+114|Angkrish Raghuvanshi|1|IND|30
+115|Priyansh Arya|1|IND|30
+116|Vaibhav Suryavanshi|1|IND|30
+117|Digvesh Rathi|4|IND|30
+118|Vipraj Nigam|2|IND|30
+119|Naman Dhir|2|IND|30
+120|Abishek Porel|3|IND|30
+121|MS Dhoni|3|IND|200
+122|AB de Villiers|3|RSA|200
+123|Chris Gayle|1|WI|200
+124|Suresh Raina|1|IND|200
+125|Lasith Malinga|4|SL|200
+126|David Warner|1|AUS|200
+127|Yuvraj Singh|2|IND|200
+128|Sachin Tendulkar|1|IND|200
+129|Virender Sehwag|1|IND|200
+130|Gautam Gambhir|1|IND|200
+131|Kieron Pollard|2|WI|200
+132|Dwayne Bravo|2|WI|200
+133|Shane Watson|2|AUS|200
+134|Dale Steyn|4|RSA|200
+135|Jacques Kallis|2|RSA|200
+136|Shikhar Dhawan|1|IND|200
+137|Harbhajan Singh|4|IND|200
+138|Zaheer Khan|4|IND|200
+139|Shane Warne|4|AUS|200
+140|Adam Gilchrist|3|AUS|200
+141|Brendon McCullum|3|NZ|150
+142|Michael Hussey|1|AUS|150
+143|Shaun Marsh|1|AUS|150
+144|Matthew Hayden|1|AUS|150
+145|Andrew Symonds|2|AUS|150
+146|Brett Lee|4|AUS|150
+147|Mitchell Johnson|4|AUS|150
+148|Muttiah Muralitharan|4|SL|150
+149|Kumar Sangakkara|3|SL|150
+150|Mahela Jayawardene|1|SL|150
+151|Sanath Jayasuriya|2|SL|150
+152|Tillakaratne Dilshan|1|SL|150
+153|Anil Kumble|4|IND|150
+154|Rahul Dravid|1|IND|150
+155|Sourav Ganguly|1|IND|150
+156|VVS Laxman|1|IND|150
+157|Yusuf Pathan|2|IND|150
+158|Irfan Pathan|2|IND|150
+159|Robin Uthappa|3|IND|150
+160|Ambati Rayudu|1|IND|150
+161|Dinesh Karthik|3|IND|150
+162|Ashish Nehra|4|IND|150
+163|Amit Mishra|4|IND|150
+164|Piyush Chawla|4|IND|150
+165|Imran Tahir|4|RSA|150
+166|Morne Morkel|4|RSA|150
+167|Chris Morris|2|RSA|150
+168|Kevin Pietersen|1|ENG|150
+169|Eoin Morgan|1|ENG|150
+170|Shakib Al Hasan|2|BAN|150
+171|Albie Morkel|2|RSA|100
+172|Dwayne Smith|2|WI|100
+173|Lendl Simmons|1|WI|100
+174|Shaun Pollock|2|RSA|100
+175|Graeme Smith|1|RSA|100
+176|Herschelle Gibbs|1|RSA|100
+177|JP Duminy|2|RSA|100
+178|Ross Taylor|1|NZ|100
+179|Daniel Vettori|2|NZ|100
+180|Stephen Fleming|1|NZ|100
+181|Aaron Finch|1|AUS|100
+182|Steve Smith|1|AUS|100
+183|Brad Hodge|1|AUS|100
+184|George Bailey|1|AUS|100
+185|James Faulkner|2|AUS|100
+186|Shaun Tait|4|AUS|100
+187|Brad Hogg|4|AUS|100
+188|Doug Bollinger|4|AUS|100
+189|Dirk Nannes|4|AUS|100
+190|Ryan Harris|4|AUS|100
+191|Wriddhiman Saha|3|IND|100
+192|Murali Vijay|1|IND|100
+193|Parthiv Patel|3|IND|100
+194|Umesh Yadav|4|IND|100
+195|Ishant Sharma|4|IND|100
+196|Praveen Kumar|4|IND|100
+197|RP Singh|4|IND|100
+198|Munaf Patel|4|IND|100
+199|Pragyan Ojha|4|IND|100
+200|S Sreesanth|4|IND|100
+201|Lakshmipathy Balaji|4|IND|75
+202|Vinay Kumar|4|IND|75
+203|Dhawal Kulkarni|4|IND|75
+204|Jaydev Unadkat|4|IND|75
+205|Sandeep Sharma|4|IND|75
+206|Siddarth Kaul|4|IND|75
+207|Karn Sharma|4|IND|75
+208|Rahul Chahar|4|IND|75
+209|Mayank Agarwal|1|IND|75
+210|Manish Pandey|1|IND|75
+211|Manoj Tiwary|1|IND|75
+212|Saurabh Tiwary|1|IND|75
+213|Kedar Jadhav|2|IND|75
+214|Stuart Binny|2|IND|75
+215|Rishi Dhawan|2|IND|75
+216|Pawan Negi|2|IND|75
+217|Naman Ojha|3|IND|75
+218|Subramaniam Badrinath|1|IND|75
+219|Shadab Jakati|4|IND|75
+220|Rajat Bhatia|2|IND|75
+221|Darren Sammy|2|WI|75
+222|Samuel Badree|4|WI|75
+223|Jason Holder|2|WI|75
+224|Evin Lewis|1|WI|75
+225|Chris Lynn|1|AUS|75
+226|Moises Henriques|2|AUS|75
+227|Ben Cutting|2|AUS|75
+228|Nathan Coulter-Nile|4|AUS|75
+229|Kane Williamson|1|NZ|150
+230|Ben Stokes|2|ENG|150
+231|Jonny Bairstow|3|ENG|100
+232|Jason Roy|1|ENG|75
+233|Moeen Ali|2|ENG|75
+234|Chris Woakes|2|ENG|75
+235|Adil Rashid|4|ENG|75
+236|Mustafizur Rahman|4|BAN|75
+237|Mashrafe Mortaza|4|BAN|50
+238|Sohail Tanvir|4|PAK|100
+239|Shoaib Akhtar|4|PAK|100
+240|Umar Gul|4|PAK|75
+241|Prithvi Shaw|1|IND|50
+242|Devdutt Padikkal|1|IND|50
+243|Rahul Tewatia|2|IND|50
+244|Vijay Shankar|2|IND|50
+245|Karun Nair|1|IND|50
+246|Cheteshwar Pujara|1|IND|50
+247|Deepak Hooda|2|IND|50
+248|Sarfaraz Khan|1|IND|30
+249|Navdeep Saini|4|IND|30
+250|Shivam Mavi|4|IND|30`;
 
-    const SET_TITLES = {
-      1: "SET 1 · BATTERS",
-      2: "SET 2 · ALL-ROUNDERS",
-      3: "SET 3 · WICKETKEEPERS",
-      4: "SET 4 · BOWLERS"
-    };
+    const BASE_PLAYERS = RAW_PLAYERS.split("\n").map(line => {
+      const [id, name, setNum, country, base] = line.split("|");
+      return {
+        id: Number(id),
+        name,
+        role: ROLE_MAP[Number(setNum)],
+        setNum: Number(setNum),
+        country,
+        overseas: country !== "IND",
+        base: Number(base)
+      };
+    });
 
-    const SPOKEN_SETS = {
-      1: "Set 1, Batters",
-      2: "Set 2, All-Rounders",
-      3: "Set 3, Wicketkeepers",
-      4: "Set 4, Bowlers"
-    };
-
-    const SPOKEN_TEAMS = {
-      CSK: "Chennai", MI: "Mumbai", RCB: "R C B", KKR: "Kolkata",
-      SRH: "Hyderabad", RR: "Rajasthan", DC: "Delhi", GT: "Gujarat",
-      LSG: "Lucknow", PBKS: "Punjab"
-    };
-
-    const SPOKEN_COUNTRIES = {
-      IND: "India", AUS: "Australia", RSA: "South Africa", ENG: "England",
-      NZ: "New Zealand", WI: "West Indies", SL: "Sri Lanka", AFG: "Afghanistan",
-      BAN: "Bangladesh", PAK: "Pakistan"
-    };
-
-    const SPOKEN_ROLES = {
-      "BATTER": "Batter",
-      "BOWLER": "Bowler",
-      "ALL-ROUNDER": "All-Rounder",
-      "WK-BATTER": "Wicketkeeper Batter"
-    };
+    const SET_TITLES = { 1: "SET 1 · BATTERS", 2: "SET 2 · ALL-ROUNDERS", 3: "SET 3 · WICKETKEEPERS", 4: "SET 4 · BOWLERS" };
+    const SPOKEN_SETS = { 1: "Set 1, Batters", 2: "Set 2, All-Rounders", 3: "Set 3, Wicketkeepers", 4: "Set 4, Bowlers" };
+    const SPOKEN_TEAMS = { CSK: "Chennai", MI: "Mumbai", RCB: "R C B", KKR: "Kolkata", SRH: "Hyderabad", RR: "Rajasthan", DC: "Delhi", GT: "Gujarat", LSG: "Lucknow", PBKS: "Punjab" };
+    const SPOKEN_COUNTRIES = { IND: "India", AUS: "Australia", RSA: "South Africa", ENG: "England", NZ: "New Zealand", WI: "West Indies", SL: "Sri Lanka", AFG: "Afghanistan", BAN: "Bangladesh", PAK: "Pakistan" };
+    const SPOKEN_ROLES = { "BATTER": "Batter", "BOWLER": "Bowler", "ALL-ROUNDER": "All-Rounder", "WK-BATTER": "Wicketkeeper Batter" };
 
     function getSetNumber(p) {
+      if (p.setNum) return p.setNum;
       if (p.role === "BATTER") return 1;
       if (p.role === "ALL-ROUNDER") return 2;
       if (p.role === "WK-BATTER") return 3;
@@ -832,7 +810,6 @@
     const RING_CIRCUMFERENCE = 163.36;
     const $ = (id) => document.getElementById(id);
     const esc = (s) => String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
     const storeGet = (k) => { try { return localStorage.getItem(k); } catch { return null; } };
     const storeSet = (k, v) => { try { localStorage.setItem(k, v); } catch {} };
     const storeDel = (k) => { try { localStorage.removeItem(k); } catch {} };
@@ -866,9 +843,7 @@
       });
     }
 
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
     let deferredPrompt = null;
     window.addEventListener("beforeinstallprompt", (e) => {
@@ -876,7 +851,6 @@
       deferredPrompt = e;
       $("installAppBtn").classList.remove("hidden");
     });
-
     $("installAppBtn").onclick = async () => {
       if (!deferredPrompt) return;
       deferredPrompt.prompt();
@@ -884,11 +858,7 @@
       if (outcome === "accepted") $("installAppBtn").classList.add("hidden");
       deferredPrompt = null;
     };
-
-    window.addEventListener("appinstalled", () => {
-      $("installAppBtn").classList.add("hidden");
-      deferredPrompt = null;
-    });
+    window.addEventListener("appinstalled", () => { $("installAppBtn").classList.add("hidden"); deferredPrompt = null; });
 
     let myId = storeGet("cricket_auction_uid");
     if (!myId) {
@@ -897,9 +867,7 @@
     }
 
     let serverOffset = 0;
-    onValue(ref(db, ".info/serverTimeOffset"), (snap) => {
-      serverOffset = snap.val() || 0;
-    });
+    onValue(ref(db, ".info/serverTimeOffset"), (snap) => { serverOffset = snap.val() || 0; });
     onValue(ref(db, ".info/connected"), (snap) => {
       const ok = Boolean(snap.val());
       $("connDot").className = `w-1.5 h-1.5 rounded-full ${ok ? "bg-emerald-400 animate-pulse" : "bg-amber-400"}`;
@@ -907,28 +875,15 @@
     });
     const serverNow = () => Date.now() + serverOffset;
 
-    let currentRoomCode = null;
-    let roomUnsub = null;
-    let currentRoomData = null;
-    let timerInterval = null;
-    let isResolvingLot = false;
-    let activeLedgerTab = "recent";
-    let soldTeamFilter = "ALL";
-    let manageTeamsMode = false;
-    let joinedAsTeam = false;
-    let revealTimeout = null;
-    let lastGoingOnceKey = "";
-    let lastGoingTwiceKey = "";
+    let currentRoomCode = null, roomUnsub = null, currentRoomData = null, timerInterval = null;
+    let isResolvingLot = false, activeLedgerTab = "recent", soldTeamFilter = "ALL";
+    let manageTeamsMode = false, joinedAsTeam = false, revealTimeout = null;
+    let lastGoingOnceKey = "", lastGoingTwiceKey = "", aiNextBidAt = 0, aiBusy = false;
     const openSquads = new Set([myId]);
     const photoCache = new Map();
 
-    // =========================================================
-    // CLEAR & ATTRACTIVE AUCTIONEER VOICE ENGINE
-    // =========================================================
-    let voiceEnabled = storeGet("crikauction_voice") !== "off";
-    let preferredVoice = null;
-    let speechTimer = null;
-
+    // AUCTIONEER VOICE ENGINE
+    let voiceEnabled = storeGet("crikauction_voice") !== "off", preferredVoice = null, speechTimer = null;
     function loadVoices() {
       if (!("speechSynthesis" in window)) return;
       const voices = window.speechSynthesis.getVoices();
@@ -937,21 +892,15 @@
         voices.find(v => v.lang === "en-IN") ||
         voices.find(v => v.lang.startsWith("en-GB") && v.name.toLowerCase().includes("google")) ||
         voices.find(v => v.lang.startsWith("en-GB")) ||
-        voices.find(v => v.lang.startsWith("en")) ||
-        null;
+        voices.find(v => v.lang.startsWith("en")) || null;
     }
-    if ("speechSynthesis" in window) {
-      loadVoices();
-      window.speechSynthesis.onvoiceschanged = loadVoices;
-    }
-
+    if ("speechSynthesis" in window) { loadVoices(); window.speechSynthesis.onvoiceschanged = loadVoices; }
     function updateVoiceButton() {
       $("voiceToggleLabel").textContent = voiceEnabled ? "Voice: ON" : "Voice: OFF";
       $("voiceIconOn").classList.toggle("hidden", !voiceEnabled);
       $("voiceIconOff").classList.toggle("hidden", voiceEnabled);
     }
     updateVoiceButton();
-
     $("voiceToggleBtn").onclick = () => {
       voiceEnabled = !voiceEnabled;
       storeSet("crikauction_voice", voiceEnabled ? "on" : "off");
@@ -959,55 +908,39 @@
       if (!voiceEnabled && "speechSynthesis" in window) {
         if (speechTimer) clearTimeout(speechTimer);
         window.speechSynthesis.cancel();
-      } else if (voiceEnabled) {
-        speakText("CrikAuction live voice is ready.");
-      }
+      } else if (voiceEnabled) speakText("CrikAuction live voice is ready.");
     };
 
-    function spokenTeam(code) {
-      const up = String(code || "").trim().toUpperCase();
-      return SPOKEN_TEAMS[up] || code;
-    }
-
+    const spokenTeam = (code) => SPOKEN_TEAMS[String(code || "").trim().toUpperCase()] || code;
     function speakMoney(lakhs) {
-      const cr = Math.floor(lakhs / 100);
-      const rem = lakhs % 100;
+      const cr = Math.floor(lakhs / 100), rem = lakhs % 100;
       if (cr > 0 && rem > 0) return `${cr} crore ${rem} lakh`;
       if (cr > 0) return `${cr} crore`;
       return `${lakhs} lakh`;
     }
-
     function speakPlayerIntro(player) {
-      const role = SPOKEN_ROLES[player.role] || "Player";
-      const country = SPOKEN_COUNTRIES[player.country] || player.country;
-      return `${player.name}, ${role} from ${country}, base price ${speakMoney(player.base)}.`;
+      return `${player.name}, ${SPOKEN_ROLES[player.role] || "Player"} from ${SPOKEN_COUNTRIES[player.country] || player.country}, base price ${speakMoney(player.base)}.`;
     }
-
     function speakOutcome(room, prevIdx) {
-      const snap = room.lastSnapshot;
-      const pool = room.pool || [];
+      const snap = room.lastSnapshot, pool = room.pool || [];
       const soldPlayer = pool[snap?.prevIndex ?? prevIdx];
       if (!soldPlayer) return "";
       if (snap?.soldToUid && room.teams?.[snap.soldToUid]) {
-        const teamSpoken = spokenTeam(room.teams[snap.soldToUid].name);
-        return `Sold! ${soldPlayer.name} goes to ${teamSpoken} for ${speakMoney(snap.soldPrice)}!`;
+        return `Sold! ${soldPlayer.name} goes to ${spokenTeam(room.teams[snap.soldToUid].name)} for ${speakMoney(snap.soldPrice)}!`;
       }
       return `No bids. ${soldPlayer.name} goes unsold.`;
     }
-
     function speakText(text, interrupt = true) {
       if (!voiceEnabled || !("speechSynthesis" in window) || !text) return;
       try {
         if (!interrupt && window.speechSynthesis.speaking) return;
         if (speechTimer) clearTimeout(speechTimer);
         if (interrupt) window.speechSynthesis.cancel();
-
         speechTimer = setTimeout(() => {
           try {
             const utter = new SpeechSynthesisUtterance(text);
             if (preferredVoice) utter.voice = preferredVoice;
-            utter.rate = 0.96;
-            utter.pitch = 1.02;
+            utter.rate = 0.96; utter.pitch = 1.02;
             utter.onstart = () => $("voiceIconOn").classList.add("animate-pulse");
             utter.onend = () => $("voiceIconOn").classList.remove("animate-pulse");
             utter.onerror = () => $("voiceIconOn").classList.remove("animate-pulse");
@@ -1019,218 +952,123 @@
 
     function getInitials(name) {
       const parts = String(name || "").trim().split(/\s+/);
-      if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-      return (parts[0] || "CR").slice(0, 2).toUpperCase();
+      return parts.length >= 2 ? (parts[0][0] + parts[parts.length - 1][0]).toUpperCase() : (parts[0] || "CR").slice(0, 2).toUpperCase();
     }
 
     async function fetchPlayerPhotoUrl(player) {
       if (!player) return null;
       if (photoCache.has(player.id)) return photoCache.get(player.id);
       try {
-        const q = encodeURIComponent(player.name + " cricketer");
-        const res = await fetch(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${q}&gsrlimit=4&prop=pageimages&pithumbsize=320&format=json&origin=*`);
+        const res = await fetch(`https://en.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(player.name + " cricketer")}&gsrlimit=4&prop=pageimages&pithumbsize=320&format=json&origin=*`);
         const data = await res.json();
         const pages = Object.values(data?.query?.pages || {}).sort((a, b) => a.index - b.index);
-        const parts = player.name.toLowerCase().split(" ");
-        const first = parts[0];
-        const last = parts[parts.length - 1];
+        const parts = player.name.toLowerCase().split(" "), first = parts[0], last = parts[parts.length - 1];
         const match =
           pages.find(p => p.thumbnail?.source && p.title.toLowerCase().includes(first) && p.title.toLowerCase().includes(last)) ||
           pages.find(p => p.thumbnail?.source && p.title.toLowerCase().includes(last) && p.title.toLowerCase().includes("cricketer"));
         const url = match?.thumbnail?.source || null;
         photoCache.set(player.id, url);
         return url;
-      } catch {
-        photoCache.set(player.id, null);
-        return null;
-      }
+      } catch { photoCache.set(player.id, null); return null; }
     }
 
     async function updatePlayerPhoto(player, nextPlayer) {
-      const box = $("playerPhotoBox");
-      const img = $("playerImg");
+      const box = $("playerPhotoBox"), img = $("playerImg");
       if (box.dataset.pid === String(player.id)) return;
-
       box.dataset.pid = String(player.id);
       $("playerInitials").textContent = getInitials(player.name);
-      img.classList.add("hidden");
-      img.removeAttribute("src");
-
+      img.classList.add("hidden"); img.removeAttribute("src");
       const url = await fetchPlayerPhotoUrl(player);
       if (url && box.dataset.pid === String(player.id)) {
-        img.onload = () => {
-          if (box.dataset.pid === String(player.id)) img.classList.remove("hidden");
-        };
+        img.onload = () => { if (box.dataset.pid === String(player.id)) img.classList.remove("hidden"); };
         img.onerror = () => img.classList.add("hidden");
         img.src = url;
       }
-
-      if (nextPlayer) {
-        fetchPlayerPhotoUrl(nextPlayer).then(nextUrl => {
-          if (nextUrl) {
-            const preload = new Image();
-            preload.src = nextUrl;
-          }
-        });
-      }
+      if (nextPlayer) fetchPlayerPhotoUrl(nextPlayer).then(u => { if (u) new Image().src = u; });
     }
 
     function showSaleRevealBanner(room, prevIdx) {
-      const card = $("saleRevealCard");
-      const snap = room.lastSnapshot;
-      const pool = room.pool || [];
-      const soldPlayer = pool[snap?.prevIndex ?? prevIdx];
+      const card = $("saleRevealCard"), snap = room.lastSnapshot, soldPlayer = (room.pool || [])[snap?.prevIndex ?? prevIdx];
       if (!soldPlayer) return;
-
       if (revealTimeout) clearTimeout(revealTimeout);
-
       if (snap?.soldToUid && room.teams?.[snap.soldToUid]) {
         const team = room.teams[snap.soldToUid];
         card.className = "rounded-xl p-4 shadow-lg flex flex-wrap items-center justify-between gap-3 bg-[#07261D] text-white border border-[#E0A44A]";
         card.innerHTML = `
           <div class="flex items-center gap-3">
             <span class="px-2.5 py-1 rounded bg-[#146C43] text-white text-[10px] font-bold uppercase tracking-[0.14em] border border-emerald-400/40">SOLD</span>
-            <div>
-              <div class="font-serif font-bold text-lg text-white leading-tight">${esc(soldPlayer.name)}</div>
-              <div class="text-xs text-[#B7CBC2]">${esc(soldPlayer.role)}</div>
-            </div>
+            <div><div class="font-serif font-bold text-lg text-white leading-tight">${esc(soldPlayer.name)}</div><div class="text-xs text-[#B7CBC2]">${esc(soldPlayer.role)}</div></div>
           </div>
           <div class="flex items-center gap-2.5 ml-auto">
             <span class="text-[10px] uppercase tracking-wider text-[#95B2A6] font-semibold">Sold To</span>
             ${renderTeamLogo(team.name, 28)}
             <span class="font-bold text-sm text-[#F2D399]">${esc(team.name)}</span>
             <span class="font-mono font-bold text-base text-emerald-300 pl-2.5 border-l border-white/15 tabnum">${formatMoney(snap.soldPrice)}</span>
-          </div>
-        `;
+          </div>`;
       } else {
         card.className = "rounded-xl p-4 shadow-md flex flex-wrap items-center justify-between gap-3 bg-[#FEE2E2] border border-[#FCA5A5]";
         card.innerHTML = `
           <div class="flex items-center gap-3">
             <span class="px-2.5 py-1 rounded bg-[#991B1B] text-white text-[10px] font-bold uppercase tracking-[0.14em]">UNSOLD</span>
-            <div>
-              <div class="font-serif font-bold text-lg text-[#7F1D1D] leading-tight">${esc(soldPlayer.name)}</div>
-              <div class="text-xs text-[#991B1B]">${esc(soldPlayer.role)} • Base ${formatMoney(soldPlayer.base)}</div>
-            </div>
+            <div><div class="font-serif font-bold text-lg text-[#7F1D1D] leading-tight">${esc(soldPlayer.name)}</div><div class="text-xs text-[#991B1B]">${esc(soldPlayer.role)} • Base ${formatMoney(soldPlayer.base)}</div></div>
           </div>
-          <span class="text-xs font-semibold text-[#991B1B]">Moved to Unsold Ledger</span>
-        `;
+          <span class="text-xs font-semibold text-[#991B1B]">Moved to Unsold Ledger</span>`;
       }
-
       card.classList.remove("hidden");
       revealTimeout = setTimeout(() => card.classList.add("hidden"), 4500);
     }
 
-    function formatMoney(lakhs) {
-      if (lakhs >= 100) return `₹${(lakhs / 100).toFixed(2)} Cr`;
-      return `₹${lakhs} L`;
-    }
-
-    function calcIncrement(cur) {
-      if (cur < 200) return 20;
-      if (cur < 500) return 25;
-      if (cur < 1000) return 50;
-      return 100;
-    }
-
-    function calcNextBid(auction, basePrice) {
-      if (!auction.highestBidderId) return basePrice;
-      return auction.currentBid + calcIncrement(auction.currentBid);
-    }
-
+    function formatMoney(lakhs) { return lakhs >= 100 ? `₹${(lakhs / 100).toFixed(2)} Cr` : `₹${lakhs} L`; }
+    function calcIncrement(cur) { return cur < 200 ? 20 : cur < 500 ? 25 : cur < 1000 ? 50 : 100; }
+    function calcNextBid(auction, basePrice) { return !auction.highestBidderId ? basePrice : auction.currentBid + calcIncrement(auction.currentBid); }
     function getRoleCounts(squad) {
       const c = { BAT: 0, BOWL: 0, AR: 0, WK: 0 };
       for (const p of squad) {
-        if (p.role === "BATTER") c.BAT++;
-        else if (p.role === "BOWLER") c.BOWL++;
-        else if (p.role === "ALL-ROUNDER") c.AR++;
-        else c.WK++;
+        if (p.role === "BATTER") c.BAT++; else if (p.role === "BOWLER") c.BOWL++; else if (p.role === "ALL-ROUNDER") c.AR++; else c.WK++;
       }
       return c;
     }
 
     function buildPool(lotCount, orderMode) {
       const buckets = { 1: [], 2: [], 3: [], 4: [] };
-      for (const p of BASE_PLAYERS) {
-        const s = getSetNumber(p);
-        buckets[s].push({ ...p, setNum: s });
-      }
-      for (const s of Object.keys(buckets)) {
-        buckets[s].sort(() => Math.random() - 0.5);
-      }
-
-      const ratio = lotCount / BASE_PLAYERS.length;
-      const chosen = [];
-      const leftovers = [];
-
+      for (const p of BASE_PLAYERS) buckets[getSetNumber(p)].push({ ...p });
+      for (const s of Object.keys(buckets)) buckets[s].sort(() => Math.random() - 0.5);
+      const ratio = lotCount / BASE_PLAYERS.length, chosen = [], leftovers = [];
       for (let s = 1; s <= 4; s++) {
         const take = Math.min(buckets[s].length, Math.round(buckets[s].length * ratio));
         chosen.push(...buckets[s].slice(0, take));
         leftovers.push(...buckets[s].slice(take));
       }
-
       if (chosen.length < lotCount) {
         leftovers.sort(() => Math.random() - 0.5);
         chosen.push(...leftovers.slice(0, lotCount - chosen.length));
-      } else if (chosen.length > lotCount) {
-        chosen.length = lotCount;
-      }
-
-      if (orderMode === "shuffled") {
-        return chosen.sort(() => Math.random() - 0.5);
-      }
-      return chosen.sort((a, b) => a.setNum - b.setNum);
+      } else if (chosen.length > lotCount) chosen.length = lotCount;
+      return orderMode === "shuffled" ? chosen.sort(() => Math.random() - 0.5) : chosen.sort((a, b) => a.setNum - b.setNum);
     }
 
     function playSound(type) {
       try {
         const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        if (type === "bid") {
-          osc.frequency.value = 660;
-          gain.gain.setValueAtTime(0.06, ctx.currentTime);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.07);
-        } else {
-          osc.type = "triangle";
-          osc.frequency.value = 220;
-          gain.gain.setValueAtTime(0.15, ctx.currentTime);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.22);
-        }
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.connect(gain); gain.connect(ctx.destination);
+        if (type === "bid") { osc.frequency.value = 660; gain.gain.setValueAtTime(0.06, ctx.currentTime); osc.start(); osc.stop(ctx.currentTime + 0.07); }
+        else { osc.type = "triangle"; osc.frequency.value = 220; gain.gain.setValueAtTime(0.15, ctx.currentTime); osc.start(); osc.stop(ctx.currentTime + 0.22); }
       } catch {}
     }
 
     function showScreen(name) {
-      ["screenHome", "screenLobby", "screenLive", "screenFinished"].forEach(id => {
-        $(id).classList.toggle("hidden", id !== name);
-      });
+      ["screenHome", "screenLobby", "screenLive", "screenFinished"].forEach(id => $(id).classList.toggle("hidden", id !== name));
       $("headerInfo").classList.toggle("hidden", name === "screenHome");
     }
-
-    function showHomeError(msg) {
-      const el = $("homeError");
-      el.textContent = msg;
-      el.classList.remove("hidden");
-    }
+    function showHomeError(msg) { const el = $("homeError"); el.textContent = msg; el.classList.remove("hidden"); }
 
     function setRoomUrlAndStorage(code) {
       if (code) {
         storeSet("crikauction_active_room", code);
-        try {
-          const u = new URL(window.location.href);
-          u.searchParams.set("room", code);
-          window.history.replaceState({}, "", u);
-        } catch {}
+        try { const u = new URL(window.location.href); u.searchParams.set("room", code); window.history.replaceState({}, "", u); } catch {}
       } else {
         storeDel("crikauction_active_room");
-        try {
-          const u = new URL(window.location.href);
-          u.searchParams.delete("room");
-          window.history.replaceState({}, "", u);
-        } catch {}
+        try { const u = new URL(window.location.href); u.searchParams.delete("room"); window.history.replaceState({}, "", u); } catch {}
       }
     }
 
@@ -1240,13 +1078,8 @@
       if (revealTimeout) clearTimeout(revealTimeout);
       if (roomUnsub) roomUnsub();
       if (timerInterval) clearInterval(timerInterval);
-      roomUnsub = null;
-      timerInterval = null;
-      currentRoomCode = null;
-      currentRoomData = null;
-      manageTeamsMode = false;
-      joinedAsTeam = false;
-      soldTeamFilter = "ALL";
+      roomUnsub = null; timerInterval = null; currentRoomCode = null; currentRoomData = null;
+      manageTeamsMode = false; joinedAsTeam = false; soldTeamFilter = "ALL";
       setRoomUrlAndStorage(null);
       showScreen("screenHome");
       if (noticeMsg) showHomeError(noticeMsg);
@@ -1258,65 +1091,171 @@
       $("quickTeamChips").innerHTML = IPL_TEAMS.map(t => `
         <button type="button" data-qteam="${t}"
           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-bold border transition ${
-            selected === t
-              ? "bg-[#07261D] text-white border-[#07261D] shadow-sm"
-              : "bg-[#F4EFE3] hover:bg-[#EAE2CE] text-[#18221F] border-[#DDD4BC]"
+            selected === t ? "bg-[#07261D] text-white border-[#07261D] shadow-sm" : "bg-[#F4EFE3] hover:bg-[#EAE2CE] text-[#18221F] border-[#DDD4BC]"
           }">
-          ${renderTeamLogo(t, 17)}
-          <span>${t}</span>
-        </button>
-      `).join("");
+          ${renderTeamLogo(t, 17)}<span>${t}</span>
+        </button>`).join("");
     }
-
-    function refreshTeamPreview() {
-      $("inputTeamLogoPreview").innerHTML = renderTeamLogo($("inputTeam").value || "CR", 36);
-      renderQuickTeamChips();
-    }
+    function refreshTeamPreview() { $("inputTeamLogoPreview").innerHTML = renderTeamLogo($("inputTeam").value || "CR", 36); renderQuickTeamChips(); }
     refreshTeamPreview();
     $("inputTeam").addEventListener("input", refreshTeamPreview);
-
-    $("quickTeamChips").onclick = (e) => {
-      const btn = e.target.closest("[data-qteam]");
-      if (btn) {
-        $("inputTeam").value = btn.dataset.qteam;
-        refreshTeamPreview();
-      }
-    };
+    $("quickTeamChips").onclick = (e) => { const btn = e.target.closest("[data-qteam]"); if (btn) { $("inputTeam").value = btn.dataset.qteam; refreshTeamPreview(); } };
 
     document.querySelectorAll(".ledger-tab-btn").forEach(btn => {
-      btn.onclick = () => {
-        activeLedgerTab = btn.dataset.ledgertab;
-        if (currentRoomData) renderRoom(currentRoomData);
-      };
+      btn.onclick = () => { activeLedgerTab = btn.dataset.ledgertab; if (currentRoomData) renderRoom(currentRoomData); };
     });
-
     $("ledgerBody").onclick = (e) => {
-      const fBtn = e.target.closest("[data-sold-filter]");
-      const reBtn = e.target.closest("[data-reauction-id]");
-      if (fBtn) {
-        soldTeamFilter = fBtn.dataset.soldFilter;
-        if (currentRoomData) renderRoom(currentRoomData);
-      } else if (reBtn) {
-        queueUnsoldPlayer(Number(reBtn.dataset.reauctionId));
-      }
+      const fBtn = e.target.closest("[data-sold-filter]"), reBtn = e.target.closest("[data-reauction-id]");
+      if (fBtn) { soldTeamFilter = fBtn.dataset.soldFilter; if (currentRoomData) renderRoom(currentRoomData); }
+      else if (reBtn) queueUnsoldPlayer(Number(reBtn.dataset.reauctionId));
     };
+
+    // =========================================================
+    // SMART AI FRANCHISE ENGINE (#3)
+    // =========================================================
+    async function addAiFranchises(targetTotal = null) {
+      if (!currentRoomData || currentRoomData.hostId !== myId || currentRoomData.status !== "lobby") return;
+      let addedCount = 0;
+      await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+        if (!room || room.hostId !== myId || room.status !== "lobby") return;
+        const teams = room.teams || {};
+        const usedNames = new Set(Object.values(teams).map(t => t.name.toUpperCase()));
+        const available = IPL_TEAMS.filter(t => !usedNames.has(t));
+        if (!available.length) return;
+
+        const currentCount = Object.keys(teams).length;
+        const needed = targetTotal ? Math.max(0, Math.min(available.length, targetTotal - currentCount)) : 1;
+        for (let i = 0; i < needed; i++) {
+          const code = available[i];
+          const botId = `bot_${code}`;
+          teams[botId] = {
+            name: code,
+            owner: "AI Manager",
+            isBot: true,
+            purse: room.settings.purseLakhs,
+            overseasCount: 0
+          };
+          addedCount++;
+        }
+        room.teams = teams;
+        return room;
+      });
+      if (addedCount > 0) showToast(`Added ${addedCount} AI franchise${addedCount > 1 ? "s" : ""}`);
+      else showToast("All 10 IPL franchises are already in the lobby");
+    }
+
+    $("addOneAiBtn").onclick = () => addAiFranchises(null);
+    $("fillAiTeamsBtn").onclick = () => addAiFranchises(8);
+
+    function hashSeed(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return ((h >>> 0) % 1000) / 1000; // 0..0.999
+    }
+
+    function computeBotMaxBid(player, botTeam, room, botUid) {
+      const sq = botTeam.squad || [];
+      if (sq.length >= room.settings.maxSquad) return 0;
+      if (player.overseas && (botTeam.overseasCount || 0) >= room.settings.maxOverseas) return 0;
+
+      const remAfter = Math.max(0, room.settings.maxSquad - (sq.length + 1));
+      const maxAffordable = botTeam.purse - remAfter * MIN_BASE_RESERVE;
+      if (maxAffordable < player.base) return 0;
+
+      const seed = hashSeed(`${currentRoomCode}_${botUid}_${player.id}`);
+      let target = player.base;
+      if (player.base >= 200) target = 350 + seed * 1150;       // ₹3.5 Cr – ₹15.0 Cr
+      else if (player.base >= 150) target = 200 + seed * 750;   // ₹2.0 Cr – ₹9.5 Cr
+      else if (player.base >= 100) target = 140 + seed * 460;   // ₹1.4 Cr – ₹6.0 Cr
+      else if (player.base >= 75) target = 100 + seed * 300;    // ₹1.0 Cr – ₹4.0 Cr
+      else target = player.base + 20 + seed * 190;              // ₹50L – ₹2.4 Cr
+
+      // Role balance & purse scaling
+      const rc = getRoleCounts(sq);
+      if (player.role === "WK-BATTER" && rc.WK === 0) target *= 1.3;
+      else if (player.role === "ALL-ROUNDER" && rc.AR < 2) target *= 1.15;
+      else if (player.role === "BATTER" && rc.BAT >= 5) target *= 0.65;
+      else if (player.role === "BOWLER" && rc.BOWL >= 5) target *= 0.65;
+
+      const totalPurse = room.settings.purseLakhs || 10000;
+      const purseFactor = Math.min(1.15, Math.max(0.35, botTeam.purse / (totalPurse * 0.55)));
+      target = Math.round((target * purseFactor) / 20) * 20;
+
+      return Math.min(maxAffordable, target);
+    }
+
+    async function maybeRunAiBid() {
+      if (aiBusy || !currentRoomData || currentRoomData.hostId !== myId || currentRoomData.status !== "live") return;
+      const a = currentRoomData.auction;
+      if (!a || a.isPaused) return;
+      const remMs = a.endsAt - serverNow();
+      if (remMs < 1300 || Date.now() < aiNextBidAt) return;
+
+      const pool = currentRoomData.pool || [];
+      const curPlayer = pool[a.index];
+      if (!curPlayer) return;
+      const nextBid = calcNextBid(a, curPlayer.base);
+
+      const candidates = [];
+      for (const [uid, t] of Object.entries(currentRoomData.teams || {})) {
+        if (!t.isBot || uid === a.highestBidderId) continue;
+        const maxVal = computeBotMaxBid(curPlayer, t, currentRoomData, uid);
+        if (maxVal >= nextBid) candidates.push({ uid, name: t.name, margin: maxVal - nextBid });
+      }
+      if (!candidates.length) return;
+
+      candidates.sort((x, y) => y.margin - x.margin);
+      const chosen = candidates[Math.floor(Math.random() * Math.min(2, candidates.length))];
+
+      aiBusy = true;
+      aiNextBidAt = Date.now() + 1400 + Math.random() * 1100;
+      const expectedIndex = a.index;
+      try {
+        await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
+          if (!room || room.status !== "live") return;
+          const ra = room.auction;
+          if (ra.isPaused || ra.index !== expectedIndex || serverNow() >= ra.endsAt) return;
+          if (ra.highestBidderId === chosen.uid) return;
+          const botTeam = room.teams?.[chosen.uid];
+          if (!botTeam) return;
+          const cp = room.pool[ra.index];
+          const actualNext = calcNextBid(ra, cp.base);
+          if (actualNext !== nextBid) return;
+
+          const bSq = botTeam.squad || [];
+          const remSlots = Math.max(0, room.settings.maxSquad - (bSq.length + 1));
+          const maxAllowed = botTeam.purse - remSlots * MIN_BASE_RESERVE;
+          if (bSq.length >= room.settings.maxSquad || actualNext > maxAllowed) return;
+          if (cp.overseas && (botTeam.overseasCount || 0) >= room.settings.maxOverseas) return;
+
+          ra.currentBid = actualNext;
+          ra.highestBidderId = chosen.uid;
+          ra.highestBidderTeam = botTeam.name;
+          const trail = ra.bidTrail || [];
+          trail.unshift({ team: botTeam.name, amount: actualNext });
+          ra.bidTrail = trail.slice(0, 6);
+          ra.endsAt = serverNow() + room.settings.timerSec * 1000;
+          ra.lastEvent = `${botTeam.name} bid ${formatMoney(actualNext)} for ${cp.name}`;
+          return room;
+        });
+      } finally {
+        aiBusy = false;
+      }
+    }
 
     async function queueUnsoldPlayer(playerId) {
       if (!currentRoomData || currentRoomData.hostId !== myId) return;
       await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
         if (!room || room.hostId !== myId || room.status !== "live") return;
-        const unsold = room.unsold || [];
-        const idx = unsold.findIndex(p => p.id === playerId);
+        const unsold = room.unsold || [], idx = unsold.findIndex(p => p.id === playerId);
         if (idx === -1) return;
         const [picked] = unsold.splice(idx, 1);
         const fullPlayer = BASE_PLAYERS.find(p => p.id === picked.id) || picked;
         room.unsold = unsold;
-        room.pool.splice(room.auction.index + 1, 0, { ...fullPlayer, setNum: getSetNumber(fullPlayer) });
+        room.pool.splice(room.auction.index + 1, 0, { ...fullPlayer });
         const msg = `HOST: Queued ${fullPlayer.name} for next lot`;
         room.auction.lastEvent = msg;
-        const log = room.recentLog || [];
-        log.unshift(msg);
-        room.recentLog = log.slice(0, 8);
+        const log = room.recentLog || []; log.unshift(msg); room.recentLog = log.slice(0, 8);
         return room;
       });
       showToast("Player queued as the next lot");
@@ -1326,32 +1265,21 @@
       if (!currentRoomData || currentRoomData.hostId !== myId || targetUid === myId) return;
       const targetTeam = currentRoomData.teams?.[targetUid];
       if (!targetTeam) return;
-      const ok = await askConfirm({
-        title: "Remove Franchise",
-        message: `Remove ${targetTeam.name} (${targetTeam.owner}) from this auction room?`,
-        okText: "Remove",
-        danger: true
-      });
+      const ok = await askConfirm({ title: "Remove Franchise", message: `Remove ${targetTeam.name} (${targetTeam.owner}) from this room?`, okText: "Remove", danger: true });
       if (!ok) return;
-
       await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
         if (!room || room.hostId !== myId || !room.teams?.[targetUid]) return;
         const removedName = room.teams[targetUid].name;
         delete room.teams[targetUid];
-
         if (room.status === "live" && room.auction?.highestBidderId === targetUid) {
           const curPlayer = room.pool[room.auction.index];
-          room.auction.highestBidderId = null;
-          room.auction.highestBidderTeam = null;
-          room.auction.bidTrail = null;
-          room.auction.currentBid = curPlayer.base;
+          room.auction.highestBidderId = null; room.auction.highestBidderTeam = null;
+          room.auction.bidTrail = null; room.auction.currentBid = curPlayer.base;
           room.auction.endsAt = serverNow() + room.settings.timerSec * 1000;
         }
         const msg = `HOST: Removed franchise ${removedName}`;
         if (room.auction) room.auction.lastEvent = msg;
-        const log = room.recentLog || [];
-        log.unshift(msg);
-        room.recentLog = log.slice(0, 8);
+        const log = room.recentLog || []; log.unshift(msg); room.recentLog = log.slice(0, 8);
         return room;
       });
       showToast(`Removed ${targetTeam.name}`);
@@ -1360,22 +1288,15 @@
     async function transferHost(targetUid) {
       if (!currentRoomData || currentRoomData.hostId !== myId || targetUid === myId) return;
       const targetTeam = currentRoomData.teams?.[targetUid];
-      if (!targetTeam) return;
-      const ok = await askConfirm({
-        title: "Transfer Host Controls",
-        message: `Make ${targetTeam.owner} (${targetTeam.name}) the new room Host?`,
-        okText: "Transfer Host"
-      });
+      if (!targetTeam || targetTeam.isBot) return;
+      const ok = await askConfirm({ title: "Transfer Host Controls", message: `Make ${targetTeam.owner} (${targetTeam.name}) the new room Host?`, okText: "Transfer Host" });
       if (!ok) return;
-
       await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
         if (!room || room.hostId !== myId || !room.teams?.[targetUid]) return;
         room.hostId = targetUid;
         const msg = `HOST: Transferred host to ${room.teams[targetUid].name}`;
         if (room.auction) room.auction.lastEvent = msg;
-        const log = room.recentLog || [];
-        log.unshift(msg);
-        room.recentLog = log.slice(0, 8);
+        const log = room.recentLog || []; log.unshift(msg); room.recentLog = log.slice(0, 8);
         return room;
       });
       manageTeamsMode = false;
@@ -1383,34 +1304,24 @@
     }
 
     $("lobbyTeamsList").onclick = (e) => {
-      const kickBtn = e.target.closest("[data-kick-uid]");
-      const hostBtn = e.target.closest("[data-host-uid]");
-      if (kickBtn) removeFranchise(kickBtn.dataset.kickUid);
-      else if (hostBtn) transferHost(hostBtn.dataset.hostUid);
+      const kickBtn = e.target.closest("[data-kick-uid]"), hostBtn = e.target.closest("[data-host-uid]");
+      if (kickBtn) removeFranchise(kickBtn.dataset.kickUid); else if (hostBtn) transferHost(hostBtn.dataset.hostUid);
     };
-
     $("liveTeamsList").onclick = (e) => {
-      const kickBtn = e.target.closest("[data-kick-uid]");
-      const hostBtn = e.target.closest("[data-host-uid]");
-      const toggleBtn = e.target.closest("[data-toggle-uid]");
+      const kickBtn = e.target.closest("[data-kick-uid]"), hostBtn = e.target.closest("[data-host-uid]"), toggleBtn = e.target.closest("[data-toggle-uid]");
       if (kickBtn) return removeFranchise(kickBtn.dataset.kickUid);
       if (hostBtn) return transferHost(hostBtn.dataset.hostUid);
       if (toggleBtn) {
         const uid = toggleBtn.getAttribute("data-toggle-uid");
-        if (openSquads.has(uid)) openSquads.delete(uid);
-        else openSquads.add(uid);
+        if (openSquads.has(uid)) openSquads.delete(uid); else openSquads.add(uid);
         if (currentRoomData) renderRoom(currentRoomData);
       }
     };
 
     $("createRoomBtn").onclick = async () => {
-      const owner = $("inputOwner").value.trim();
-      const teamName = $("inputTeam").value.trim().toUpperCase();
+      const owner = $("inputOwner").value.trim(), teamName = $("inputTeam").value.trim().toUpperCase();
       if (!owner || !teamName) return showHomeError("Please enter your name and franchise code.");
-
-      const btn = $("createRoomBtn");
-      btn.disabled = true;
-      btn.textContent = "Creating...";
+      const btn = $("createRoomBtn"); btn.disabled = true; btn.textContent = "Creating...";
       try {
         const purseCr = Math.max(20, Math.min(300, Number($("setPurse").value) || 100));
         const maxSquad = Math.max(5, Math.min(25, Number($("setSquad").value) || 15));
@@ -1418,183 +1329,106 @@
         const timerSec = Math.max(5, Math.min(30, Number($("setTimer").value) || 12));
         const lotCount = Math.min(BASE_PLAYERS.length, Math.max(30, Number($("setLots").value) || 250));
         const orderMode = $("setOrder").value === "shuffled" ? "shuffled" : "sets";
-
         const code = Math.random().toString(36).substring(2, 8).toUpperCase();
         const shuffledPool = buildPool(lotCount, orderMode);
-
-        const roomPayload = {
-          hostId: myId,
-          status: "lobby",
+        await set(ref(db, `rooms/${code}`), {
+          hostId: myId, status: "lobby",
           settings: { purseLakhs: purseCr * 100, maxSquad, maxOverseas, timerSec, orderMode },
-          teams: {
-            [myId]: { name: teamName, owner, purse: purseCr * 100, overseasCount: 0 }
-          },
+          teams: { [myId]: { name: teamName, owner, purse: purseCr * 100, overseasCount: 0 } },
           pool: shuffledPool,
-          auction: {
-            index: 0,
-            currentBid: shuffledPool[0].base,
-            highestBidderId: null,
-            highestBidderTeam: null,
-            endsAt: 0,
-            isPaused: false,
-            pausedRemainingMs: timerSec * 1000,
-            lastEvent: "Room created"
-          }
-        };
-
-        await set(ref(db, `rooms/${code}`), roomPayload);
-        enterRoom(code);
-        showToast(`Room ${code} created`);
-      } catch (err) {
-        showHomeError("Error: " + (err?.message || "Could not create room."));
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Create Auction Room";
-      }
+          auction: { index: 0, currentBid: shuffledPool[0].base, highestBidderId: null, highestBidderTeam: null, endsAt: 0, isPaused: false, pausedRemainingMs: timerSec * 1000, lastEvent: "Room created" }
+        });
+        enterRoom(code); showToast(`Room ${code} created`);
+      } catch (err) { showHomeError("Error: " + (err?.message || "Could not create room.")); }
+      finally { btn.disabled = false; btn.textContent = "Create Auction Room"; }
     };
 
     $("joinRoomBtn").onclick = async () => {
-      const owner = $("inputOwner").value.trim();
-      const teamName = $("inputTeam").value.trim().toUpperCase();
-      const code = $("inputJoinCode").value.trim().toUpperCase();
-      if (!owner || !teamName || code.length < 4) {
-        return showHomeError("Enter your name, franchise code, and valid 6-character room code.");
-      }
-
-      const btn = $("joinRoomBtn");
-      btn.disabled = true;
-      btn.textContent = "Joining...";
+      const owner = $("inputOwner").value.trim(), teamName = $("inputTeam").value.trim().toUpperCase(), code = $("inputJoinCode").value.trim().toUpperCase();
+      if (!owner || !teamName || code.length < 4) return showHomeError("Enter your name, franchise code, and valid 6-character room code.");
+      const btn = $("joinRoomBtn"); btn.disabled = true; btn.textContent = "Joining...";
       try {
         const snap = await get(ref(db, `rooms/${code}`));
         if (!snap.exists()) return showHomeError("Room not found. Verify the room code.");
         const room = snap.val();
-
         if (!room.teams?.[myId]) {
           if (room.status !== "lobby") return showHomeError("Auction has already started.");
-          await set(ref(db, `rooms/${code}/teams/${myId}`), {
-            name: teamName,
-            owner,
-            purse: room.settings.purseLakhs,
-            overseasCount: 0
-          });
+          await set(ref(db, `rooms/${code}/teams/${myId}`), { name: teamName, owner, purse: room.settings.purseLakhs, overseasCount: 0 });
         }
-        enterRoom(code);
-        showToast(`Joined room ${code}`);
-      } catch (err) {
-        showHomeError("Error: " + (err?.message || "Could not join room."));
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Join Room";
-      }
+        enterRoom(code); showToast(`Joined room ${code}`);
+      } catch (err) { showHomeError("Error: " + (err?.message || "Could not join room.")); }
+      finally { btn.disabled = false; btn.textContent = "Join Room"; }
     };
 
     $("leaveRoomBtn").onclick = async () => {
-      const ok = await askConfirm({
-        title: "Leave Auction Room",
-        message: "Are you sure you want to leave this room?",
-        okText: "Leave Room",
-        danger: true
-      });
-      if (ok) disconnectRoom();
+      if (await askConfirm({ title: "Leave Auction Room", message: "Are you sure you want to leave this room?", okText: "Leave Room", danger: true })) disconnectRoom();
     };
-
     $("copyLinkBtn").onclick = async () => {
-      const link = `${location.origin}${location.pathname}?room=${currentRoomCode}`;
-      try {
-        await navigator.clipboard.writeText(link);
-        showToast("Invite link copied to clipboard");
-      } catch {
-        showToast(`Share code: ${currentRoomCode}`);
-      }
+      try { await navigator.clipboard.writeText(`${location.origin}${location.pathname}?room=${currentRoomCode}`); showToast("Invite link copied"); }
+      catch { showToast(`Share code: ${currentRoomCode}`); }
     };
-
     $("shareSummaryBtn").onclick = async () => {
       if (!currentRoomData?.teams) return;
       const lines = [`CrikAuction Summary — Room ${currentRoomCode}`, ""];
       for (const t of Object.values(currentRoomData.teams)) {
-        const sq = t.squad || [];
         lines.push(`${t.name} (${t.owner}) — Left: ${formatMoney(t.purse)}`);
-        sq.forEach(p => lines.push(`  • ${p.name} (${p.role}) - ${formatMoney(p.price)}`));
+        (t.squad || []).forEach(p => lines.push(`  • ${p.name} (${p.role}) - ${formatMoney(p.price)}`));
         lines.push("");
       }
-      try {
-        await navigator.clipboard.writeText(lines.join("\n"));
-        showToast("Full auction summary copied");
-      } catch {
-        showToast("Clipboard unavailable on this browser");
-      }
+      try { await navigator.clipboard.writeText(lines.join("\n")); showToast("Full auction summary copied"); }
+      catch { showToast("Clipboard unavailable"); }
     };
 
     document.addEventListener("keydown", (e) => {
       if (e.code === "Space" && currentRoomData?.status === "live" && $("confirmModal").classList.contains("hidden")) {
-        const activeTag = document.activeElement?.tagName;
-        if (activeTag === "INPUT" || activeTag === "SELECT" || activeTag === "TEXTAREA") return;
-        if (!$("placeBidBtn").disabled) {
-          e.preventDefault();
-          $("placeBidBtn").click();
-        }
+        const tag = document.activeElement?.tagName;
+        if (tag === "INPUT" || tag === "SELECT" || tag === "TEXTAREA") return;
+        if (!$("placeBidBtn").disabled) { e.preventDefault(); $("placeBidBtn").click(); }
       }
     });
 
     function enterRoom(code) {
-      currentRoomCode = code;
-      joinedAsTeam = false;
-      manageTeamsMode = false;
-      soldTeamFilter = "ALL";
-      lastGoingOnceKey = "";
-      lastGoingTwiceKey = "";
+      currentRoomCode = code; joinedAsTeam = false; manageTeamsMode = false; soldTeamFilter = "ALL";
+      lastGoingOnceKey = ""; lastGoingTwiceKey = ""; aiNextBidAt = Date.now() + 1800;
       setRoomUrlAndStorage(code);
       $("hdrRoomCode").textContent = code;
-      $("homeError").classList.add("hidden");
-      $("saleRevealCard").classList.add("hidden");
+      $("homeError").classList.add("hidden"); $("saleRevealCard").classList.add("hidden");
 
       if (roomUnsub) roomUnsub();
       roomUnsub = onValue(ref(db, `rooms/${code}`), (snap) => {
         if (!snap.exists()) return;
         const incoming = snap.val();
+        if (incoming.teams?.[myId]) joinedAsTeam = true;
+        else if (joinedAsTeam) { disconnectRoom("You were removed from the auction room by the host."); return; }
 
-        if (incoming.teams?.[myId]) {
-          joinedAsTeam = true;
-        } else if (joinedAsTeam) {
-          disconnectRoom("You were removed from the auction room by the host.");
-          return;
-        }
-
-        const prevStatus = currentRoomData?.status;
-        const prevBidder = currentRoomData?.auction?.highestBidderId;
-        const prevBid = currentRoomData?.auction?.currentBid;
-        const prevIndex = currentRoomData?.auction?.index;
-        const prevPaused = currentRoomData?.auction?.isPaused;
-
+        const prevStatus = currentRoomData?.status, prevBidder = currentRoomData?.auction?.highestBidderId;
+        const prevBid = currentRoomData?.auction?.currentBid, prevIndex = currentRoomData?.auction?.index, prevPaused = currentRoomData?.auction?.isPaused;
         currentRoomData = incoming;
-        const a = currentRoomData.auction;
-        const pool = currentRoomData.pool || [];
+        const a = currentRoomData.auction, pool = currentRoomData.pool || [];
 
         if (currentRoomData.status === "live") {
           const curPlayer = pool[a?.index];
           if (prevStatus === "lobby" && curPlayer) {
-            const setLabel = currentRoomData.settings?.orderMode === "shuffled"
-              ? "Welcome to the Mega Auction!"
-              : `Welcome to the Mega Auction! Opening ${SPOKEN_SETS[getSetNumber(curPlayer)] || "Set 1"}.`;
+            aiNextBidAt = Date.now() + 1600;
+            const setLabel = currentRoomData.settings?.orderMode === "shuffled" ? "Welcome to the Mega Auction!" : `Welcome to the Mega Auction! Opening ${SPOKEN_SETS[getSetNumber(curPlayer)] || "Set 1"}.`;
             speakText(`${setLabel} First player on stage: ${speakPlayerIntro(curPlayer)}`);
           } else if (prevStatus === "finished" && curPlayer) {
+            aiNextBidAt = Date.now() + 1800;
             $("saleRevealCard").classList.add("hidden");
             speakText(`Final sale undone. Re-opening ${speakPlayerIntro(curPlayer)}`);
           } else if (prevIndex !== undefined && prevIndex > a?.index && curPlayer) {
+            aiNextBidAt = Date.now() + 1800;
             $("saleRevealCard").classList.add("hidden");
             speakText(`Last lot undone. Re-opening ${speakPlayerIntro(curPlayer)}`);
           } else if (prevIndex !== undefined && prevIndex < a?.index && curPlayer) {
+            aiNextBidAt = Date.now() + 1800;
             playSound("hammer");
             showSaleRevealBanner(currentRoomData, prevIndex);
-            const prevPlayer = pool[prevIndex];
-            const prevSet = prevPlayer ? getSetNumber(prevPlayer) : 0;
-            const curSet = getSetNumber(curPlayer);
-            const setChangedText = (currentRoomData.settings?.orderMode !== "shuffled" && curSet !== prevSet)
-              ? `Now entering ${SPOKEN_SETS[curSet]}. `
-              : "";
-            const outcomeSpeech = speakOutcome(currentRoomData, prevIndex);
-            speakText(`${outcomeSpeech} ${setChangedText}Next up: ${speakPlayerIntro(curPlayer)}`);
+            const prevPlayer = pool[prevIndex], prevSet = prevPlayer ? getSetNumber(prevPlayer) : 0, curSet = getSetNumber(curPlayer);
+            const setChangedText = (currentRoomData.settings?.orderMode !== "shuffled" && curSet !== prevSet) ? `Now entering ${SPOKEN_SETS[curSet]}. ` : "";
+            speakText(`${speakOutcome(currentRoomData, prevIndex)} ${setChangedText}Next up: ${speakPlayerIntro(curPlayer)}`);
           } else if ((prevBidder !== a?.highestBidderId || prevBid !== a?.currentBid) && a?.highestBidderId) {
+            aiNextBidAt = Date.now() + 1300 + Math.random() * 900;
             playSound("bid");
             speakText(`${spokenTeam(a.highestBidderTeam)}, ${speakMoney(a.currentBid)}!`);
           } else if (prevPaused !== undefined && prevPaused !== a?.isPaused) {
@@ -1602,10 +1436,8 @@
           }
         } else if (prevStatus === "live" && currentRoomData.status === "finished") {
           playSound("hammer");
-          const outcomeSpeech = speakOutcome(currentRoomData, prevIndex);
-          speakText(`${outcomeSpeech} Ladies and gentlemen, the Mega Auction is now complete.`);
+          speakText(`${speakOutcome(currentRoomData, prevIndex)} Ladies and gentlemen, the Mega Auction is now complete.`);
         }
-
         renderRoom(currentRoomData);
       });
 
@@ -1614,29 +1446,27 @@
     }
 
     function renderRoom(room) {
-      const isHost = room.hostId === myId;
-      const teams = room.teams || {};
-      const totalPurse = room.settings?.purseLakhs || 10000;
+      const isHost = room.hostId === myId, teams = room.teams || {}, totalPurse = room.settings?.purseLakhs || 10000;
 
       if (room.status === "lobby") {
         showScreen("screenLobby");
         $("lobbyCodeBig").textContent = currentRoomCode;
         const orderLabel = room.settings.orderMode === "shuffled" ? "Shuffled" : "By Role Sets";
-        $("lobbyRulesText").textContent =
-          `Purse ${formatMoney(totalPurse)} • ${(room.pool || []).length} Lots (${orderLabel}) • Max Squad ${room.settings.maxSquad} • OS ${room.settings.maxOverseas} • ${room.settings.timerSec}s`;
+        $("lobbyRulesText").textContent = `Purse ${formatMoney(totalPurse)} • ${(room.pool || []).length} Lots (${orderLabel}) • Max Squad ${room.settings.maxSquad} • OS ${room.settings.maxOverseas} • ${room.settings.timerSec}s`;
 
         const entries = Object.entries(teams);
         $("lobbyCount").textContent = entries.length;
-        $("hostLobbyHint").classList.toggle("hidden", !isHost || entries.length < 2);
+        $("hostAiBtns").classList.toggle("hidden", !isHost);
         $("lobbyTeamsList").innerHTML = entries.map(([uid, t]) => `
           <div class="p-3.5 rounded-xl ${uid === myId ? 'bg-[#FBF4E4] border border-[#B86E14]' : 'bg-[#F8F5EC] border border-[#DFD7C1]'} space-y-2">
             <div class="flex justify-between items-center gap-2">
               <div class="flex items-center gap-2.5">
                 ${renderTeamLogo(t.name, 30)}
                 <div>
-                  <div class="font-bold text-sm text-[#07261D] flex items-center gap-2">
+                  <div class="font-bold text-sm text-[#07261D] flex items-center gap-1.5">
                     <span>${esc(t.name)}</span>
                     ${uid === room.hostId ? '<span class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider rounded bg-[#07261D] text-white">Host</span>' : ''}
+                    ${t.isBot ? '<span class="px-1.5 py-0.5 text-[9px] uppercase tracking-wider rounded bg-[#E0A44A]/30 text-[#754808] border border-[#E0A44A]">AI</span>' : ''}
                   </div>
                   <div class="text-xs text-[#5C6662] mt-0.5">${esc(t.owner)}</div>
                 </div>
@@ -1645,48 +1475,25 @@
             </div>
             ${isHost && uid !== myId ? `
               <div class="flex gap-1.5 pt-2 border-t border-[#E5DEC9]">
-                <button data-host-uid="${esc(uid)}" class="flex-1 py-1 rounded text-[11px] font-semibold bg-white hover:bg-[#EFE9DA] border border-[#D4CCB5] text-[#07261D] transition">
-                  Make Host
-                </button>
-                <button data-kick-uid="${esc(uid)}" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] transition">
-                  Remove
-                </button>
-              </div>
-            ` : ''}
-          </div>
-        `).join("");
-
+                ${!t.isBot ? `<button data-host-uid="${esc(uid)}" class="flex-1 py-1 rounded text-[11px] font-semibold bg-white hover:bg-[#EFE9DA] border border-[#D4CCB5] text-[#07261D] transition">Make Host</button>` : ''}
+                <button data-kick-uid="${esc(uid)}" class="flex-1 py-1 rounded text-[11px] font-semibold bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] transition">Remove</button>
+              </div>` : ''}
+          </div>`).join("");
         $("hostLobbyControls").classList.toggle("hidden", !isHost);
         $("guestLobbyWait").classList.toggle("hidden", isHost);
       }
       else if (room.status === "live") {
         showScreen("screenLive");
-        const pool = room.pool || [];
-        const a = room.auction;
-        const player = pool[a.index];
+        const pool = room.pool || [], a = room.auction, player = pool[a.index];
         if (!player) return;
-
         updatePlayerPhoto(player, pool[a.index + 1]);
 
-        const sNum = getSetNumber(player);
-        const isSets = room.settings.orderMode !== "shuffled";
-        const setTitle = isSets ? (SET_TITLES[sNum] || `SET ${sNum}`) : "SHUFFLED POOL";
-        const remainingInSet = pool.slice(a.index).filter(p => getSetNumber(p) === sNum).length;
-
-        $("setBannerTitle").textContent = setTitle;
-        $("setBannerSub").textContent = isSets ? `${remainingInSet} left in set` : `${pool.length - a.index} lots left`;
-
+        const sNum = getSetNumber(player), isSets = room.settings.orderMode !== "shuffled";
+        $("setBannerTitle").textContent = isSets ? (SET_TITLES[sNum] || `SET ${sNum}`) : "SHUFFLED POOL";
+        $("setBannerSub").textContent = isSets ? `${pool.slice(a.index).filter(p => getSetNumber(p) === sNum).length} left in set` : `${pool.length - a.index} lots left`;
         document.querySelectorAll("#setProgressSegments [data-seg]").forEach(seg => {
           const n = Number(seg.dataset.seg);
-          if (!isSets) {
-            seg.className = "h-1 rounded-full bg-[#E0A44A]/60";
-          } else if (n < sNum) {
-            seg.className = "h-1 rounded-full bg-emerald-400";
-          } else if (n === sNum) {
-            seg.className = "h-1 rounded-full bg-[#E0A44A]";
-          } else {
-            seg.className = "h-1 rounded-full bg-white/15";
-          }
+          seg.className = !isSets ? "h-1 rounded-full bg-[#E0A44A]/60" : n < sNum ? "h-1 rounded-full bg-emerald-400" : n === sNum ? "h-1 rounded-full bg-[#E0A44A]" : "h-1 rounded-full bg-white/15";
         });
 
         $("lotBadge").textContent = `LOT ${a.index + 1} / ${pool.length}`;
@@ -1704,196 +1511,123 @@
         const trail = a.bidTrail || [];
         $("bidTrailWrap").classList.toggle("hidden", trail.length === 0);
         $("bidTrailList").innerHTML = trail.map((b, i) => `
-          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border shrink-0 ${
-            i === 0 ? "bg-[#EAF3EE] border-[#146C43] text-[#07261D] font-bold" : "bg-white border-[#E2DAC6] text-[#5C6662]"
-          }">
+          <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border shrink-0 ${i === 0 ? "bg-[#EAF3EE] border-[#146C43] text-[#07261D] font-bold" : "bg-white border-[#E2DAC6] text-[#5C6662]"}">
             ${esc(b.team)} <span class="font-mono">${formatMoney(b.amount)}</span>
-          </span>
-        `).join('<span class="text-[#A8A08D]">←</span>');
+          </span>`).join('<span class="text-[#A8A08D]">←</span>');
 
         const nextUp = pool[a.index + 1];
         $("nextUpStrip").classList.toggle("hidden", !nextUp);
-        if (nextUp) {
-          $("nextUpName").textContent = nextUp.name;
-          $("nextUpMeta").textContent = `${nextUp.role} • Base ${formatMoney(nextUp.base)}`;
-        }
+        if (nextUp) { $("nextUpName").textContent = nextUp.name; $("nextUpMeta").textContent = `${nextUp.role} • Base ${formatMoney(nextUp.base)}`; }
 
         const allSold = [];
-        for (const t of Object.values(teams)) {
-          for (const p of (t.squad || [])) {
-            allSold.push({ ...p, teamName: t.name });
-          }
-        }
+        for (const t of Object.values(teams)) for (const p of (t.squad || [])) allSold.push({ ...p, teamName: t.name });
         allSold.sort((x, y) => y.price - x.price);
-        const unsoldList = room.unsold || [];
-        const logs = room.recentLog || [];
-
+        const unsoldList = room.unsold || [], logs = room.recentLog || [];
         $("soldCountBadge").textContent = allSold.length;
         $("unsoldCountBadge").textContent = unsoldList.length;
 
         document.querySelectorAll(".ledger-tab-btn").forEach(btn => {
-          const act = btn.dataset.ledgertab === activeLedgerTab;
-          btn.className = act
+          btn.className = btn.dataset.ledgertab === activeLedgerTab
             ? "ledger-tab-btn px-2.5 py-1 rounded-md font-semibold bg-[#07261D] text-white"
             : "ledger-tab-btn px-2.5 py-1 rounded-md font-medium text-[#5C6662] hover:bg-[#F4EFE3]";
         });
 
         if (activeLedgerTab === "recent") {
-          $("ledgerBody").innerHTML = logs.length
-            ? logs.map(item => `<div class="py-1.5 border-b border-[#F4EFE3] text-[#4E5955]">${esc(item)}</div>`).join("")
-            : `<div class="text-[#7A7467] italic py-2">No auction activity yet.</div>`;
+          $("ledgerBody").innerHTML = logs.length ? logs.map(i => `<div class="py-1.5 border-b border-[#F4EFE3] text-[#4E5955]">${esc(i)}</div>`).join("") : `<div class="text-[#7A7467] italic py-2">No auction activity yet.</div>`;
         } else if (activeLedgerTab === "sold") {
           const teamNames = Object.values(teams).map(t => t.name);
           if (soldTeamFilter !== "ALL" && !teamNames.includes(soldTeamFilter)) soldTeamFilter = "ALL";
-          const filterBar = `
-            <div class="flex flex-wrap gap-1 pb-2 border-b border-[#EFE9DA] sticky top-0 bg-white">
-              <button data-sold-filter="ALL" class="px-2 py-0.5 rounded text-[10px] font-bold ${soldTeamFilter === 'ALL' ? 'bg-[#B86E14] text-white' : 'bg-[#F4EFE3] text-[#4E5955]'}">All</button>
-              ${teamNames.map(tn => `
-                <button data-sold-filter="${esc(tn)}" class="px-2 py-0.5 rounded text-[10px] font-bold ${soldTeamFilter === tn ? 'bg-[#07261D] text-white' : 'bg-[#F4EFE3] text-[#4E5955]'}">${esc(tn)}</button>
-              `).join("")}
-            </div>
-          `;
+          const filterBar = `<div class="flex flex-wrap gap-1 pb-2 border-b border-[#EFE9DA] sticky top-0 bg-white">
+            <button data-sold-filter="ALL" class="px-2 py-0.5 rounded text-[10px] font-bold ${soldTeamFilter === 'ALL' ? 'bg-[#B86E14] text-white' : 'bg-[#F4EFE3] text-[#4E5955]'}">All</button>
+            ${teamNames.map(tn => `<button data-sold-filter="${esc(tn)}" class="px-2 py-0.5 rounded text-[10px] font-bold ${soldTeamFilter === tn ? 'bg-[#07261D] text-white' : 'bg-[#F4EFE3] text-[#4E5955]'}">${esc(tn)}</button>`).join("")}
+          </div>`;
           const filtered = soldTeamFilter === "ALL" ? allSold : allSold.filter(p => p.teamName === soldTeamFilter);
-          $("ledgerBody").innerHTML = filterBar + (filtered.length
-            ? filtered.map((p, idx) => `
-              <div class="flex justify-between items-center py-1.5 border-b border-[#F4EFE3]">
-                <span class="flex items-center gap-1.5">
-                  <span class="text-[10px] text-[#7A7467] w-5">#${idx + 1}</span>
-                  ${renderTeamLogo(p.teamName, 16)}
-                  <strong class="text-[#07261D]">${esc(p.name)}</strong>
-                  <span class="text-[#6B7470]">→ ${esc(p.teamName)}</span>
-                </span>
-                <span class="font-mono font-bold text-[#146C43]">${formatMoney(p.price)}</span>
-              </div>
-            `).join("")
-            : `<div class="text-[#7A7467] italic py-2">No players sold${soldTeamFilter !== 'ALL' ? ` to ${esc(soldTeamFilter)}` : ''} yet.</div>`);
+          $("ledgerBody").innerHTML = filterBar + (filtered.length ? filtered.map((p, idx) => `
+            <div class="flex justify-between items-center py-1.5 border-b border-[#F4EFE3]">
+              <span class="flex items-center gap-1.5"><span class="text-[10px] text-[#7A7467] w-5">#${idx + 1}</span>${renderTeamLogo(p.teamName, 16)}<strong class="text-[#07261D]">${esc(p.name)}</strong> <span class="text-[#6B7470]">→ ${esc(p.teamName)}</span></span>
+              <span class="font-mono font-bold text-[#146C43]">${formatMoney(p.price)}</span>
+            </div>`).join("") : `<div class="text-[#7A7467] italic py-2">No players sold yet.</div>`);
         } else {
-          $("ledgerBody").innerHTML = unsoldList.length
-            ? unsoldList.map(p => `
-              <div class="flex justify-between items-center py-1.5 border-b border-[#F4EFE3] gap-2">
-                <span class="text-[#4E5955] truncate">${esc(p.name)} <span class="text-[10px] text-[#7A7467]">(${p.role})</span></span>
-                <span class="flex items-center gap-2 shrink-0">
-                  <span class="font-mono text-[#7A7467]">${formatMoney(p.base)}</span>
-                  ${isHost ? `<button data-reauction-id="${p.id}" class="px-2 py-0.5 rounded bg-[#FBF4E4] hover:bg-[#F3E5C2] border border-[#E6D0A7] text-[#8F5810] text-[10px] font-bold">Queue Next</button>` : ''}
-                </span>
-              </div>
-            `).join("")
-            : `<div class="text-[#7A7467] italic py-2">No unsold players.</div>`;
+          $("ledgerBody").innerHTML = unsoldList.length ? unsoldList.map(p => `
+            <div class="flex justify-between items-center py-1.5 border-b border-[#F4EFE3] gap-2">
+              <span class="text-[#4E5955] truncate">${esc(p.name)} <span class="text-[10px] text-[#7A7467]">(${p.role})</span></span>
+              <span class="flex items-center gap-2 shrink-0"><span class="font-mono text-[#7A7467]">${formatMoney(p.base)}</span>${isHost ? `<button data-reauction-id="${p.id}" class="px-2 py-0.5 rounded bg-[#FBF4E4] hover:bg-[#F3E5C2] border border-[#E6D0A7] text-[#8F5810] text-[10px] font-bold">Queue Next</button>` : ''}</span>
+            </div>`).join("") : `<div class="text-[#7A7467] italic py-2">No unsold players.</div>`;
         }
 
-        const myTeam = teams[myId];
-        const nextBid = calcNextBid(a, player.base);
-        const bidBtn = $("placeBidBtn");
-        const reasonEl = $("bidBlockReason");
+        const myTeam = teams[myId], nextBid = calcNextBid(a, player.base);
         let blockReason = "";
-
-        if (!myTeam) {
-          blockReason = "Spectator mode — you are not registered as a franchise.";
-        } else {
-          const mySquad = myTeam.squad || [];
-          const remainingAfterThis = Math.max(0, room.settings.maxSquad - (mySquad.length + 1));
-          const maxAllowed = myTeam.purse - (remainingAfterThis * MIN_BASE_RESERVE);
-
+        if (!myTeam) blockReason = "Spectator mode — not registered as a franchise.";
+        else {
+          const sq = myTeam.squad || [], remAfter = Math.max(0, room.settings.maxSquad - (sq.length + 1)), maxAllowed = myTeam.purse - remAfter * MIN_BASE_RESERVE;
           if (a.isPaused) blockReason = "Auction paused by host.";
           else if (a.highestBidderId === myId) blockReason = "You hold the current highest bid.";
-          else if (mySquad.length >= room.settings.maxSquad) blockReason = "Squad limit reached.";
+          else if (sq.length >= room.settings.maxSquad) blockReason = "Squad limit reached.";
           else if (player.overseas && (myTeam.overseasCount || 0) >= room.settings.maxOverseas) blockReason = "Overseas limit reached.";
           else if (nextBid > myTeam.purse) blockReason = "Insufficient purse remaining.";
-          else if (nextBid > maxAllowed) blockReason = `Minimum ${formatMoney(remainingAfterThis * MIN_BASE_RESERVE)} must be reserved for remaining slots.`;
+          else if (nextBid > maxAllowed) blockReason = `Minimum ${formatMoney(remAfter * MIN_BASE_RESERVE)} must be reserved.`;
         }
-
-        bidBtn.textContent = a.highestBidderId ? `Place Bid — ${formatMoney(nextBid)}` : `Open Bid — ${formatMoney(nextBid)}`;
-        bidBtn.disabled = Boolean(blockReason);
-        reasonEl.textContent = blockReason;
+        $("placeBidBtn").textContent = a.highestBidderId ? `Place Bid — ${formatMoney(nextBid)}` : `Open Bid — ${formatMoney(nextBid)}`;
+        $("placeBidBtn").disabled = Boolean(blockReason);
+        $("bidBlockReason").textContent = blockReason;
 
         $("hostLiveControls").classList.toggle("hidden", !isHost);
         $("pauseBtn").textContent = a.isPaused ? "Resume Timer" : "Pause Timer";
         $("undoBtn").disabled = !room.lastSnapshot;
         $("manageTeamsBtn").textContent = manageTeamsMode ? "Done Managing" : "Manage Teams";
-        $("manageTeamsBtn").className = manageTeamsMode
-          ? "px-3 py-1.5 rounded-md bg-[#07261D] text-white text-xs font-semibold transition"
-          : "px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#07261D] text-xs font-semibold transition";
+        $("manageTeamsBtn").className = manageTeamsMode ? "px-3 py-1.5 rounded-md bg-[#07261D] text-white text-xs font-semibold transition" : "px-3 py-1.5 rounded-md bg-[#EFE9DA] hover:bg-[#E4DCC7] text-[#07261D] text-xs font-semibold transition";
         $("manageBannerHint").classList.toggle("hidden", !(isHost && manageTeamsMode));
         $("purseColHint").classList.toggle("hidden", isHost && manageTeamsMode);
 
         $("liveTeamsList").innerHTML = Object.entries(teams).map(([uid, t]) => {
-          const sq = t.squad || [];
-          const rc = getRoleCounts(sq);
-          const isLeader = uid === a.highestBidderId;
-          const isOpen = openSquads.has(uid);
+          const sq = t.squad || [], rc = getRoleCounts(sq), isLeader = uid === a.highestBidderId, isOpen = openSquads.has(uid);
           const pursePct = Math.max(0, Math.min(100, (t.purse / totalPurse) * 100));
-          const remSlotsIfBuyNow = Math.max(0, room.settings.maxSquad - (sq.length + 1));
-          const maxBidNow = Math.max(0, t.purse - remSlotsIfBuyNow * MIN_BASE_RESERVE);
-          const cardStyle = isLeader
-            ? "bg-[#EAF3EE] border-2 border-[#146C43] shadow-sm"
-            : uid === myId
-              ? "bg-[#FBF6EA] border border-[#B86E14]"
-              : "bg-[#FAF8F3] border border-[#E2DAC6]";
+          const maxBidNow = Math.max(0, t.purse - Math.max(0, room.settings.maxSquad - (sq.length + 1)) * MIN_BASE_RESERVE);
+          const cardStyle = isLeader ? "bg-[#EAF3EE] border-2 border-[#146C43] shadow-sm" : uid === myId ? "bg-[#FBF6EA] border border-[#B86E14]" : "bg-[#FAF8F3] border border-[#E2DAC6]";
           return `
             <div class="p-3.5 rounded-xl ${cardStyle} transition">
               <div class="flex justify-between items-center gap-2">
-                <span class="font-bold text-sm text-[#07261D] flex items-center gap-2">
-                  ${renderTeamLogo(t.name, 24)}
-                  <span>${esc(t.name)}</span>
+                <span class="font-bold text-sm text-[#07261D] flex items-center gap-1.5">
+                  ${renderTeamLogo(t.name, 24)}<span>${esc(t.name)}</span>
                   ${uid === myId ? '<span class="text-[10px] font-semibold text-[#9C6316]">(You)</span>' : ''}
+                  ${t.isBot ? '<span class="px-1.5 py-0.5 text-[9px] uppercase rounded bg-[#E0A44A]/25 text-[#754808] font-bold">AI</span>' : ''}
                   ${isLeader ? '<span class="px-1.5 py-0.5 text-[9px] uppercase rounded bg-[#146C43] text-white font-bold">Leading</span>' : ''}
                 </span>
                 <span class="font-mono text-xs text-[#146C43] font-bold tabnum">${formatMoney(t.purse)}</span>
               </div>
-
               <div class="w-full h-1.5 bg-[#E5DEC9] rounded-full overflow-hidden mt-2">
                 <div class="h-full ${pursePct < 20 ? 'bg-[#991B1B]' : 'bg-[#146C43]'} transition-all duration-300" style="width: ${pursePct}%"></div>
               </div>
-
               <div class="flex justify-between items-center text-[11px] text-[#5C6662] mt-2 tabnum">
-                <span>${esc(t.owner)} ${sq.length < room.settings.maxSquad ? `• Max Bid ${formatMoney(maxBidNow)}` : ''}</span>
+                <span>${esc(t.owner)} ${sq.length < room.settings.maxSquad ? `• Max ${formatMoney(maxBidNow)}` : ''}</span>
                 <span>Squad ${sq.length}/${room.settings.maxSquad} • OS ${t.overseasCount || 0}/${room.settings.maxOverseas}</span>
               </div>
-
               <div class="grid grid-cols-4 gap-1 text-[10px] font-mono mt-2 tabnum text-center">
                 <span class="py-0.5 rounded bg-white border border-[#E5DEC9] text-[#4E5955]">BAT <strong class="text-[#07261D]">${rc.BAT}</strong></span>
                 <span class="py-0.5 rounded bg-white border border-[#E5DEC9] text-[#4E5955]">BOWL <strong class="text-[#07261D]">${rc.BOWL}</strong></span>
                 <span class="py-0.5 rounded bg-white border border-[#E5DEC9] text-[#4E5955]">AR <strong class="text-[#07261D]">${rc.AR}</strong></span>
                 <span class="py-0.5 rounded bg-white border border-[#E5DEC9] text-[#4E5955]">WK <strong class="text-[#07261D]">${rc.WK}</strong></span>
               </div>
-
               ${isHost && manageTeamsMode && uid !== myId ? `
                 <div class="flex gap-1.5 mt-2.5 pt-2 border-t border-[#E2DAC6]">
-                  <button data-host-uid="${esc(uid)}" class="flex-1 py-1 rounded text-[11px] font-semibold bg-white hover:bg-[#EFE9DA] border border-[#D4CCB5] text-[#07261D] transition">
-                    Make Host
-                  </button>
-                  <button data-kick-uid="${esc(uid)}" class="px-2.5 py-1 rounded text-[11px] font-semibold bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] transition">
-                    Remove
-                  </button>
-                </div>
-              ` : ''}
-              <button data-toggle-uid="${esc(uid)}"
-                class="mt-2.5 w-full text-left text-[11px] px-2.5 py-1.5 rounded-lg bg-white border border-[#DFD7C1] hover:border-[#B8AD90] text-[#07261D] font-semibold flex justify-between items-center transition">
-                <span>Signed Roster (${sq.length})</span>
-                <span class="text-[10px] text-[#6B7470]">${isOpen ? 'Hide' : 'Show'}</span>
+                  ${!t.isBot ? `<button data-host-uid="${esc(uid)}" class="flex-1 py-1 rounded text-[11px] font-semibold bg-white hover:bg-[#EFE9DA] border border-[#D4CCB5] text-[#07261D] transition">Make Host</button>` : ''}
+                  <button data-kick-uid="${esc(uid)}" class="flex-1 py-1 rounded text-[11px] font-semibold bg-[#FEE2E2] hover:bg-[#FECACA] text-[#991B1B] transition">Remove</button>
+                </div>` : ''}
+              <button data-toggle-uid="${esc(uid)}" class="mt-2.5 w-full text-left text-[11px] px-2.5 py-1.5 rounded-lg bg-white border border-[#DFD7C1] hover:border-[#B8AD90] text-[#07261D] font-semibold flex justify-between items-center transition">
+                <span>Signed Roster (${sq.length})</span><span class="text-[10px] text-[#6B7470]">${isOpen ? 'Hide' : 'Show'}</span>
               </button>
               ${isOpen ? `
                 <ul class="mt-2 space-y-1 text-xs border-t border-[#E2DAC6] pt-2 tabnum">
-                  ${sq.length ? sq.map(p => `
-                    <li class="flex justify-between items-center text-[#18221F] py-0.5">
-                      <span>${esc(p.name)} <span class="text-[10px] text-[#6B7470]">(${p.role.slice(0,3)}${p.overseas ? ' · OS' : ''})</span></span>
-                      <span class="font-mono font-semibold text-[#146C43]">${formatMoney(p.price)}</span>
-                    </li>
-                  `).join("") : `<li class="text-[#7A7467] italic text-[11px]">No players signed yet</li>`}
-                </ul>
-              ` : ''}
-            </div>
-          `;
+                  ${sq.length ? sq.map(p => `<li class="flex justify-between items-center text-[#18221F] py-0.5"><span>${esc(p.name)} <span class="text-[10px] text-[#6B7470]">(${p.role.slice(0,3)}${p.overseas ? ' · OS' : ''})</span></span><span class="font-mono font-semibold text-[#146C43]">${formatMoney(p.price)}</span></li>`).join("") : `<li class="text-[#7A7467] italic text-[11px]">No players signed yet</li>`}
+                </ul>` : ''}
+            </div>`;
         }).join("");
       }
       else if (room.status === "finished") {
         showScreen("screenFinished");
         $("undoFinishedBtn").classList.toggle("hidden", !(isHost && room.lastSnapshot));
-
         const allSold = [];
-        for (const t of Object.values(teams)) {
-          for (const p of (t.squad || [])) allSold.push({ ...p, teamName: t.name });
-        }
+        for (const t of Object.values(teams)) for (const p of (t.squad || [])) allSold.push({ ...p, teamName: t.name });
         allSold.sort((x, y) => y.price - x.price);
         const top5 = allSold.slice(0, 5);
         $("topSoldSection").classList.toggle("hidden", top5.length === 0);
@@ -1902,98 +1636,49 @@
             <div class="min-w-0">
               <div class="text-[10px] font-bold text-[#9C6316]">#${idx + 1} TOP BUY</div>
               <div class="font-bold text-xs text-[#07261D] truncate">${esc(p.name)}</div>
-              <div class="text-[10px] text-[#5C6662] flex items-center gap-1 mt-0.5">
-                ${renderTeamLogo(p.teamName, 14)}
-                <span>${esc(p.teamName)}</span>
-              </div>
+              <div class="text-[10px] text-[#5C6662] flex items-center gap-1 mt-0.5">${renderTeamLogo(p.teamName, 14)}<span>${esc(p.teamName)}</span></div>
             </div>
             <div class="font-mono text-xs font-bold text-[#146C43] shrink-0">${formatMoney(p.price)}</div>
-          </div>
-        `).join("");
+          </div>`).join("");
 
-        const ranked = Object.values(teams).map(t => {
-          const sq = t.squad || [];
-          return { ...t, sq, rc: getRoleCounts(sq) };
-        }).sort((a, b) => b.sq.length - a.sq.length || b.purse - a.purse);
-
-        $("winnerBanner").textContent = ranked[0]
-          ? `${ranked.length} Franchises • ${allSold.length} Players Sold • Largest Squad: ${ranked[0].name} (${ranked[0].sq.length})`
-          : "Auction concluded.";
-
+        const ranked = Object.values(teams).map(t => ({ ...t, sq: t.squad || [], rc: getRoleCounts(t.squad || []) })).sort((a, b) => b.sq.length - a.sq.length || b.purse - a.purse);
+        $("winnerBanner").textContent = ranked[0] ? `${ranked.length} Franchises • ${allSold.length} Players Sold • Largest Squad: ${ranked[0].name} (${ranked[0].sq.length})` : "Auction concluded.";
         $("finalSquadsGrid").innerHTML = ranked.map((t, idx) => `
           <div class="card-surface rounded-2xl p-4 space-y-3 ${idx === 0 ? 'border-t-[3px] border-t-[#B86E14]' : ''}">
             <div class="flex justify-between items-center border-b border-[#EFE9DA] pb-2.5 gap-2">
-              <div class="flex items-center gap-2.5">
-                ${renderTeamLogo(t.name, 30)}
-                <div>
-                  <div class="font-serif font-bold text-lg text-[#07261D]">${esc(t.name)}</div>
-                  <div class="text-xs text-[#5C6662]">${esc(t.owner)} • <strong class="text-[#07261D] tabnum">${t.sq.length}</strong> Signed</div>
-                </div>
-              </div>
+              <div class="flex items-center gap-2.5">${renderTeamLogo(t.name, 30)}<div><div class="font-serif font-bold text-lg text-[#07261D]">${esc(t.name)}</div><div class="text-xs text-[#5C6662]">${esc(t.owner)} • <strong class="text-[#07261D] tabnum">${t.sq.length}</strong> Signed</div></div></div>
               <div class="text-right text-xs font-mono font-bold text-[#146C43] tabnum">Purse: ${formatMoney(t.purse)}</div>
             </div>
             <div class="grid grid-cols-4 gap-1 text-[10px] font-mono text-center tabnum">
-              <span class="py-0.5 rounded bg-[#FAF7F0] border border-[#E5DEC9]">BAT ${t.rc.BAT}</span>
-              <span class="py-0.5 rounded bg-[#FAF7F0] border border-[#E5DEC9]">BOWL ${t.rc.BOWL}</span>
-              <span class="py-0.5 rounded bg-[#FAF7F0] border border-[#E5DEC9]">AR ${t.rc.AR}</span>
-              <span class="py-0.5 rounded bg-[#FAF7F0] border border-[#E5DEC9]">WK ${t.rc.WK}</span>
+              <span class="py-0.5 rounded bg-[#FAF7F0] border border-[#E5DEC9]">BAT ${t.rc.BAT}</span><span class="py-0.5 rounded bg-[#FAF7F0] border border-[#E5DEC9]">BOWL ${t.rc.BOWL}</span><span class="py-0.5 rounded bg-[#FAF7F0] border border-[#E5DEC9]">AR ${t.rc.AR}</span><span class="py-0.5 rounded bg-[#FAF7F0] border border-[#E5DEC9]">WK ${t.rc.WK}</span>
             </div>
             <ul class="space-y-1 text-xs max-h-60 overflow-y-auto tabnum">
-              ${t.sq.length ? t.sq.map(p => `
-                <li class="flex justify-between py-1 border-b border-[#F4EFE3] text-[#18221F]">
-                  <span>${esc(p.name)} <span class="text-[10px] text-[#6B7470]">(${p.role.slice(0,3)}${p.overseas ? ' · OS' : ''})</span></span>
-                  <span class="font-mono font-semibold text-[#146C43]">${formatMoney(p.price)}</span>
-                </li>
-              `).join("") : `<li class="text-[#7A7467] italic">No players signed</li>`}
+              ${t.sq.length ? t.sq.map(p => `<li class="flex justify-between py-1 border-b border-[#F4EFE3] text-[#18221F]"><span>${esc(p.name)} <span class="text-[10px] text-[#6B7470]">(${p.role.slice(0,3)}${p.overseas ? ' · OS' : ''})</span></span><span class="font-mono font-semibold text-[#146C43]">${formatMoney(p.price)}</span></li>`).join("") : `<li class="text-[#7A7467] italic">No players signed</li>`}
             </ul>
-          </div>
-        `).join("");
+          </div>`).join("");
       }
     }
 
     $("startAuctionBtn").onclick = async () => {
       if (!currentRoomData) return;
-      const timerMs = currentRoomData.settings.timerSec * 1000;
-      await update(ref(db, `rooms/${currentRoomCode}`), {
-        status: "live",
-        "auction/endsAt": serverNow() + timerMs,
-        "auction/isPaused": false,
-        "auction/lastEvent": "Auction started — bidding is open."
-      });
+      await update(ref(db, `rooms/${currentRoomCode}`), { status: "live", "auction/endsAt": serverNow() + currentRoomData.settings.timerSec * 1000, "auction/isPaused": false, "auction/lastEvent": "Auction started — bidding is open." });
     };
 
     $("placeBidBtn").onclick = async () => {
       if (!currentRoomData || currentRoomData.status !== "live") return;
-      const expectedIndex = currentRoomData.auction.index;
-      const player = currentRoomData.pool[expectedIndex];
-      const expectedNextBid = calcNextBid(currentRoomData.auction, player.base);
-
+      const expectedIndex = currentRoomData.auction.index, player = currentRoomData.pool[expectedIndex], expectedNextBid = calcNextBid(currentRoomData.auction, player.base);
       await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
         if (!room || room.status !== "live") return;
         const a = room.auction;
-        if (a.isPaused || a.index !== expectedIndex) return;
-        if (serverNow() >= a.endsAt) return;
-        if (a.highestBidderId === myId) return;
-
+        if (a.isPaused || a.index !== expectedIndex || serverNow() >= a.endsAt || a.highestBidderId === myId) return;
         const myTeam = room.teams?.[myId];
         if (!myTeam) return;
-        const curPlayer = room.pool[a.index];
-        const actualNextBid = calcNextBid(a, curPlayer.base);
+        const curPlayer = room.pool[a.index], actualNextBid = calcNextBid(a, curPlayer.base);
         if (actualNextBid !== expectedNextBid) return;
-
-        const mySquad = myTeam.squad || [];
-        const remSlots = Math.max(0, room.settings.maxSquad - (mySquad.length + 1));
-        const maxAllowed = myTeam.purse - (remSlots * MIN_BASE_RESERVE);
-        if (mySquad.length >= room.settings.maxSquad) return;
-        if (curPlayer.overseas && (myTeam.overseasCount || 0) >= room.settings.maxOverseas) return;
-        if (actualNextBid > maxAllowed) return;
-
-        a.currentBid = actualNextBid;
-        a.highestBidderId = myId;
-        a.highestBidderTeam = myTeam.name;
-        const trail = a.bidTrail || [];
-        trail.unshift({ team: myTeam.name, amount: actualNextBid });
-        a.bidTrail = trail.slice(0, 6);
+        const mySquad = myTeam.squad || [], remSlots = Math.max(0, room.settings.maxSquad - (mySquad.length + 1)), maxAllowed = myTeam.purse - remSlots * MIN_BASE_RESERVE;
+        if (mySquad.length >= room.settings.maxSquad || (curPlayer.overseas && (myTeam.overseasCount || 0) >= room.settings.maxOverseas) || actualNextBid > maxAllowed) return;
+        a.currentBid = actualNextBid; a.highestBidderId = myId; a.highestBidderTeam = myTeam.name;
+        const trail = a.bidTrail || []; trail.unshift({ team: myTeam.name, amount: actualNextBid }); a.bidTrail = trail.slice(0, 6);
         a.endsAt = serverNow() + room.settings.timerSec * 1000;
         a.lastEvent = `${myTeam.name} bid ${formatMoney(actualNextBid)} for ${curPlayer.name}`;
         return room;
@@ -2003,11 +1688,9 @@
     function tickTimer() {
       const room = currentRoomData;
       if (!room || room.status !== "live") return;
-      const a = room.auction;
-      const totalMs = room.settings.timerSec * 1000;
+      const a = room.auction, totalMs = room.settings.timerSec * 1000;
       const remMs = a.isPaused ? (a.pausedRemainingMs || 0) : Math.max(0, a.endsAt - serverNow());
-      const sec = Math.ceil(remMs / 1000);
-      const pct = Math.max(0, Math.min(100, (remMs / totalMs) * 100));
+      const sec = Math.ceil(remMs / 1000), pct = Math.max(0, Math.min(100, (remMs / totalMs) * 100));
 
       $("timerText").textContent = a.isPaused ? "HOLD" : `${sec}s`;
       const ring = $("timerRing");
@@ -2016,20 +1699,14 @@
 
       if (!a.isPaused && a.highestBidderId) {
         const key = `${a.index}_${a.currentBid}`;
-        if (sec === 3 && lastGoingOnceKey !== key) {
-          lastGoingOnceKey = key;
-          speakText("Going once!", false);
-        } else if (sec === 1 && lastGoingTwiceKey !== key) {
-          lastGoingTwiceKey = key;
-          speakText("Going twice!", false);
-        }
+        if (sec === 3 && lastGoingOnceKey !== key) { lastGoingOnceKey = key; speakText("Going once!", false); }
+        else if (sec === 1 && lastGoingTwiceKey !== key) { lastGoingTwiceKey = key; speakText("Going twice!", false); }
       }
 
+      maybeRunAiBid();
+
       const overdue = !a.isPaused && a.endsAt > 0 && (serverNow() - a.endsAt);
-      const shouldResolve = (room.hostId === myId && overdue > 800) || (overdue > 3000);
-      if (shouldResolve && !isResolvingLot) {
-        resolveCurrentLot(a.index, false);
-      }
+      if (((room.hostId === myId && overdue > 800) || (overdue > 3000)) && !isResolvingLot) resolveCurrentLot(a.index, false);
     }
 
     async function resolveCurrentLot(expectedIndex, force) {
@@ -2038,12 +1715,9 @@
         await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
           if (!room || room.status !== "live") return;
           const a = room.auction;
-          if (a.index !== expectedIndex) return;
-          if (!force && (a.isPaused || serverNow() < a.endsAt)) return;
-
+          if (a.index !== expectedIndex || (!force && (a.isPaused || serverNow() < a.endsAt))) return;
           const player = room.pool[a.index];
           let eventMsg = "";
-
           room.lastSnapshot = {
             prevIndex: expectedIndex,
             soldToUid: (a.highestBidderId && room.teams?.[a.highestBidderId]) ? a.highestBidderId : null,
@@ -2051,99 +1725,48 @@
             wasOverseas: Boolean(player.overseas),
             wasUnsold: !(a.highestBidderId && room.teams?.[a.highestBidderId])
           };
-
           if (room.lastSnapshot.soldToUid) {
-            const winTeam = room.teams[room.lastSnapshot.soldToUid];
-            const squad = winTeam.squad || [];
-            squad.push({ ...player, price: a.currentBid });
-            winTeam.squad = squad;
-            winTeam.purse -= a.currentBid;
+            const winTeam = room.teams[room.lastSnapshot.soldToUid], squad = winTeam.squad || [];
+            squad.push({ ...player, price: a.currentBid }); winTeam.squad = squad; winTeam.purse -= a.currentBid;
             if (player.overseas) winTeam.overseasCount = (winTeam.overseasCount || 0) + 1;
             eventMsg = `SOLD: ${player.name} to ${winTeam.name} (${formatMoney(a.currentBid)})`;
           } else {
             eventMsg = `UNSOLD: ${player.name}`;
-            const unsold = room.unsold || [];
-            unsold.unshift({ id: player.id, name: player.name, role: player.role, base: player.base });
-            room.unsold = unsold;
+            const unsold = room.unsold || []; unsold.unshift({ id: player.id, name: player.name, role: player.role, base: player.base }); room.unsold = unsold;
           }
-
-          const log = room.recentLog || [];
-          log.unshift(eventMsg);
-          room.recentLog = log.slice(0, 8);
-
+          const log = room.recentLog || []; log.unshift(eventMsg); room.recentLog = log.slice(0, 8);
           const nextIdx = a.index + 1;
-          if (nextIdx >= room.pool.length) {
-            room.status = "finished";
-            a.lastEvent = eventMsg;
-            a.bidTrail = null;
-          } else {
+          if (nextIdx >= room.pool.length) { room.status = "finished"; a.lastEvent = eventMsg; a.bidTrail = null; }
+          else {
             const nextPlayer = room.pool[nextIdx];
-            a.index = nextIdx;
-            a.currentBid = nextPlayer.base;
-            a.highestBidderId = null;
-            a.highestBidderTeam = null;
-            a.bidTrail = null;
-            a.isPaused = false;
-            a.endsAt = serverNow() + room.settings.timerSec * 1000;
-            a.lastEvent = eventMsg;
+            a.index = nextIdx; a.currentBid = nextPlayer.base; a.highestBidderId = null; a.highestBidderTeam = null;
+            a.bidTrail = null; a.isPaused = false; a.endsAt = serverNow() + room.settings.timerSec * 1000; a.lastEvent = eventMsg;
           }
           return room;
         });
-      } finally {
-        setTimeout(() => (isResolvingLot = false), 500);
-      }
+      } finally { setTimeout(() => (isResolvingLot = false), 500); }
     }
 
     async function undoLastLot() {
       if (!currentRoomData || currentRoomData.hostId !== myId || !currentRoomData.lastSnapshot) return;
       const targetPlayer = currentRoomData.pool[currentRoomData.lastSnapshot.prevIndex];
-      const ok = await askConfirm({
-        title: "Undo Last Lot",
-        message: `Undo the last outcome and re-open ${targetPlayer?.name || "this player"} for live bidding?`,
-        okText: "Undo & Re-Open"
-      });
-      if (!ok) return;
-
+      if (!(await askConfirm({ title: "Undo Last Lot", message: `Undo the last outcome and re-open ${targetPlayer?.name || "this player"}?`, okText: "Undo & Re-Open" }))) return;
       await runTransaction(ref(db, `rooms/${currentRoomCode}`), (room) => {
         if (!room || room.hostId !== myId || !room.lastSnapshot) return;
-        const snap = room.lastSnapshot;
-        const prevPlayer = room.pool[snap.prevIndex];
+        const snap = room.lastSnapshot, prevPlayer = room.pool[snap.prevIndex];
         if (!prevPlayer) return;
-
         if (snap.soldToUid && room.teams?.[snap.soldToUid]) {
-          const team = room.teams[snap.soldToUid];
-          const sq = team.squad || [];
-          const idx = sq.map(p => p.id).lastIndexOf(prevPlayer.id);
-          if (idx !== -1) {
-            sq.splice(idx, 1);
-            team.squad = sq;
-            team.purse += snap.soldPrice;
-            if (snap.wasOverseas) team.overseasCount = Math.max(0, (team.overseasCount || 1) - 1);
-          }
+          const team = room.teams[snap.soldToUid], sq = team.squad || [], idx = sq.map(p => p.id).lastIndexOf(prevPlayer.id);
+          if (idx !== -1) { sq.splice(idx, 1); team.squad = sq; team.purse += snap.soldPrice; if (snap.wasOverseas) team.overseasCount = Math.max(0, (team.overseasCount || 1) - 1); }
         } else if (snap.wasUnsold) {
-          const unsold = room.unsold || [];
-          const uIdx = unsold.findIndex(p => p.id === prevPlayer.id);
-          if (uIdx !== -1) {
-            unsold.splice(uIdx, 1);
-            room.unsold = unsold;
-          }
+          const unsold = room.unsold || [], uIdx = unsold.findIndex(p => p.id === prevPlayer.id);
+          if (uIdx !== -1) { unsold.splice(uIdx, 1); room.unsold = unsold; }
         }
-
         const msg = `UNDO: Re-opened ${prevPlayer.name}`;
-        room.status = "live";
-        room.auction.index = snap.prevIndex;
-        room.auction.currentBid = prevPlayer.base;
-        room.auction.highestBidderId = null;
-        room.auction.highestBidderTeam = null;
-        room.auction.bidTrail = null;
-        room.auction.isPaused = false;
-        room.auction.endsAt = serverNow() + room.settings.timerSec * 1000;
-        room.auction.lastEvent = msg;
-
-        const log = room.recentLog || [];
-        log.unshift(msg);
-        room.recentLog = log.slice(0, 8);
-        room.lastSnapshot = null;
+        room.status = "live"; room.auction.index = snap.prevIndex; room.auction.currentBid = prevPlayer.base;
+        room.auction.highestBidderId = null; room.auction.highestBidderTeam = null; room.auction.bidTrail = null;
+        room.auction.isPaused = false; room.auction.endsAt = serverNow() + room.settings.timerSec * 1000; room.auction.lastEvent = msg;
+        const log = room.recentLog || []; log.unshift(msg); room.recentLog = log.slice(0, 8); room.lastSnapshot = null;
         return room;
       });
       showToast(`Re-opened ${targetPlayer?.name || "lot"}`);
@@ -2151,64 +1774,33 @@
 
     $("undoBtn").onclick = undoLastLot;
     $("undoFinishedBtn").onclick = undoLastLot;
-
-    $("manageTeamsBtn").onclick = () => {
-      manageTeamsMode = !manageTeamsMode;
-      if (currentRoomData) renderRoom(currentRoomData);
-    };
-
+    $("manageTeamsBtn").onclick = () => { manageTeamsMode = !manageTeamsMode; if (currentRoomData) renderRoom(currentRoomData); };
     $("pauseBtn").onclick = async () => {
       if (!currentRoomData || currentRoomData.hostId !== myId) return;
       const a = currentRoomData.auction;
-      if (a.isPaused) {
-        await update(ref(db, `rooms/${currentRoomCode}/auction`), {
-          isPaused: false,
-          endsAt: serverNow() + (a.pausedRemainingMs || 5000)
-        });
-      } else {
-        await update(ref(db, `rooms/${currentRoomCode}/auction`), {
-          isPaused: true,
-          pausedRemainingMs: Math.max(2000, a.endsAt - serverNow())
-        });
-      }
+      await update(ref(db, `rooms/${currentRoomCode}/auction`), a.isPaused
+        ? { isPaused: false, endsAt: serverNow() + (a.pausedRemainingMs || 5000) }
+        : { isPaused: true, pausedRemainingMs: Math.max(2000, a.endsAt - serverNow()) });
     };
-
-    $("forceNextBtn").onclick = () => {
-      if (!currentRoomData || currentRoomData.hostId !== myId) return;
-      resolveCurrentLot(currentRoomData.auction.index, true);
-    };
-
+    $("forceNextBtn").onclick = () => { if (currentRoomData?.hostId === myId) resolveCurrentLot(currentRoomData.auction.index, true); };
     $("endAuctionBtn").onclick = async () => {
       if (!currentRoomData || currentRoomData.hostId !== myId) return;
-      const ok = await askConfirm({
-        title: "End Auction",
-        message: "End the auction now and proceed to final franchise standings?",
-        okText: "End Auction",
-        danger: true
-      });
-      if (!ok) return;
-      await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" });
+      if (await askConfirm({ title: "End Auction", message: "End the auction now and proceed to final standings?", okText: "End Auction", danger: true })) {
+        await update(ref(db, `rooms/${currentRoomCode}`), { status: "finished" });
+      }
     };
 
     (async function autoRejoinIfInRoom() {
       const urlCode = new URLSearchParams(window.location.search).get("room");
       const savedCode = (urlCode || storeGet("crikauction_active_room") || "").trim().toUpperCase();
       if (!savedCode) return;
-
       if (urlCode) $("inputJoinCode").value = savedCode.slice(0, 6);
-
       try {
         const snap = await get(ref(db, `rooms/${savedCode}`));
-        if (!snap.exists()) {
-          storeDel("crikauction_active_room");
-          return;
-        }
+        if (!snap.exists()) { storeDel("crikauction_active_room"); return; }
         const room = snap.val();
-        if (room.teams?.[myId]) {
-          enterRoom(savedCode);
-        } else if (!urlCode) {
-          storeDel("crikauction_active_room");
-        }
+        if (room.teams?.[myId]) enterRoom(savedCode);
+        else if (!urlCode) storeDel("crikauction_active_room");
       } catch {}
     })();
   </script>
